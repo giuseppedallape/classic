@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "notes": "Libreria finta per i test. Compositori e composizioni sono reali; interpreti, etichette, barcode e MBID sono inventati. Gli MBID iniziano con 'fa4e' e non esistono su MusicBrainz.",
+  "notes": "Libreria finta per i test. Il blocco catalog di ogni release descrive come la release esiste nel catalogo (lo usa il caricatore delle fixture, non il generatore dei file). Compositori e composizioni sono reali; interpreti, etichette, barcode e MBID sono inventati. Gli MBID iniziano con 'fa4e' e non esistono su MusicBrainz.",
 
   "works": {
     "beethoven-sym5": {
@@ -175,6 +175,7 @@
       "id": "beethoven-sym-flac",
       "scenario": "Caso ideale: FLAC 16/44.1, tag completi in stile Picard con MBID finti, copertina incorporata e folder.jpg.",
       "folder": "Beethoven/Sinfonie 5 & 7 - Vantini (1998)",
+      "catalog": { "ownership": "RIP", "performance": { "type": "STUDIO", "date": "1998", "credits": [{ "role": "CONDUCTOR", "name": "Aurelio Vantini", "kind": "PERSON" }, { "role": "ORCHESTRA", "name": "Orchestra Filarmonica di Valdoria", "kind": "ENSEMBLE" }] } },
       "codec": "flac", "sample_rate": 44100, "bit_depth": 16, "channels": 2,
       "cover": { "color": "0x6b2d2d", "embed": true, "file": "folder.jpg" },
       "fake_mbids": true, "mbid_key": "beethoven-sym",
@@ -211,6 +212,7 @@
       "id": "verdi-traviata-live",
       "scenario": "Opera in 2 dischi, FLAC 24/96, live con data, PERFORMER multipli con registro vocale, nessun MBID. Una traccia contiene recitativo + aria (due parti).",
       "folder": "Verdi/La traviata - Quarenghi, Teatro Comunale di Valdoria (live 2004)",
+      "catalog": { "ownership": "PHYSICAL", "performance": { "type": "LIVE", "date": "2004-01-23", "venue": "Teatro Comunale di Valdoria", "credits": [{ "role": "CONDUCTOR", "name": "Benedetta Quarenghi", "kind": "PERSON" }, { "role": "ORCHESTRA", "name": "Orchestra del Teatro Comunale di Valdoria", "kind": "ENSEMBLE" }, { "role": "CHOIR", "name": "Coro del Teatro Comunale di Valdoria", "kind": "ENSEMBLE" }], "cast": { "Violetta Valéry": "Mirella Santangeli", "Alfredo Germont": "Tomás Ilarregui", "Giorgio Germont": "Viktor Haldorsen", "Flora Bervoix": "Ines Calabrò" } } },
       "codec": "flac", "sample_rate": 96000, "bit_depth": 24, "channels": 2,
       "cover": { "color": "0x7a1f3d", "embed": true, "file": "cover.jpg" },
       "filename": "{disc}-{track:02} {title}",
@@ -253,6 +255,7 @@
       "id": "bach-goldberg-cue",
       "scenario": "Un unico FLAC continuo con cue sheet esterno da 32 tracce: test di file_track_links con start_ms/end_ms. Ogni traccia inizia con un breve tono, così gli offset sono verificabili.",
       "folder": "Bach/Goldberg-Variationen BWV 988 - Thorsell",
+      "catalog": { "ownership": "DIGITAL_PURCHASE" },
       "codec": "flac", "sample_rate": 44100, "bit_depth": 16, "channels": 2,
       "single_file": { "name": "Bach - Goldberg-Variationen BWV 988 (Thorsell).flac", "cue": "Bach - Goldberg-Variationen BWV 988 (Thorsell).cue" },
       "album_tags": {
@@ -299,6 +302,7 @@
       "id": "mozart-compilation-messy",
       "scenario": "Compilation MP3 con tag disordinati: titoli popolari in inglese, 'K.' al posto di 'KV', numeri di traccia mancanti, artisti incoerenti, nomi file irregolari. Nessuna release corrispondente nota.",
       "folder": "Da ordinare/Download/2019/Mozart Gold",
+      "catalog": { "in_catalog": false },
       "codec": "mp3", "sample_rate": 44100, "channels": 2,
       "auto_tags": false,
       "discs": [{ "tracks": [
@@ -314,6 +318,7 @@
       "id": "vivaldi-untagged",
       "scenario": "Rip senza alcun tag e con nomi file anonimi: si può riconoscere solo da durata, numero di file e posizione. Quattro works distinte in un'unica release.",
       "folder": "rip_2009_disco_senza_nome",
+      "catalog": { "title": "Le quattro stagioni", "ownership": "RIP" },
       "codec": "flac", "sample_rate": 44100, "bit_depth": 16, "channels": 2,
       "auto_tags": false,
       "filename": "{track:02}",
@@ -336,6 +341,7 @@
       "id": "piano-op27-alac",
       "scenario": "ALAC (.m4a) 16/44.1 (a 24 bit l'encoder ALAC di ffmpeg non comprime il silenzio). Collisione di numeri d'opus: Chopin op. 27 e Beethoven op. 27 n. 2 nella stessa release; titolo popolare 'Moonlight'. Stessa pianista delle Goldberg (riconoscimento dell'agente tra release). Solo l'MBID della release, non delle tracce.",
       "folder": "Piano/Notturni e sonate - Thorsell",
+      "catalog": { "ownership": "PHYSICAL" },
       "codec": "alac", "sample_rate": 44100, "bit_depth": 16, "channels": 2,
       "cover": { "color": "0x1f3d7a", "embed": false, "file": "folder.jpg" },
       "fake_mbids": "release-only", "mbid_key": "piano-op27",
@@ -356,6 +362,7 @@
       "id": "schubert-lieder-ogg",
       "scenario": "Ogg Vorbis, mono, 22.05 kHz. Il baritono è lo stesso agente che canta Germont nella Traviata (stesso agente, ruoli diversi). Nomi tedeschi con caratteri speciali.",
       "folder": "Schubert/Lieder – Haldorsen",
+      "catalog": { "ownership": "DIGITAL_PURCHASE" },
       "codec": "vorbis", "sample_rate": 22050, "channels": 1,
       "filename": "{track:02}. {title}",
       "album_tags": {

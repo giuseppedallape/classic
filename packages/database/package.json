@@ -15,6 +15,7 @@
     "db:check-sync": "node src/cli/check-sync.ts"
   },
   "dependencies": {
+    "@classic/shared": "workspace:*",
     "drizzle-orm": "^0.45.4",
     "postgres": "^4.2.0"
   },

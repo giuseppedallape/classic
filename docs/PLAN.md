@@ -78,7 +78,9 @@
 - [x] M1.3 — schema `discography` + vista `recording_effective_credits`.
 - [x] M1.4 — schemi `library` e `storage` + viste `owned_works` e `owned_work_releases`.
 - [x] M1.5 — schema `system` (coda dei job, voci di import ad albero) e tabelle `metadata.*_identifiers`.
-- [ ] M1.6 — fixture di dominio dal manifest della libreria finta; criteri di accettazione §9.
+- [x] M1.6 — fixture di dominio dal manifest della libreria finta (`loadFakeLibrary`); criteri di accettazione §9 verificati sull'intera libreria (`acceptance.test.ts`). I criteri 13, 14 e 16 sono coperti dai test di `library`/`storage` e, per il `locked`, lo saranno dall'import (M5).
+
+**M1 completata il 2026-12-02.**
 
 ---
 
