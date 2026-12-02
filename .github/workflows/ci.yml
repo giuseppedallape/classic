@@ -20,6 +20,8 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
       - run: pnpm typecheck
+      - name: Schema Drizzle e migrazioni allineati
+        run: pnpm db:check-sync
       - name: Genera la libreria finta
         run: pnpm fixtures:library
       # Testcontainers usa il Docker preinstallato sul runner

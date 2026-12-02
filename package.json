@@ -14,7 +14,11 @@
     "typecheck": "pnpm -r typecheck",
     "test": "vitest run",
     "test:watch": "vitest",
-    "fixtures:library": "node tools/fake-library/generate.mjs"
+    "fixtures:library": "node tools/fake-library/generate.mjs",
+    "db:generate": "pnpm --filter @classic/database db:generate",
+    "db:migrate": "pnpm --filter @classic/database db:migrate",
+    "db:seed": "pnpm --filter @classic/database db:seed",
+    "db:check-sync": "pnpm --filter @classic/database db:check-sync"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.9",

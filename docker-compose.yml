@@ -19,7 +19,8 @@ services:
     build: .
     environment:
       DATABASE_URL: postgres://${POSTGRES_USER:-classic}:${POSTGRES_PASSWORD:-classic}@db:5432/${POSTGRES_DB:-classic}
-      API_TOKEN: ${API_TOKEN:?imposta API_TOKEN nel file .env (openssl rand -hex 32)}
+      # obbligatorio: senza un token valido l'API si rifiuta di partire (D-14)
+      API_TOKEN: ${API_TOKEN:-}
       LOG_LEVEL: ${LOG_LEVEL:-info}
     ports:
       - "127.0.0.1:${API_PORT:-3000}:3000"

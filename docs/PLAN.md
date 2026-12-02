@@ -71,6 +71,15 @@
 
 **Rischio principale:** volere tutto lo schema in una sola PR. Proposta: una PR per schema Postgres, ognuna con i suoi test.
 
+**Avanzamento**
+
+- [x] M1.1 — helper di schema; `metadata.metadata_sources`; schema `people`; seed di fonti e ruoli; database di test clonati da template; controllo in CI che schema e migrazioni siano allineati (`pnpm db:check-sync`).
+- [ ] M1.2 — schema `catalog` (works, parti con trigger anti-ciclo, titoli, cataloghi, personaggi, vocabolari) + estensioni `pg_trgm`/`unaccent`.
+- [ ] M1.3 — schema `discography`.
+- [ ] M1.4 — schemi `library` e `storage` + vista `owned_works`.
+- [ ] M1.5 — schema `system` e tabelle `metadata.*_identifiers`.
+- [ ] M1.6 — fixture di dominio dal manifest della libreria finta; criteri di accettazione §9.
+
 ---
 
 ## M2 — API core: catalog + people
