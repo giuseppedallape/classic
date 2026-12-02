@@ -61,7 +61,11 @@ const fakeMbid = (key) => {
 };
 
 const sanitize = (s) =>
-  s.replace(/:\s*/g, ' - ').replace(/[\\/*?"<>|]/g, '').replace(/\s+/g, ' ').trim();
+  s
+    .replace(/:\s*/g, ' - ')
+    .replace(/[\\/*?"<>|]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
 
 const EXT = { flac: 'flac', mp3: 'mp3', alac: 'm4a', vorbis: 'ogg' };
 
@@ -102,7 +106,16 @@ function codecArgs({ codec, bit_depth: bits }) {
       return ['-c:a', 'libmp3lame', '-q:a', '9', '-id3v2_version', '4', '-write_id3v1', '0'];
     case 'alac':
       return bits === 24
-        ? ['-c:a', 'alac', '-sample_fmt', 's32p', '-bits_per_raw_sample', '24', '-movflags', 'use_metadata_tags']
+        ? [
+            '-c:a',
+            'alac',
+            '-sample_fmt',
+            's32p',
+            '-bits_per_raw_sample',
+            '24',
+            '-movflags',
+            'use_metadata_tags',
+          ]
         : ['-c:a', 'alac', '-sample_fmt', 's16p', '-movflags', 'use_metadata_tags'];
     case 'vorbis':
       return ['-c:a', 'libvorbis', '-q:a', '0'];
@@ -116,11 +129,26 @@ function codecArgs({ codec, bit_depth: bits }) {
 async function genAudio(out, fmt, durationMs, freq, metadataArgs = []) {
   const d = durationMs / 1000;
   await run('ffmpeg', [
-    '-hide_banner', '-loglevel', 'error', '-y',
-    '-f', 'lavfi', '-i', `sine=frequency=${freq}:sample_rate=${fmt.sample_rate}:duration=1`,
-    '-af', `volume=0.25,apad=whole_dur=${d}`,
-    '-ac', String(fmt.channels), '-ar', String(fmt.sample_rate),
-    '-map_metadata', '-1', '-fflags', '+bitexact', '-flags:a', '+bitexact',
+    '-hide_banner',
+    '-loglevel',
+    'error',
+    '-y',
+    '-f',
+    'lavfi',
+    '-i',
+    `sine=frequency=${freq}:sample_rate=${fmt.sample_rate}:duration=1`,
+    '-af',
+    `volume=0.25,apad=whole_dur=${d}`,
+    '-ac',
+    String(fmt.channels),
+    '-ar',
+    String(fmt.sample_rate),
+    '-map_metadata',
+    '-1',
+    '-fflags',
+    '+bitexact',
+    '-flags:a',
+    '+bitexact',
     ...codecArgs(fmt),
     ...metadataArgs,
     out,
@@ -129,13 +157,24 @@ async function genAudio(out, fmt, durationMs, freq, metadataArgs = []) {
 
 // ---------- tag ----------
 const FFMPEG_KEYS = {
-  TITLE: 'title', ARTIST: 'artist', ALBUM: 'album', ALBUMARTIST: 'album_artist',
-  COMPOSER: 'composer', DATE: 'date', GENRE: 'genre', COMMENT: 'comment',
+  TITLE: 'title',
+  ARTIST: 'artist',
+  ALBUM: 'album',
+  ALBUMARTIST: 'album_artist',
+  COMPOSER: 'composer',
+  DATE: 'date',
+  GENRE: 'genre',
+  COMMENT: 'comment',
 };
 const MP3_KEYS = {
-  ...FFMPEG_KEYS, CONDUCTOR: 'TPE3', LABEL: 'publisher', LYRICIST: 'TEXT',
-  MUSICBRAINZ_ALBUMID: 'MusicBrainz Album Id', MUSICBRAINZ_RELEASEGROUPID: 'MusicBrainz Release Group Id',
-  MUSICBRAINZ_RELEASETRACKID: 'MusicBrainz Release Track Id', MUSICBRAINZ_TRACKID: 'MusicBrainz Track Id',
+  ...FFMPEG_KEYS,
+  CONDUCTOR: 'TPE3',
+  LABEL: 'publisher',
+  LYRICIST: 'TEXT',
+  MUSICBRAINZ_ALBUMID: 'MusicBrainz Album Id',
+  MUSICBRAINZ_RELEASEGROUPID: 'MusicBrainz Release Group Id',
+  MUSICBRAINZ_RELEASETRACKID: 'MusicBrainz Release Track Id',
+  MUSICBRAINZ_TRACKID: 'MusicBrainz Track Id',
   MUSICBRAINZ_WORKID: 'MusicBrainz Work Id',
 };
 
@@ -144,7 +183,8 @@ function ffmpegMetadataArgs(tags, codec) {
   const t = { ...tags };
   const res = [];
   const push = (k, v) => res.push('-metadata', `${k}=${Array.isArray(v) ? v.join('; ') : v}`);
-  if (t.TRACKNUMBER) push('track', t.TRACKTOTAL ? `${t.TRACKNUMBER}/${t.TRACKTOTAL}` : t.TRACKNUMBER);
+  if (t.TRACKNUMBER)
+    push('track', t.TRACKTOTAL ? `${t.TRACKNUMBER}/${t.TRACKTOTAL}` : t.TRACKNUMBER);
   if (t.DISCNUMBER) push('disc', t.DISCTOTAL ? `${t.DISCNUMBER}/${t.DISCTOTAL}` : t.DISCNUMBER);
   for (const k of ['TRACKNUMBER', 'TRACKTOTAL', 'DISCNUMBER', 'DISCTOTAL']) delete t[k];
   const map = codec === 'mp3' ? MP3_KEYS : FFMPEG_KEYS;
@@ -166,8 +206,17 @@ async function writeFlacTags(file, tags, picture) {
 
 async function genCover(file, color) {
   await run('ffmpeg', [
-    '-hide_banner', '-loglevel', 'error', '-y',
-    '-f', 'lavfi', '-i', `color=c=${color}:s=500x500`, '-frames:v', '1', file,
+    '-hide_banner',
+    '-loglevel',
+    'error',
+    '-y',
+    '-f',
+    'lavfi',
+    '-i',
+    `color=c=${color}:s=500x500`,
+    '-frames:v',
+    '1',
+    file,
   ]);
 }
 
@@ -284,14 +333,33 @@ async function buildSingleFile(rel, dir, tracks) {
   const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'fake-library-'));
   try {
     const wavFmt = { ...rel, codec: 'wav' };
-    const segs = tracks.map((t, i) => ({ ...t, wav: path.join(tmpDir, `${String(i).padStart(3, '0')}.wav`) }));
+    const segs = tracks.map((t, i) => ({
+      ...t,
+      wav: path.join(tmpDir, `${String(i).padStart(3, '0')}.wav`),
+    }));
     await pool(segs, jobs, (s) => genAudio(s.wav, wavFmt, s.durationMs, s.freq));
     const list = path.join(tmpDir, 'list.txt');
     await fs.writeFile(list, segs.map((s) => `file '${s.wav}'`).join('\n'));
     const file = path.join(dir, rel.single_file.name);
     await run('ffmpeg', [
-      '-hide_banner', '-loglevel', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', list,
-      '-map_metadata', '-1', '-fflags', '+bitexact', '-flags:a', '+bitexact', ...codecArgs(rel), file,
+      '-hide_banner',
+      '-loglevel',
+      'error',
+      '-y',
+      '-f',
+      'concat',
+      '-safe',
+      '0',
+      '-i',
+      list,
+      '-map_metadata',
+      '-1',
+      '-fflags',
+      '+bitexact',
+      '-flags:a',
+      '+bitexact',
+      ...codecArgs(rel),
+      file,
     ]);
     await writeFlacTags(file, rel.album_tags ?? {}, null);
 
@@ -357,7 +425,9 @@ function prng(seed) {
 async function buildExtra(x) {
   const to = path.join(outDir, x.to);
   await fs.mkdir(path.dirname(to), { recursive: true });
-  const src = x.from && path.join(outDir, generatedPath.get(`${x.from.release}|${x.from.disc}|${x.from.track}`) ?? '');
+  const src =
+    x.from &&
+    path.join(outDir, generatedPath.get(`${x.from.release}|${x.from.disc}|${x.from.track}`) ?? '');
   if (x.from && !generatedPath.has(`${x.from.release}|${x.from.disc}|${x.from.track}`)) {
     console.warn(`  salto extra "${x.to}": la sorgente non è stata generata`);
     return;
@@ -369,7 +439,8 @@ async function buildExtra(x) {
     case 'retag': {
       await fs.copyFile(src, to);
       const argv = [];
-      for (const [k, v] of Object.entries(x.set_tags)) argv.push(`--remove-tag=${k}`, `--set-tag=${k}=${v}`);
+      for (const [k, v] of Object.entries(x.set_tags))
+        argv.push(`--remove-tag=${k}`, `--set-tag=${k}=${v}`);
       await run('metaflac', [...argv, to]);
       break;
     }
@@ -405,7 +476,9 @@ async function buildExtra(x) {
 try {
   const entries = await fs.readdir(outDir);
   if (entries.length && !entries.includes('_index.json')) {
-    console.error(`${outDir} non è vuota e non contiene _index.json: mi fermo per non cancellare file non miei.`);
+    console.error(
+      `${outDir} non è vuota e non contiene _index.json: mi fermo per non cancellare file non miei.`,
+    );
     process.exit(1);
   }
   await fs.rm(outDir, { recursive: true, force: true });

@@ -4,16 +4,16 @@
 > **Versione 1.1 — 2 dicembre 2026.** Sostituisce `classical_library_engine_design_spec.docx` (v1.0).
 > Le decisioni prese in questa revisione sono numerate (`D-xx`) e raccolte nell'[Appendice A](#appendice-a--registro-delle-decisioni).
 
-| Voce | Decisione |
-|---|---|
-| Prodotto | Backend open source per catalogare una libreria musicale personale, con priorità a classica e opera |
-| Architettura | Single-user, self-hosted, monolite modulare |
-| Database | PostgreSQL ≥ 15 (immagine di riferimento: 17) |
-| Runtime / API | Node.js 24 LTS + TypeScript (strict); Fastify 5 |
-| ORM / migrazioni | Drizzle ORM + Drizzle Kit; lo schema TypeScript è la fonte di verità |
-| Storage | Filesystem locale e S3-compatible, tramite adapter |
-| Import metadata | Ibrido e assistito: le fonti esterne propongono, l'utente conferma |
-| Frontend | Fuori scope; previsto in futuro |
+| Voce             | Decisione                                                                                           |
+| ---------------- | --------------------------------------------------------------------------------------------------- |
+| Prodotto         | Backend open source per catalogare una libreria musicale personale, con priorità a classica e opera |
+| Architettura     | Single-user, self-hosted, monolite modulare                                                         |
+| Database         | PostgreSQL ≥ 15 (immagine di riferimento: 17)                                                       |
+| Runtime / API    | Node.js 24 LTS + TypeScript (strict); Fastify 5                                                     |
+| ORM / migrazioni | Drizzle ORM + Drizzle Kit; lo schema TypeScript è la fonte di verità                                |
+| Storage          | Filesystem locale e S3-compatible, tramite adapter                                                  |
+| Import metadata  | Ibrido e assistito: le fonti esterne propongono, l'utente conferma                                  |
+| Frontend         | Fuori scope; previsto in futuro                                                                     |
 
 **Obiettivo:** costruire prima un modello dati affidabile, indipendente dal frontend e dalle fonti esterne.
 
@@ -28,7 +28,7 @@ Classical Music Library Engine è un backend self-hosted e open source per catal
 - **Single-user:** una sola libreria personale; niente tenant né gestione multiutente. L'API è comunque protetta da un token statico (D-14).
 - **Catalogo personale, non enciclopedia:** il "catalogo" mostrato di default è l'insieme delle composizioni raggiungibili dalle pubblicazioni possedute (D-06).
 - **Profondità completa:** opere, movimenti, atti, scene, arie, recitativi, variazioni e sezioni gerarchiche a profondità arbitraria.
-- **Esecuzione e traccia sono livelli distinti:** una *performance* è l'interpretazione completa di una composizione; una *recording* è il singolo oggetto sonoro a livello di traccia (D-05).
+- **Esecuzione e traccia sono livelli distinti:** una _performance_ è l'interpretazione completa di una composizione; una _recording_ è il singolo oggetto sonoro a livello di traccia (D-05).
 - **Storage indipendente dal provider:** locale e remoto; più copie fisiche dello stesso file.
 - **Importazione assistita:** le fonti esterne propongono corrispondenze, l'utente conferma o rifiuta. Le fonti sono provider, non autorità; il catalogo interno usa UUID propri.
 - **Possesso ancorato alla pubblicazione** (release), non alla composizione né al singolo file.
@@ -69,32 +69,32 @@ Il database rappresenta la conoscenza musicale, non l'organizzazione dei file au
 
 Un'unica applicazione Node.js (API + worker in-process) e un unico database PostgreSQL suddiviso in schemi logici. I domini sono moduli applicativi, non servizi indipendenti.
 
-| Schema | Responsabilità | Entità principali |
-|---|---|---|
-| `catalog` | Composizioni, struttura, personaggi | `works`, `work_titles`, `work_parts`, `work_credits`, `catalogues`, `work_catalogue_numbers`, `dramatic_roles`, vocabolari |
-| `people` | Persone, ensemble, organizzazioni, ruoli | `agents`, `persons`, `ensembles`, `agent_aliases`, `credit_roles` |
-| `discography` | Esecuzioni, registrazioni, pubblicazioni | `performances`, `recordings`, `release_groups`, `releases`, `release_media`, `release_tracks`, `labels` |
-| `library` | Collezione posseduta e file | `library_releases`, `media_files`, `file_track_links`, `file_analysis`, vista `owned_works` |
-| `storage` | Provider e copie fisiche | `storage_locations`, `file_locations` |
-| `metadata` | Fonti e identificativi esterni | `metadata_sources`, `*_identifiers` |
-| `system` | Job e revisione import | `jobs`, `import_items` |
+| Schema        | Responsabilità                           | Entità principali                                                                                                          |
+| ------------- | ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `catalog`     | Composizioni, struttura, personaggi      | `works`, `work_titles`, `work_parts`, `work_credits`, `catalogues`, `work_catalogue_numbers`, `dramatic_roles`, vocabolari |
+| `people`      | Persone, ensemble, organizzazioni, ruoli | `agents`, `persons`, `ensembles`, `agent_aliases`, `credit_roles`                                                          |
+| `discography` | Esecuzioni, registrazioni, pubblicazioni | `performances`, `recordings`, `release_groups`, `releases`, `release_media`, `release_tracks`, `labels`                    |
+| `library`     | Collezione posseduta e file              | `library_releases`, `media_files`, `file_track_links`, `file_analysis`, vista `owned_works`                                |
+| `storage`     | Provider e copie fisiche                 | `storage_locations`, `file_locations`                                                                                      |
+| `metadata`    | Fonti e identificativi esterni           | `metadata_sources`, `*_identifiers`                                                                                        |
+| `system`      | Job e revisione import                   | `jobs`, `import_items`                                                                                                     |
 
 ### 3.1 Stack
 
-| Componente | Tecnologia | Nota |
-|---|---|---|
-| Runtime | Node.js 24 LTS + TypeScript strict | ESM |
-| Monorepo | pnpm workspaces | |
-| HTTP API | Fastify 5 | OpenAPI generato dagli schemi Zod (`fastify-type-provider-zod` + `@fastify/swagger`) |
-| Validazione | Zod | request, response, payload dei provider, configurazione |
-| Database | PostgreSQL ≥ 15 | compose usa `postgres:17` |
-| ORM | Drizzle ORM | query esplicite, niente magia |
-| Migrazioni | Drizzle Kit | generate dallo schema TS + migrazioni SQL custom per trigger/viste (D-04) |
-| Analisi audio | FFmpeg / FFprobe | invocati come processo esterno |
-| Storage | adapter `local` + `s3` (`@aws-sdk/client-s3`) | interfaccia comune |
-| Test | Vitest + Testcontainers (PostgreSQL reale) | niente mock del database |
-| Lint/format | Biome | |
-| Logging | pino (integrato in Fastify) | |
+| Componente    | Tecnologia                                    | Nota                                                                                 |
+| ------------- | --------------------------------------------- | ------------------------------------------------------------------------------------ |
+| Runtime       | Node.js 24 LTS + TypeScript strict            | ESM                                                                                  |
+| Monorepo      | pnpm workspaces                               |                                                                                      |
+| HTTP API      | Fastify 5                                     | OpenAPI generato dagli schemi Zod (`fastify-type-provider-zod` + `@fastify/swagger`) |
+| Validazione   | Zod                                           | request, response, payload dei provider, configurazione                              |
+| Database      | PostgreSQL ≥ 15                               | compose usa `postgres:17`                                                            |
+| ORM           | Drizzle ORM                                   | query esplicite, niente magia                                                        |
+| Migrazioni    | Drizzle Kit                                   | generate dallo schema TS + migrazioni SQL custom per trigger/viste (D-04)            |
+| Analisi audio | FFmpeg / FFprobe                              | invocati come processo esterno                                                       |
+| Storage       | adapter `local` + `s3` (`@aws-sdk/client-s3`) | interfaccia comune                                                                   |
+| Test          | Vitest + Testcontainers (PostgreSQL reale)    | niente mock del database                                                             |
+| Lint/format   | Biome                                         |                                                                                      |
+| Logging       | pino (integrato in Fastify)                   |                                                                                      |
 
 **Regola:** nessun servizio o infrastruttura aggiuntiva senza un requisito misurabile.
 
@@ -118,22 +118,22 @@ Un'unica applicazione Node.js (API + worker in-process) e un unico database Post
 
 ### 4.1 `catalog` — composizioni
 
-| Tabella | Colonne principali | Scopo |
-|---|---|---|
-| `works` | `id`, `title` (titolo di visualizzazione), `work_type_id`, `musical_period_id`, `key_id`, `composed_begin_*`, `composed_end_*`, `description`, `metadata jsonb`, provenienza, timestamp | Composizione canonica. Nessun `composer_id`: gli autori stanno in `work_credits`. |
-| `work_titles` | `id`, `work_id`, `title`, `locale` (BCP 47, nullable), `title_type` (`ORIGINAL`, `TRANSLATION`, `POPULAR`, `SEARCH`), `is_primary` | Titoli alternativi e localizzati (D-13). Es. *Die Zauberflöte* / *Il flauto magico*; "Chiaro di luna" come `POPULAR`. |
-| `work_types` | vocabolario | `OPERA`, `SYMPHONY`, `CONCERTO`, `SONATA`, `MASS`, `CANTATA`, … |
-| `work_parts` | `id`, `work_id`, `parent_id`, `part_type_id`, `title`, `number` (testo: "I", "No. 4"), `position int`, `key_id`, `typical_duration_ms`, `metadata jsonb`, provenienza | Albero ricorsivo di movimenti, atti, scene, arie, variazioni. |
-| `work_part_types` | vocabolario | `MOVEMENT`, `ACT`, `SCENE`, `NUMBER`, `ARIA`, `RECITATIVE`, `CHORUS`, `ENSEMBLE`, `VARIATION`, `SECTION`, … |
-| `work_credits` | `id`, `work_id`, `agent_id`, `credit_role_id`, `credited_as`, `position` | Compositore, librettista, arrangiatore, paroliere, … |
-| `catalogues` | `id`, `code`, `name`, `description`, `agent_id` (nullable) | Cataloghi. `agent_id` valorizzato per i cataloghi legati a un compositore (BWV → Bach, KV → Mozart); null per quelli generici (Opus, WoO è invece di Beethoven). |
-| `work_catalogue_numbers` | `id`, `work_id`, `catalogue_id`, `number` (come scritto: "1007", "XVI:52"), `number_sort` (chiave normalizzata per ordinamento), `qualifier` (edizione/variante, es. `K6`), `is_primary` | Numeri di catalogo multipli per work (D-02, D-03). |
-| `musical_keys` | vocabolario (`C_MAJOR`, `C_SHARP_MINOR`, …, incluse le enarmoniche) | Tonalità. |
-| `musical_periods` | vocabolario + `begin_year`, `end_year` | Barocco, Classicismo, Romanticismo, … |
-| `genres`, `work_genres` | gerarchia (`parent_id`) + N:M | Classificazione. |
-| `instruments`, `work_instruments` | gerarchia + N:M (`count`, `is_solo`) | Organico. |
-| `voice_types` | vocabolario | `SOPRANO`, `MEZZO_SOPRANO`, `CONTRALTO`, `COUNTERTENOR`, `TENOR`, `BARITONE`, `BASS_BARITONE`, `BASS`, `SPEAKING`, `OTHER` |
-| `dramatic_roles` | `id`, `work_id`, `name`, `voice_type_id`, `description`, `position` | Personaggi di un'opera/lavoro teatrale (D-11). Violetta → soprano. |
+| Tabella                           | Colonne principali                                                                                                                                                                       | Scopo                                                                                                                                                            |
+| --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `works`                           | `id`, `title` (titolo di visualizzazione), `work_type_id`, `musical_period_id`, `key_id`, `composed_begin_*`, `composed_end_*`, `description`, `metadata jsonb`, provenienza, timestamp  | Composizione canonica. Nessun `composer_id`: gli autori stanno in `work_credits`.                                                                                |
+| `work_titles`                     | `id`, `work_id`, `title`, `locale` (BCP 47, nullable), `title_type` (`ORIGINAL`, `TRANSLATION`, `POPULAR`, `SEARCH`), `is_primary`                                                       | Titoli alternativi e localizzati (D-13). Es. _Die Zauberflöte_ / _Il flauto magico_; "Chiaro di luna" come `POPULAR`.                                            |
+| `work_types`                      | vocabolario                                                                                                                                                                              | `OPERA`, `SYMPHONY`, `CONCERTO`, `SONATA`, `MASS`, `CANTATA`, …                                                                                                  |
+| `work_parts`                      | `id`, `work_id`, `parent_id`, `part_type_id`, `title`, `number` (testo: "I", "No. 4"), `position int`, `key_id`, `typical_duration_ms`, `metadata jsonb`, provenienza                    | Albero ricorsivo di movimenti, atti, scene, arie, variazioni.                                                                                                    |
+| `work_part_types`                 | vocabolario                                                                                                                                                                              | `MOVEMENT`, `ACT`, `SCENE`, `NUMBER`, `ARIA`, `RECITATIVE`, `CHORUS`, `ENSEMBLE`, `VARIATION`, `SECTION`, …                                                      |
+| `work_credits`                    | `id`, `work_id`, `agent_id`, `credit_role_id`, `credited_as`, `position`                                                                                                                 | Compositore, librettista, arrangiatore, paroliere, …                                                                                                             |
+| `catalogues`                      | `id`, `code`, `name`, `description`, `agent_id` (nullable)                                                                                                                               | Cataloghi. `agent_id` valorizzato per i cataloghi legati a un compositore (BWV → Bach, KV → Mozart); null per quelli generici (Opus, WoO è invece di Beethoven). |
+| `work_catalogue_numbers`          | `id`, `work_id`, `catalogue_id`, `number` (come scritto: "1007", "XVI:52"), `number_sort` (chiave normalizzata per ordinamento), `qualifier` (edizione/variante, es. `K6`), `is_primary` | Numeri di catalogo multipli per work (D-02, D-03).                                                                                                               |
+| `musical_keys`                    | vocabolario (`C_MAJOR`, `C_SHARP_MINOR`, …, incluse le enarmoniche)                                                                                                                      | Tonalità.                                                                                                                                                        |
+| `musical_periods`                 | vocabolario + `begin_year`, `end_year`                                                                                                                                                   | Barocco, Classicismo, Romanticismo, …                                                                                                                            |
+| `genres`, `work_genres`           | gerarchia (`parent_id`) + N:M                                                                                                                                                            | Classificazione.                                                                                                                                                 |
+| `instruments`, `work_instruments` | gerarchia + N:M (`count`, `is_solo`)                                                                                                                                                     | Organico.                                                                                                                                                        |
+| `voice_types`                     | vocabolario                                                                                                                                                                              | `SOPRANO`, `MEZZO_SOPRANO`, `CONTRALTO`, `COUNTERTENOR`, `TENOR`, `BARITONE`, `BASS_BARITONE`, `BASS`, `SPEAKING`, `OTHER`                                       |
+| `dramatic_roles`                  | `id`, `work_id`, `name`, `voice_type_id`, `description`, `position`                                                                                                                      | Personaggi di un'opera/lavoro teatrale (D-11). Violetta → soprano.                                                                                               |
 
 #### 4.1.1 Gerarchia `work_parts`
 
@@ -159,13 +159,13 @@ Vincoli (tutti a livello DB):
 
 ### 4.2 `people` — agenti
 
-| Tabella | Colonne | Scopo |
-|---|---|---|
-| `agents` | `id`, `agent_kind` (`PERSON`, `ENSEMBLE`, `ORGANIZATION`), `name`, `sort_name`, `disambiguation`, provenienza; `UNIQUE (id, agent_kind)` | Identità comune di chi riceve crediti. |
-| `persons` | `agent_id` (PK), `agent_kind` (CHECK = `PERSON`), `birth_*`, `death_*`, `biography` | Estensione per persona fisica. |
-| `ensembles` | `agent_id` (PK), `agent_kind` (CHECK = `ENSEMBLE`), `ensemble_kind` (`ORCHESTRA`, `CHOIR`, `CHAMBER`, `BAND`, `OTHER`), `founded_*`, `disbanded_*`, `biography` | Estensione per orchestre, cori, ensemble. |
-| `agent_aliases` | `id`, `agent_id`, `alias`, `sort_name`, `locale`, `alias_type` (`LEGAL`, `TRANSLITERATION`, `SPELLING`, `SEARCH`) | Varianti di nome (Čajkovskij / Tchaikovsky). |
-| `credit_roles` | vocabolario + `context` (`WORK`, `PERFORMANCE`, `RELEASE`, `ANY`) | Ruoli ammessi. |
+| Tabella         | Colonne                                                                                                                                                         | Scopo                                        |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
+| `agents`        | `id`, `agent_kind` (`PERSON`, `ENSEMBLE`, `ORGANIZATION`), `name`, `sort_name`, `disambiguation`, provenienza; `UNIQUE (id, agent_kind)`                        | Identità comune di chi riceve crediti.       |
+| `persons`       | `agent_id` (PK), `agent_kind` (CHECK = `PERSON`), `birth_*`, `death_*`, `biography`                                                                             | Estensione per persona fisica.               |
+| `ensembles`     | `agent_id` (PK), `agent_kind` (CHECK = `ENSEMBLE`), `ensemble_kind` (`ORCHESTRA`, `CHOIR`, `CHAMBER`, `BAND`, `OTHER`), `founded_*`, `disbanded_*`, `biography` | Estensione per orchestre, cori, ensemble.    |
+| `agent_aliases` | `id`, `agent_id`, `alias`, `sort_name`, `locale`, `alias_type` (`LEGAL`, `TRANSLITERATION`, `SPELLING`, `SEARCH`)                                               | Varianti di nome (Čajkovskij / Tchaikovsky). |
+| `credit_roles`  | vocabolario + `context` (`WORK`, `PERFORMANCE`, `RELEASE`, `ANY`)                                                                                               | Ruoli ammessi.                               |
 
 - **Coerenza dei sottotipi** (D-17), a livello DB: `persons(agent_id, agent_kind)` e `ensembles(agent_id, agent_kind)` hanno FK composta verso `agents(id, agent_kind)`, con `agent_kind` fissato da CHECK. Un agent `ENSEMBLE` non può avere una riga in `persons`.
 - **Contesto dei ruoli:** validato dal service (un ruolo `PERFORMANCE` non può comparire in `work_credits`), con test d'integrazione.
@@ -178,24 +178,24 @@ Il modello a due livelli (D-05):
 - **Performance:** un'interpretazione di **una** composizione da parte di certi interpreti, in una certa occasione (studio, live, broadcast). Porta i crediti principali (direttore, orchestra, solisti) e il cast operistico.
 - **Recording:** il singolo oggetto sonoro a livello di traccia (compatibile con il concetto di recording di MusicBrainz). Appartiene di solito a una performance (`performance_id`) e si mappa a una o più `work_parts`.
 
-Così la *Sinfonia n. 5 di Beethoven diretta da Kleiber nel 1974* è **una** performance e **quattro** recordings. Un remaster ristampato in un'altra release **riusa** le stesse recordings; una take alternativa è una recording **diversa** (D-08).
+Così la _Sinfonia n. 5 di Beethoven diretta da Kleiber nel 1974_ è **una** performance e **quattro** recordings. Un remaster ristampato in un'altra release **riusa** le stesse recordings; una take alternativa è una recording **diversa** (D-08).
 
-| Tabella | Colonne | Scopo |
-|---|---|---|
-| `performances` | `id`, `work_id`, `performance_type` (`STUDIO`, `LIVE`, `BROADCAST`, `REHEARSAL`, `UNKNOWN`), `date_begin_*`, `date_end_*`, `venue` (testo), `notes`, provenienza; `UNIQUE (id, work_id)` | Interpretazione completa di una work. |
-| `performance_credits` | `id`, `performance_id`, `agent_id`, `credit_role_id`, `instrument_id` (nullable), `credited_as`, `position` | Direttore, orchestra, coro, solisti, … |
-| `performance_cast` | `id`, `performance_id`, `work_id`, `dramatic_role_id`, `agent_id`, `credited_as`, `position` | Chi canta quale personaggio. FK composte `(performance_id, work_id) → performances(id, work_id)` e `(dramatic_role_id, work_id) → dramatic_roles(id, work_id)`: il personaggio appartiene per costruzione alla work eseguita (D-11). |
-| `recordings` | `id`, `performance_id` (nullable), `title`, `duration_ms`, `notes`, provenienza | Oggetto sonoro a livello di traccia. |
-| `recording_works` | `id`, `recording_id`, `work_id`, `work_part_id` (nullable), `position`, `is_partial` | Cosa contiene la recording. FK composta `(work_part_id, work_id) → work_parts(id, work_id)`. `UNIQUE NULLS NOT DISTINCT (recording_id, work_id, work_part_id)`. |
-| `recording_credits` | come `performance_credits`, su `recording_id` | Crediti aggiuntivi o, per recordings senza performance, crediti completi. |
-| `release_groups` | `id`, `title`, `display_artist`, provenienza | Famiglia di edizioni della stessa pubblicazione. |
-| `releases` | `id`, `release_group_id`, `title`, `display_artist` (testo, come stampato), `date_*`, `country` (ISO 3166-1), `barcode`, `packaging`, `status` (`OFFICIAL`, `PROMOTION`, `BOOTLEG`, `PSEUDO`), `notes`, provenienza | Edizione specifica. |
-| `release_labels` | `id`, `release_id`, `label_id` (nullable), `catalog_number` (nullable), `position` | N:M etichette/numeri di catalogo (D-09): cofanetti, coedizioni. |
-| `release_credits` | `id`, `release_id`, `agent_id`, `credit_role_id`, `credited_as`, `position` | Produttore, note di copertina, remastering, … |
-| `release_media` | `id`, `release_id`, `position`, `format` (`CD`, `SACD`, `LP`, `CASSETTE`, `DIGITAL`, `BLU_RAY_AUDIO`, `OTHER`), `title`; `UNIQUE (release_id, position)` | Singolo supporto. |
-| `release_tracks` | `id`, `release_medium_id`, `position` (ordinale), `number` (come stampato: "4", "A1"), `title` (come stampato), `duration_ms`, `recording_id` (nullable); `UNIQUE (release_medium_id, position)` | Traccia sul supporto (D-09: il titolo stampato resta separato dal canonico). |
-| `release_track_works` | `id`, `release_track_id`, `work_id`, `work_part_id` (nullable), `position`; FK composta come sopra | Mapping diretto traccia → work/parte, **solo** per tracce senza recording (D-07). |
-| `labels` | `id`, `name`, `sort_name`, provenienza | Etichette. |
+| Tabella               | Colonne                                                                                                                                                                                                             | Scopo                                                                                                                                                                                                                                |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `performances`        | `id`, `work_id`, `performance_type` (`STUDIO`, `LIVE`, `BROADCAST`, `REHEARSAL`, `UNKNOWN`), `date_begin_*`, `date_end_*`, `venue` (testo), `notes`, provenienza; `UNIQUE (id, work_id)`                            | Interpretazione completa di una work.                                                                                                                                                                                                |
+| `performance_credits` | `id`, `performance_id`, `agent_id`, `credit_role_id`, `instrument_id` (nullable), `credited_as`, `position`                                                                                                         | Direttore, orchestra, coro, solisti, …                                                                                                                                                                                               |
+| `performance_cast`    | `id`, `performance_id`, `work_id`, `dramatic_role_id`, `agent_id`, `credited_as`, `position`                                                                                                                        | Chi canta quale personaggio. FK composte `(performance_id, work_id) → performances(id, work_id)` e `(dramatic_role_id, work_id) → dramatic_roles(id, work_id)`: il personaggio appartiene per costruzione alla work eseguita (D-11). |
+| `recordings`          | `id`, `performance_id` (nullable), `title`, `duration_ms`, `notes`, provenienza                                                                                                                                     | Oggetto sonoro a livello di traccia.                                                                                                                                                                                                 |
+| `recording_works`     | `id`, `recording_id`, `work_id`, `work_part_id` (nullable), `position`, `is_partial`                                                                                                                                | Cosa contiene la recording. FK composta `(work_part_id, work_id) → work_parts(id, work_id)`. `UNIQUE NULLS NOT DISTINCT (recording_id, work_id, work_part_id)`.                                                                      |
+| `recording_credits`   | come `performance_credits`, su `recording_id`                                                                                                                                                                       | Crediti aggiuntivi o, per recordings senza performance, crediti completi.                                                                                                                                                            |
+| `release_groups`      | `id`, `title`, `display_artist`, provenienza                                                                                                                                                                        | Famiglia di edizioni della stessa pubblicazione.                                                                                                                                                                                     |
+| `releases`            | `id`, `release_group_id`, `title`, `display_artist` (testo, come stampato), `date_*`, `country` (ISO 3166-1), `barcode`, `packaging`, `status` (`OFFICIAL`, `PROMOTION`, `BOOTLEG`, `PSEUDO`), `notes`, provenienza | Edizione specifica.                                                                                                                                                                                                                  |
+| `release_labels`      | `id`, `release_id`, `label_id` (nullable), `catalog_number` (nullable), `position`                                                                                                                                  | N:M etichette/numeri di catalogo (D-09): cofanetti, coedizioni.                                                                                                                                                                      |
+| `release_credits`     | `id`, `release_id`, `agent_id`, `credit_role_id`, `credited_as`, `position`                                                                                                                                         | Produttore, note di copertina, remastering, …                                                                                                                                                                                        |
+| `release_media`       | `id`, `release_id`, `position`, `format` (`CD`, `SACD`, `LP`, `CASSETTE`, `DIGITAL`, `BLU_RAY_AUDIO`, `OTHER`), `title`; `UNIQUE (release_id, position)`                                                            | Singolo supporto.                                                                                                                                                                                                                    |
+| `release_tracks`      | `id`, `release_medium_id`, `position` (ordinale), `number` (come stampato: "4", "A1"), `title` (come stampato), `duration_ms`, `recording_id` (nullable); `UNIQUE (release_medium_id, position)`                    | Traccia sul supporto (D-09: il titolo stampato resta separato dal canonico).                                                                                                                                                         |
+| `release_track_works` | `id`, `release_track_id`, `work_id`, `work_part_id` (nullable), `position`; FK composta come sopra                                                                                                                  | Mapping diretto traccia → work/parte, **solo** per tracce senza recording (D-07).                                                                                                                                                    |
+| `labels`              | `id`, `name`, `sort_name`, provenienza                                                                                                                                                                              | Etichette.                                                                                                                                                                                                                           |
 
 **Mapping traccia ↔ musica (D-07):**
 
@@ -206,27 +206,27 @@ Così la *Sinfonia n. 5 di Beethoven diretta da Kleiber nel 1974* è **una** per
 
 ### 4.4 Distinzione semantica obbligatoria
 
-| Concetto | Significato | Esempio |
-|---|---|---|
-| Work | Composizione astratta | *La traviata* di Verdi |
-| Work part | Sezione interna | Atto I / "Sempre libera" |
-| Dramatic role | Personaggio della work | Violetta Valéry (soprano) |
-| Performance | Un'interpretazione completa | *La traviata*, Kleiber, Monaco 1976–77 |
-| Recording | Oggetto sonoro a livello di traccia | "Sempre libera" di quella performance |
-| Release | Edizione discografica | Edizione CD di un'etichetta, 2 dischi |
-| Release medium | Singolo supporto | CD 1 |
-| Release track | Traccia sul supporto | CD 1, traccia 9 |
-| Media file | File digitale indicizzato | FLAC sul NAS |
-| File location | Copia fisica del file | stesso FLAC su S3 |
+| Concetto       | Significato                         | Esempio                                |
+| -------------- | ----------------------------------- | -------------------------------------- |
+| Work           | Composizione astratta               | _La traviata_ di Verdi                 |
+| Work part      | Sezione interna                     | Atto I / "Sempre libera"               |
+| Dramatic role  | Personaggio della work              | Violetta Valéry (soprano)              |
+| Performance    | Un'interpretazione completa         | _La traviata_, Kleiber, Monaco 1976–77 |
+| Recording      | Oggetto sonoro a livello di traccia | "Sempre libera" di quella performance  |
+| Release        | Edizione discografica               | Edizione CD di un'etichetta, 2 dischi  |
+| Release medium | Singolo supporto                    | CD 1                                   |
+| Release track  | Traccia sul supporto                | CD 1, traccia 9                        |
+| Media file     | File digitale indicizzato           | FLAC sul NAS                           |
+| File location  | Copia fisica del file               | stesso FLAC su S3                      |
 
 ### 4.5 `library` — collezione posseduta
 
-| Tabella | Colonne | Scopo |
-|---|---|---|
-| `library_releases` | `id`, `release_id` (unique), `ownership_type` (`PHYSICAL`, `DIGITAL_PURCHASE`, `RIP`, `OTHER`), `acquired_on` (date, nullable), `notes`, timestamp | Ancora del possesso. |
-| `media_files` | `id`, `sha256` (unique), `audio_hash`, `size_bytes`, `original_filename`, `container`, `codec`, `duration_ms`, `bitrate`, `sample_rate`, `bit_depth`, `channels`, `embedded_tags jsonb`, `import_status`, timestamp | Identità logica del file. |
-| `file_track_links` | `id`, `media_file_id`, `release_track_id`, `start_ms`, `end_ms` (nullable), `confirmed_at`; `UNIQUE (media_file_id, release_track_id)` | File ↔ traccia; supporta file continui con cue sheet (D-07). |
-| `file_analysis` | `id`, `media_file_id`, `analyzer`, `analyzer_version`, `result jsonb`, `analyzed_at`; `UNIQUE (media_file_id, analyzer, analyzer_version)` | Risultati di analisi versionati. |
+| Tabella            | Colonne                                                                                                                                                                                                             | Scopo                                                        |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| `library_releases` | `id`, `release_id` (unique), `ownership_type` (`PHYSICAL`, `DIGITAL_PURCHASE`, `RIP`, `OTHER`), `acquired_on` (date, nullable), `notes`, timestamp                                                                  | Ancora del possesso.                                         |
+| `media_files`      | `id`, `sha256` (unique), `audio_hash`, `size_bytes`, `original_filename`, `container`, `codec`, `duration_ms`, `bitrate`, `sample_rate`, `bit_depth`, `channels`, `embedded_tags jsonb`, `import_status`, timestamp | Identità logica del file.                                    |
+| `file_track_links` | `id`, `media_file_id`, `release_track_id`, `start_ms`, `end_ms` (nullable), `confirmed_at`; `UNIQUE (media_file_id, release_track_id)`                                                                              | File ↔ traccia; supporta file continui con cue sheet (D-07). |
+| `file_analysis`    | `id`, `media_file_id`, `analyzer`, `analyzer_version`, `result jsonb`, `analyzed_at`; `UNIQUE (media_file_id, analyzer, analyzer_version)`                                                                          | Risultati di analisi versionati.                             |
 
 - **Identità del file (D-18):** `sha256` dell'intero file identifica il file logico (stessi byte = stesso `media_file`; le copie stanno in `storage.file_locations`). `audio_hash` è l'hash del solo stream audio decodificato (`ffmpeg -map 0:a -f hash -hash sha256`), non univoco: due file con lo stesso audio e tag diversi vengono segnalati come probabili duplicati, mai uniti automaticamente.
 - **`import_status`:** `DISCOVERED` → `ANALYZED` → `UNMATCHED` | `PROPOSED` → `LINKED`; `ERROR` in caso di analisi fallita. Un file `UNMATCHED` è valido a tempo indeterminato.
@@ -242,10 +242,10 @@ Così la *Sinfonia n. 5 di Beethoven diretta da Kleiber nel 1974* è **una** per
 
 ### 4.6 `storage` — provider e copie
 
-| Tabella | Colonne | Scopo |
-|---|---|---|
-| `storage_locations` | `id`, `name` (unique), `storage_type` (`LOCAL_FILESYSTEM`, `S3_COMPATIBLE`), `configuration jsonb`, `is_active` | Provider/radice. |
-| `file_locations` | `id`, `media_file_id`, `storage_location_id`, `object_key`, `is_primary`, `status` (`UNVERIFIED`, `OK`, `MISSING`, `CORRUPT`), `last_verified_at` | Copia fisica di un `media_file`. |
+| Tabella             | Colonne                                                                                                                                           | Scopo                            |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- |
+| `storage_locations` | `id`, `name` (unique), `storage_type` (`LOCAL_FILESYSTEM`, `S3_COMPATIBLE`), `configuration jsonb`, `is_active`                                   | Provider/radice.                 |
+| `file_locations`    | `id`, `media_file_id`, `storage_location_id`, `object_key`, `is_primary`, `status` (`UNVERIFIED`, `OK`, `MISSING`, `CORRUPT`), `last_verified_at` | Copia fisica di un `media_file`. |
 
 - `UNIQUE (storage_location_id, object_key)`; indice unique parziale `(media_file_id) WHERE is_primary`.
 - `object_key` è relativo alla radice del provider; nessun path assoluto in `media_files`.
@@ -254,15 +254,15 @@ Così la *Sinfonia n. 5 di Beethoven diretta da Kleiber nel 1974* è **una** per
 
 ### 4.7 `metadata` — fonti e identificativi
 
-| Tabella | Scopo |
-|---|---|
-| `metadata_sources` | Registro: `MUSICBRAINZ`, `WIKIDATA`, `OPEN_OPUS`, `MANUAL`, `INTERNAL`. |
-| `work_identifiers` | ID esterni delle works (es. MBID della work, QID Wikidata). |
-| `agent_identifiers` | ID esterni degli agents. |
-| `recording_identifiers` | ID esterni delle recordings. |
-| `release_identifiers` | ID esterni delle releases. |
-| `release_group_identifiers` | ID esterni dei release groups. |
-| `label_identifiers` | ID esterni delle etichette. |
+| Tabella                     | Scopo                                                                   |
+| --------------------------- | ----------------------------------------------------------------------- |
+| `metadata_sources`          | Registro: `MUSICBRAINZ`, `WIKIDATA`, `OPEN_OPUS`, `MANUAL`, `INTERNAL`. |
+| `work_identifiers`          | ID esterni delle works (es. MBID della work, QID Wikidata).             |
+| `agent_identifiers`         | ID esterni degli agents.                                                |
+| `recording_identifiers`     | ID esterni delle recordings.                                            |
+| `release_identifiers`       | ID esterni delle releases.                                              |
+| `release_group_identifiers` | ID esterni dei release groups.                                          |
+| `label_identifiers`         | ID esterni delle etichette.                                             |
 
 Ogni tabella: `id`, `<entity>_id`, `source_id`, `external_id`, `url` (nullable), `retrieved_at`; `UNIQUE (source_id, external_id)` (un ID esterno identifica una sola entità interna) e `UNIQUE (<entity>_id, source_id)` (v1: un ID per fonte per entità).
 
@@ -272,10 +272,10 @@ Provenienza per singolo campo (`metadata_claims`, revisioni) è rinviata; in v1 
 
 ### 4.8 `system` — job e import
 
-| Tabella | Colonne | Scopo |
-|---|---|---|
-| `jobs` | `id`, `job_type` (`RELEASE_IMPORT`, `FILE_SCAN`, `FILE_MATCH`, `LOCATION_VERIFY`), `source_id`, `status` (`PENDING`, `RUNNING`, `AWAITING_REVIEW`, `COMPLETED`, `FAILED`, `CANCELLED`), `params jsonb`, `attempts`, `run_after`, `locked_at`, `error`, timestamp | Coda di lavoro su PostgreSQL (D-16). |
-| `import_items` | `id`, `job_id`, `parent_item_id`, `entity_type`, `raw_payload jsonb`, `proposed_payload jsonb`, `matched_entity_id`, `match_score numeric(4,3)`, `status` (`PENDING`, `ACCEPTED`, `REJECTED`, `SKIPPED`, `APPLIED`), `decided_at`, `applied_entity_id` | Candidati da rivedere, ad albero (release → media → tracce → recordings/works/agents). |
+| Tabella        | Colonne                                                                                                                                                                                                                                                          | Scopo                                                                                  |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `jobs`         | `id`, `job_type` (`RELEASE_IMPORT`, `FILE_SCAN`, `FILE_MATCH`, `LOCATION_VERIFY`), `source_id`, `status` (`PENDING`, `RUNNING`, `AWAITING_REVIEW`, `COMPLETED`, `FAILED`, `CANCELLED`), `params jsonb`, `attempts`, `run_after`, `locked_at`, `error`, timestamp | Coda di lavoro su PostgreSQL (D-16).                                                   |
+| `import_items` | `id`, `job_id`, `parent_item_id`, `entity_type`, `raw_payload jsonb`, `proposed_payload jsonb`, `matched_entity_id`, `match_score numeric(4,3)`, `status` (`PENDING`, `ACCEPTED`, `REJECTED`, `SKIPPED`, `APPLIED`), `decided_at`, `applied_entity_id`           | Candidati da rivedere, ad albero (release → media → tracce → recordings/works/agents). |
 
 Il worker è in-process: preleva job con `SELECT … FOR UPDATE SKIP LOCKED`, con retry e backoff. Nessun broker esterno.
 
@@ -313,21 +313,21 @@ Un `LOCATION_VERIFY` periodico controlla l'esistenza (e, su richiesta, l'hash) d
 
 ### 6.1 Vincoli (riepilogo)
 
-| Vincolo | Livello |
-|---|---|
-| FK esplicite ovunque; niente cascade verso i dati canonici | DB |
-| `work_parts`: padre nella stessa work (FK composta) | DB |
-| `work_parts`: nessun ciclo | DB (trigger) |
-| `recording_works`, `release_track_works`: parte nella stessa work (FK composta) | DB |
-| `performance_cast`: personaggio appartenente alla work eseguita (FK composte) | DB |
-| `persons`/`ensembles` coerenti con `agent_kind` (FK composta + CHECK) | DB |
-| `credit_roles.context` compatibile con la tabella crediti | Service + test |
-| Recording con performance: works coerenti con la performance | Service + test |
-| Una sola fonte di mapping per traccia (`recording_works` xor `release_track_works`) | Service + test |
-| `library_releases.release_id` unique | DB |
-| `file_locations`: unique `(storage_location_id, object_key)`; una sola primaria | DB |
-| Date parziali valide; durate e dimensioni ≥ 0; `end_ms > start_ms` | DB (CHECK) |
-| Nessun segreto in `storage_locations.configuration` | Service (Zod) + test |
+| Vincolo                                                                             | Livello              |
+| ----------------------------------------------------------------------------------- | -------------------- |
+| FK esplicite ovunque; niente cascade verso i dati canonici                          | DB                   |
+| `work_parts`: padre nella stessa work (FK composta)                                 | DB                   |
+| `work_parts`: nessun ciclo                                                          | DB (trigger)         |
+| `recording_works`, `release_track_works`: parte nella stessa work (FK composta)     | DB                   |
+| `performance_cast`: personaggio appartenente alla work eseguita (FK composte)       | DB                   |
+| `persons`/`ensembles` coerenti con `agent_kind` (FK composta + CHECK)               | DB                   |
+| `credit_roles.context` compatibile con la tabella crediti                           | Service + test       |
+| Recording con performance: works coerenti con la performance                        | Service + test       |
+| Una sola fonte di mapping per traccia (`recording_works` xor `release_track_works`) | Service + test       |
+| `library_releases.release_id` unique                                                | DB                   |
+| `file_locations`: unique `(storage_location_id, object_key)`; una sola primaria     | DB                   |
+| Date parziali valide; durate e dimensioni ≥ 0; `end_ms > start_ms`                  | DB (CHECK)           |
+| Nessun segreto in `storage_locations.configuration`                                 | Service (Zod) + test |
 
 ### 6.2 Indici iniziali
 
@@ -351,16 +351,16 @@ Un `LOCATION_VERIFY` periodico controlla l'esistenza (e, su richiesta, l'hash) d
 - Le modifiche manuali via API impostano `origin = MANUAL` alla creazione e `locked = true` all'aggiornamento.
 - Le operazioni di conferma e applicazione degli import sono transazionali e idempotenti.
 
-| Modulo | Risorse indicative |
-|---|---|
-| catalog | `/works`, `/works/:id`, `/works/:id/tree`, `/works/:id/parts`, `/works/:id/titles`, `/works/:id/catalogue-numbers`, `/works/:id/roles`, `/vocabularies/:name` |
-| people | `/agents`, `/agents/:id`, `/agents/:id/aliases`, `/agents/:id/credits` |
-| discography | `/performances`, `/recordings`, `/releases`, `/releases/:id/media`, `/releases/:id/tracks`, `/labels` |
-| library | `/library/releases`, `/library/files`, `/library/files/:id/links`, `/library/works` |
-| storage | `/storage/locations`, `/storage/files/:id/locations` |
-| metadata | `/metadata/sources`, `/metadata/search` |
-| system | `/imports`, `/imports/:id/items`, `/imports/:id/decisions`, `/imports/:id/apply`, `/jobs`, `/maintenance/orphans` |
-| — | `/search?q=` (ricerca trasversale su works, agents, releases) |
+| Modulo      | Risorse indicative                                                                                                                                            |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| catalog     | `/works`, `/works/:id`, `/works/:id/tree`, `/works/:id/parts`, `/works/:id/titles`, `/works/:id/catalogue-numbers`, `/works/:id/roles`, `/vocabularies/:name` |
+| people      | `/agents`, `/agents/:id`, `/agents/:id/aliases`, `/agents/:id/credits`                                                                                        |
+| discography | `/performances`, `/recordings`, `/releases`, `/releases/:id/media`, `/releases/:id/tracks`, `/labels`                                                         |
+| library     | `/library/releases`, `/library/files`, `/library/files/:id/links`, `/library/works`                                                                           |
+| storage     | `/storage/locations`, `/storage/files/:id/locations`                                                                                                          |
+| metadata    | `/metadata/sources`, `/metadata/search`                                                                                                                       |
+| system      | `/imports`, `/imports/:id/items`, `/imports/:id/decisions`, `/imports/:id/apply`, `/jobs`, `/maintenance/orphans`                                             |
+| —           | `/search?q=` (ricerca trasversale su works, agents, releases)                                                                                                 |
 
 ---
 
@@ -406,8 +406,8 @@ I moduli di dominio dipendono dalle interfacce in `*/core`, mai direttamente da 
 3. Creazione di compositore, work, numeri di catalogo BWV/KV/Op. e crediti multipli.
 4. Due works di compositori diversi con lo stesso numero d'opus coesistono.
 5. Gerarchia `work_parts` arbitraria; impossibile assegnare un padre di un'altra work; impossibile creare un ciclo.
-6. *La traviata* rappresentata con atti, scene, arie e recitativi, personaggi con registro vocale, titoli in italiano e inglese.
-7. Una performance de *La traviata* con direttore, orchestra, coro e cast; impossibile assegnare al cast un personaggio di un'altra opera.
+6. _La traviata_ rappresentata con atti, scene, arie e recitativi, personaggi con registro vocale, titoli in italiano e inglese.
+7. Una performance de _La traviata_ con direttore, orchestra, coro e cast; impossibile assegnare al cast un personaggio di un'altra opera.
 8. Recordings a livello di traccia collegate alla performance e a più `work_parts`; una traccia che copre recitativo + aria.
 9. Release con più supporti, tracce ordinate, due etichette con numeri di catalogo diversi.
 10. Release track senza recording, con mapping diretto a work/parte; successivo collegamento a una recording che sposta il mapping.
@@ -443,7 +443,7 @@ Il piano di sviluppo con milestone e task è in [`PLAN.md`](PLAN.md).
 - Entità evento/concerto (programma completo di una serata con più performance).
 - Provenienza per singolo campo (`metadata_claims`) e cronologia delle revisioni.
 - Inventario fisico LP/CD: condizioni, scaffali, ubicazioni.
-- Work family / parent work per cicli e raccolte (es. *Il clavicembalo ben temperato* come raccolta di works autonome).
+- Work family / parent work per cicli e raccolte (es. _Il clavicembalo ben temperato_ come raccolta di works autonome).
 - Traduzioni di nomi di agenti oltre agli alias; localizzazione dei vocabolari.
 - Più identificativi per fonte per la stessa entità.
 - Frontend e player.
@@ -452,23 +452,23 @@ Il piano di sviluppo con milestone e task è in [`PLAN.md`](PLAN.md).
 
 ## 12. Glossario
 
-| Termine | Definizione |
-|---|---|
-| Work | Composizione musicale astratta |
-| Work part | Parte gerarchica: movimento, atto, scena, aria, variazione, … |
-| Dramatic role | Personaggio di una work teatrale, con registro vocale |
-| Agent | Soggetto che riceve crediti: persona, ensemble, organizzazione |
-| Performance | Interpretazione completa di una work in una certa occasione |
-| Recording | Oggetto sonoro a livello di traccia, di solito parte di una performance |
-| Release group | Famiglia di edizioni correlate |
-| Release | Edizione discografica specifica |
-| Release medium | Singolo supporto di una release |
-| Release track | Traccia numerata su un supporto |
-| Media file | File audio digitale indicizzato |
-| Storage location | Provider/radice di storage |
-| File location | Copia fisica di un media file presso un provider |
-| Metadata source | Fonte esterna o interna di identificativi e informazioni |
-| Locked | Riga modificata manualmente, protetta dagli import |
+| Termine          | Definizione                                                             |
+| ---------------- | ----------------------------------------------------------------------- |
+| Work             | Composizione musicale astratta                                          |
+| Work part        | Parte gerarchica: movimento, atto, scena, aria, variazione, …           |
+| Dramatic role    | Personaggio di una work teatrale, con registro vocale                   |
+| Agent            | Soggetto che riceve crediti: persona, ensemble, organizzazione          |
+| Performance      | Interpretazione completa di una work in una certa occasione             |
+| Recording        | Oggetto sonoro a livello di traccia, di solito parte di una performance |
+| Release group    | Famiglia di edizioni correlate                                          |
+| Release          | Edizione discografica specifica                                         |
+| Release medium   | Singolo supporto di una release                                         |
+| Release track    | Traccia numerata su un supporto                                         |
+| Media file       | File audio digitale indicizzato                                         |
+| Storage location | Provider/radice di storage                                              |
+| File location    | Copia fisica di un media file presso un provider                        |
+| Metadata source  | Fonte esterna o interna di identificativi e informazioni                |
+| Locked           | Riga modificata manualmente, protetta dagli import                      |
 
 ---
 
@@ -476,23 +476,23 @@ Il piano di sviluppo con milestone e task è in [`PLAN.md`](PLAN.md).
 
 Decisioni prese nella revisione 1.1 per chiudere ambiguità e incongruenze della v1.0.
 
-| ID | Problema nella v1.0 | Decisione | Motivazione |
-|---|---|---|---|
-| D-01 | `work_identifiers` indicava due concetti diversi (numeri di catalogo e ID esterni) | Numeri di catalogo in `catalog.work_catalogue_numbers`; `metadata.work_identifiers` solo per ID esterni | Un nome, un concetto |
-| D-02 | I cataloghi non distinguevano tra legati a un compositore e generici | `catalogues.agent_id` nullable | BWV implica Bach; Op. no |
-| D-03 | L'indice `(catalogue_id, catalogue_number)` faceva pensare all'unicità | Indice non unique; il service avvisa dei duplicati per lo stesso compositore | "Op. 27" esiste per molti compositori, e anche per lo stesso compositore la numerazione storica ha duplicati |
-| D-04 | Percorsi incoerenti (§8 vs §9) e bootstrap SQL citato ma assente | Struttura monorepo di §8; schema Drizzle come fonte di verità; migrazioni generate + custom SQL | Una sola fonte di verità, nessuna dipendenza da file mancanti |
-| D-05 | Semantica recording/traccia non definita (era P1) | Due livelli: `performances` (interpretazione completa, porta crediti e cast) e `recordings` (livello traccia) | Nella classica una sinfonia è un'esecuzione su più tracce; evita di duplicare i crediti su ogni traccia e resta compatibile con MusicBrainz |
-| D-06 | Contraddizione tra "nessun catalogo universale" e flusso d'import | Works non possedute ammesse in tabella; catalogo personale = vista `owned_works`; API filtrata di default; orfani elencati, mai cancellati in automatico | Niente perdita di dati e niente cancellazioni a sorpresa, ma l'esperienza resta "la mia libreria" |
-| D-07 | Mapping traccia ↔ parti non specificato; offset dei file non esplicitati | N:M in entrambe le direzioni; una sola fonte di mapping per traccia; `start_ms`/`end_ms` in `file_track_links` | Recitativo + aria in una traccia, arie divise, file continui con cue sheet |
-| D-08 | Remaster e alternate takes rinviati | Remaster = stessa recording in un'altra release; take alternativa = recording diversa | Regola semplice, coerente con MusicBrainz; il caso master/remaster esplicito resta rinviato |
-| D-09 | Etichetta singola per release; titolo stampato della traccia non previsto | `release_labels` N:M; `release_tracks.title`/`number` come stampati | Cofanetti e coedizioni; non perdere l'informazione originale |
-| D-10 | Prevenzione dei cicli "da valutare" | Trigger DB con CTE ricorsiva | Costa poco e protegge anche da SQL diretto |
-| D-11 | Ruoli drammatici in `people`, senza registro vocale né vincolo verso la work | `catalog.dramatic_roles` con `voice_type_id`; cast su performance con FK composte | Il personaggio appartiene alla work; la coerenza è garantita dal DB |
-| D-12 | Date complete o niente | Date parziali (anno/mese/giorno + circa) | "c. 1685", composizione 1804–1808 |
-| D-13 | Traduzioni dei titoli rinviate | `work_titles` in v1 | Indispensabile per cercare l'opera lirica; costoso da aggiungere dopo |
-| D-14 | Nessuna autenticazione | Bearer token statico da env | Single-user non significa API aperta in rete |
-| D-15 | "I dati manuali non devono essere sovrascritti" senza meccanismo | `origin`, `source_id`, `locked` sulle entità canoniche | Meccanismo minimo e verificabile in attesa dei claims per campo |
-| D-16 | Job e ricerca senza tecnologia indicata | Coda su PostgreSQL (`SKIP LOCKED`) e ricerca con `pg_trgm` + `unaccent` | Nessuna infrastruttura in più |
-| D-17 | Coerenza `agent_kind` ↔ sottotipi via service o trigger | FK composta + CHECK | Garantita dal DB senza trigger |
-| D-18 | SHA-256 sull'intero file cambia se si modificano i tag | `sha256` come identità del file, `audio_hash` per trovare duplicati | Stessi byte = stesso file; stesso audio = probabile duplicato da rivedere |
+| ID   | Problema nella v1.0                                                                | Decisione                                                                                                                                                | Motivazione                                                                                                                                 |
+| ---- | ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| D-01 | `work_identifiers` indicava due concetti diversi (numeri di catalogo e ID esterni) | Numeri di catalogo in `catalog.work_catalogue_numbers`; `metadata.work_identifiers` solo per ID esterni                                                  | Un nome, un concetto                                                                                                                        |
+| D-02 | I cataloghi non distinguevano tra legati a un compositore e generici               | `catalogues.agent_id` nullable                                                                                                                           | BWV implica Bach; Op. no                                                                                                                    |
+| D-03 | L'indice `(catalogue_id, catalogue_number)` faceva pensare all'unicità             | Indice non unique; il service avvisa dei duplicati per lo stesso compositore                                                                             | "Op. 27" esiste per molti compositori, e anche per lo stesso compositore la numerazione storica ha duplicati                                |
+| D-04 | Percorsi incoerenti (§8 vs §9) e bootstrap SQL citato ma assente                   | Struttura monorepo di §8; schema Drizzle come fonte di verità; migrazioni generate + custom SQL                                                          | Una sola fonte di verità, nessuna dipendenza da file mancanti                                                                               |
+| D-05 | Semantica recording/traccia non definita (era P1)                                  | Due livelli: `performances` (interpretazione completa, porta crediti e cast) e `recordings` (livello traccia)                                            | Nella classica una sinfonia è un'esecuzione su più tracce; evita di duplicare i crediti su ogni traccia e resta compatibile con MusicBrainz |
+| D-06 | Contraddizione tra "nessun catalogo universale" e flusso d'import                  | Works non possedute ammesse in tabella; catalogo personale = vista `owned_works`; API filtrata di default; orfani elencati, mai cancellati in automatico | Niente perdita di dati e niente cancellazioni a sorpresa, ma l'esperienza resta "la mia libreria"                                           |
+| D-07 | Mapping traccia ↔ parti non specificato; offset dei file non esplicitati           | N:M in entrambe le direzioni; una sola fonte di mapping per traccia; `start_ms`/`end_ms` in `file_track_links`                                           | Recitativo + aria in una traccia, arie divise, file continui con cue sheet                                                                  |
+| D-08 | Remaster e alternate takes rinviati                                                | Remaster = stessa recording in un'altra release; take alternativa = recording diversa                                                                    | Regola semplice, coerente con MusicBrainz; il caso master/remaster esplicito resta rinviato                                                 |
+| D-09 | Etichetta singola per release; titolo stampato della traccia non previsto          | `release_labels` N:M; `release_tracks.title`/`number` come stampati                                                                                      | Cofanetti e coedizioni; non perdere l'informazione originale                                                                                |
+| D-10 | Prevenzione dei cicli "da valutare"                                                | Trigger DB con CTE ricorsiva                                                                                                                             | Costa poco e protegge anche da SQL diretto                                                                                                  |
+| D-11 | Ruoli drammatici in `people`, senza registro vocale né vincolo verso la work       | `catalog.dramatic_roles` con `voice_type_id`; cast su performance con FK composte                                                                        | Il personaggio appartiene alla work; la coerenza è garantita dal DB                                                                         |
+| D-12 | Date complete o niente                                                             | Date parziali (anno/mese/giorno + circa)                                                                                                                 | "c. 1685", composizione 1804–1808                                                                                                           |
+| D-13 | Traduzioni dei titoli rinviate                                                     | `work_titles` in v1                                                                                                                                      | Indispensabile per cercare l'opera lirica; costoso da aggiungere dopo                                                                       |
+| D-14 | Nessuna autenticazione                                                             | Bearer token statico da env                                                                                                                              | Single-user non significa API aperta in rete                                                                                                |
+| D-15 | "I dati manuali non devono essere sovrascritti" senza meccanismo                   | `origin`, `source_id`, `locked` sulle entità canoniche                                                                                                   | Meccanismo minimo e verificabile in attesa dei claims per campo                                                                             |
+| D-16 | Job e ricerca senza tecnologia indicata                                            | Coda su PostgreSQL (`SKIP LOCKED`) e ricerca con `pg_trgm` + `unaccent`                                                                                  | Nessuna infrastruttura in più                                                                                                               |
+| D-17 | Coerenza `agent_kind` ↔ sottotipi via service o trigger                            | FK composta + CHECK                                                                                                                                      | Garantita dal DB senza trigger                                                                                                              |
+| D-18 | SHA-256 sull'intero file cambia se si modificano i tag                             | `sha256` come identità del file, `audio_hash` per trovare duplicati                                                                                      | Stessi byte = stesso file; stesso audio = probabile duplicato da rivedere                                                                   |

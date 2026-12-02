@@ -11,17 +11,17 @@
 
 ## Panoramica
 
-| # | Milestone | Risultato | Dipende da |
-|---|---|---|---|
-| M0 | Fondamenta del repository | Monorepo che compila, testa e gira in Docker | — |
-| M1 | Schema del database | Tutti gli schemi, vincoli, trigger, seed; criteri §9 coperti da test | M0 |
-| M2 | API core: catalog + people | CRUD, albero delle parti, ricerca, auth, OpenAPI | M1 |
-| M3 | API discography + library | Performance, recordings, releases, possesso, `owned_works` | M2 |
-| M4 | Storage e file audio | Adapter local/S3, scanner, FFprobe, hash, coda job | M1 (in parallelo a M3) |
-| M5 | Import assistito delle release | Provider MusicBrainz, revisione e applicazione | M3, M4 (coda job) |
-| M6 | Matching file ↔ tracce | Proposte automatiche e conferma | M4, M5 |
-| M7 | Arricchimento e manutenzione | Open Opus, Wikidata, verifica copie, orfani, backup | M5 |
-| M8 | Rilascio v1 | Documentazione, immagine Docker, dati demo | tutte |
+| #   | Milestone                      | Risultato                                                            | Dipende da             |
+| --- | ------------------------------ | -------------------------------------------------------------------- | ---------------------- |
+| M0  | Fondamenta del repository      | Monorepo che compila, testa e gira in Docker                         | —                      |
+| M1  | Schema del database            | Tutti gli schemi, vincoli, trigger, seed; criteri §9 coperti da test | M0                     |
+| M2  | API core: catalog + people     | CRUD, albero delle parti, ricerca, auth, OpenAPI                     | M1                     |
+| M3  | API discography + library      | Performance, recordings, releases, possesso, `owned_works`           | M2                     |
+| M4  | Storage e file audio           | Adapter local/S3, scanner, FFprobe, hash, coda job                   | M1 (in parallelo a M3) |
+| M5  | Import assistito delle release | Provider MusicBrainz, revisione e applicazione                       | M3, M4 (coda job)      |
+| M6  | Matching file ↔ tracce         | Proposte automatiche e conferma                                      | M4, M5                 |
+| M7  | Arricchimento e manutenzione   | Open Opus, Wikidata, verifica copie, orfani, backup                  | M5                     |
+| M8  | Rilascio v1                    | Documentazione, immagine Docker, dati demo                           | tutte                  |
 
 ---
 
@@ -29,17 +29,18 @@
 
 **Obiettivo:** uno scheletro su cui ogni task successivo può solo aggiungere codice.
 
-- [ ] `git init`, `.gitignore`, licenza (proposta: AGPL-3.0 per un self-hosted open source; MIT se preferisci la massima permissività).
-- [ ] pnpm workspaces con `apps/api` e `packages/{database,shared,audio,storage-adapters,metadata-providers}`.
-- [ ] TypeScript strict con `tsconfig` base condiviso; ESM; Node 24 LTS fissato in `.nvmrc` ed `engines`.
-- [ ] Biome per lint e formattazione.
-- [ ] Vitest configurato a livello workspace; helper Testcontainers che avvia `postgres:17` e applica le migrazioni.
-- [ ] `docker-compose.yml` con `postgres:17` (volume persistente) e `Dockerfile` dell'API con ffmpeg.
-- [ ] Configurazione validata con Zod (`DATABASE_URL`, `API_TOKEN`, `LOG_LEVEL`, …) e `.env.example`.
-- [ ] App Fastify minima con `/health`.
-- [ ] CI (GitHub Actions): install, lint, typecheck, test.
-- [ ] `CLAUDE.md` alla radice: comandi principali e rimando a `docs/SPEC.md`.
-- [ ] Script `pnpm fixtures:library` che lancia `tools/fake-library/generate.mjs` (già pronto); in CI installa `ffmpeg` e `flac` e genera la libreria prima dei test.
+- [x] `git init`, `.gitignore`.
+- [ ] Licenza (proposta: AGPL-3.0 per un self-hosted open source; MIT se preferisci la massima permissività): da scegliere.
+- [x] pnpm workspaces con `apps/api`, `packages/shared` e `packages/database`; `audio`, `storage-adapters` e `metadata-providers` nascono nelle loro milestone.
+- [x] TypeScript strict con `tsconfig` base condiviso; ESM; Node 24 LTS fissato in `.nvmrc` ed `engines`.
+- [x] Biome per lint e formattazione.
+- [x] Vitest configurato a livello workspace; helper Testcontainers che avvia `postgres:17` (l'applicazione delle migrazioni arriva in M1).
+- [x] `docker-compose.yml` con `postgres:17` (volume persistente) e `Dockerfile` dell'API con ffmpeg.
+- [x] Configurazione validata con Zod (`DATABASE_URL`, `API_TOKEN`, `LOG_LEVEL`, …) e `.env.example`.
+- [x] App Fastify minima con `/health`.
+- [x] CI (GitHub Actions): install, lint, typecheck, test.
+- [x] `CLAUDE.md` alla radice: comandi principali e rimando a `docs/SPEC.md`.
+- [x] Script `pnpm fixtures:library` che lancia `tools/fake-library/generate.mjs` (già pronto); in CI installa `ffmpeg` e `flac` e genera la libreria prima dei test.
 
 **Fatto quando:** `pnpm install && pnpm lint && pnpm typecheck && pnpm test` passano in locale e in CI; `docker compose up` risponde su `/health`.
 
@@ -63,7 +64,7 @@
    - eventuali CHECK o indici che Drizzle non esprime.
 5. **Seed idempotente** dei vocabolari: work types, work part types, musical keys, periods, voice types, credit roles (con contesto), cataloghi principali (BWV, KV, RV, HWV, TWV, D, Hob., WoO, Op., BuxWV, Sz, …), metadata sources, generi e strumenti di base.
 6. **Test d'integrazione**: uno per ogni vincolo "DB" in SPEC §6.1, più gli scenari dei criteri di accettazione §9 che riguardano solo il database (1–12, 14–15).
-7. **Fixture di dominio** riutilizzabili, costruite dalla sezione `works` di `tools/fake-library/manifest.json` (stessi dati della libreria finta): *La traviata* (atti, scene, numeri, personaggi), Beethoven 5 e 7 (performance + recordings), *Variazioni Goldberg*, Chopin/Beethoven op. 27, Vivaldi RV 269/315/293/297.
+7. **Fixture di dominio** riutilizzabili, costruite dalla sezione `works` di `tools/fake-library/manifest.json` (stessi dati della libreria finta): _La traviata_ (atti, scene, numeri, personaggi), Beethoven 5 e 7 (performance + recordings), _Variazioni Goldberg_, Chopin/Beethoven op. 27, Vivaldi RV 269/315/293/297.
 8. Comandi `pnpm db:generate`, `db:migrate`, `db:seed`, `db:reset` documentati nel README.
 
 **Fatto quando:** da database vuoto `db:migrate` + doppio `db:seed` funzionano; i test coprono tutti i vincoli DB; le fixture si caricano senza errori.
@@ -86,7 +87,7 @@
 - [ ] `GET /vocabularies/:name`.
 - [ ] `GET /search?q=` su works (titoli + alias), agents (nomi + alias), con `unaccent` e trigram.
 
-**Fatto quando:** si può costruire *La traviata* interamente via API (test e2e su Fastify `inject`); l'OpenAPI è valido.
+**Fatto quando:** si può costruire _La traviata_ interamente via API (test e2e su Fastify `inject`); l'OpenAPI è valido.
 
 ---
 

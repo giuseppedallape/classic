@@ -25,21 +25,21 @@ Lo script cancella e ricrea la cartella di output, ma si rifiuta di farlo se non
 
 ## Scenari coperti
 
-| Release / extra | Cosa mette alla prova |
-|---|---|
-| `beethoven-sym-flac` | Caso ideale: FLAC 16/44.1, tag Picard completi con MBID, copertina incorporata, due works in una release |
-| `beethoven-sym-mp3-partial` | Stessa release (stessi MBID) in MP3, solo le tracce 1–4: più file per la stessa traccia, rip incompleto, tag ID3 (`TPE3`, `TXXX`) |
-| `verdi-traviata-live` | 2 dischi, FLAC 24/96, live con data, `PERFORMER`/`ENSEMBLE` ripetuti, accenti nei nomi file; tracce che coprono recitativo + aria |
-| `bach-goldberg-cue` | Un solo FLAC continuo + cue sheet da 32 tracce (`file_track_links` con `start_ms`/`end_ms`), oltre 60 minuti |
-| `mozart-compilation-messy` | MP3 con tag disordinati: titoli popolari inglesi, `K.` invece di `KV`, numeri traccia mancanti, nomi file irregolari |
-| `vivaldi-untagged` | Nessun tag, file `01.flac`…: riconoscibile solo da durate e posizioni; quattro works in una release |
-| `piano-op27-alac` | ALAC `.m4a`: collisione Chopin op. 27 / Beethoven op. 27 n. 2, titolo popolare "Moonlight", stessa pianista delle Goldberg, solo MBID di release |
-| `schubert-lieder-ogg` | Ogg Vorbis mono 22.05 kHz; il baritono è lo stesso agente che canta Germont nella Traviata |
-| extra `copy` | Copia identica: stesso `sha256` → seconda `file_location`, non un nuovo `media_file` |
-| extra `retag` | Stesso audio, tag diversi: `sha256` diverso, `audio_hash` uguale → probabile duplicato |
-| extra `truncate` | FLAC troncato a metà |
-| extra `random`, `empty` | Byte casuali con estensione `.flac`; file vuoto `.mp3` |
-| extra `text` | `note.txt`, `rip.log`, `.DS_Store`: file non audio da ignorare |
+| Release / extra             | Cosa mette alla prova                                                                                                                            |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `beethoven-sym-flac`        | Caso ideale: FLAC 16/44.1, tag Picard completi con MBID, copertina incorporata, due works in una release                                         |
+| `beethoven-sym-mp3-partial` | Stessa release (stessi MBID) in MP3, solo le tracce 1–4: più file per la stessa traccia, rip incompleto, tag ID3 (`TPE3`, `TXXX`)                |
+| `verdi-traviata-live`       | 2 dischi, FLAC 24/96, live con data, `PERFORMER`/`ENSEMBLE` ripetuti, accenti nei nomi file; tracce che coprono recitativo + aria                |
+| `bach-goldberg-cue`         | Un solo FLAC continuo + cue sheet da 32 tracce (`file_track_links` con `start_ms`/`end_ms`), oltre 60 minuti                                     |
+| `mozart-compilation-messy`  | MP3 con tag disordinati: titoli popolari inglesi, `K.` invece di `KV`, numeri traccia mancanti, nomi file irregolari                             |
+| `vivaldi-untagged`          | Nessun tag, file `01.flac`…: riconoscibile solo da durate e posizioni; quattro works in una release                                              |
+| `piano-op27-alac`           | ALAC `.m4a`: collisione Chopin op. 27 / Beethoven op. 27 n. 2, titolo popolare "Moonlight", stessa pianista delle Goldberg, solo MBID di release |
+| `schubert-lieder-ogg`       | Ogg Vorbis mono 22.05 kHz; il baritono è lo stesso agente che canta Germont nella Traviata                                                       |
+| extra `copy`                | Copia identica: stesso `sha256` → seconda `file_location`, non un nuovo `media_file`                                                             |
+| extra `retag`               | Stesso audio, tag diversi: `sha256` diverso, `audio_hash` uguale → probabile duplicato                                                           |
+| extra `truncate`            | FLAC troncato a metà                                                                                                                             |
+| extra `random`, `empty`     | Byte casuali con estensione `.flac`; file vuoto `.mp3`                                                                                           |
+| extra `text`                | `note.txt`, `rip.log`, `.DS_Store`: file non audio da ignorare                                                                                   |
 
 ## Comportamenti di ffprobe scoperti con questi file
 

@@ -1,0 +1,28 @@
+# Classical Music Library Engine
+
+Backend self-hosted per catalogare una libreria musicale personale (classica e opera).
+
+- **Specifica di dominio:** `docs/SPEC.md`, il riferimento per ogni scelta sul modello dati. Le decisioni sono numerate D-xx (Appendice A); se ne prendi una nuova, aggiungila lì.
+- **Piano:** `docs/PLAN.md` (milestone M0–M8 con i criteri "Fatto quando").
+- **Libreria finta per i test:** `tools/fake-library/` (vedi il suo README).
+
+## Comandi
+
+```bash
+pnpm install
+pnpm lint            # Biome (pnpm format per correggere)
+pnpm typecheck       # tsc 7 su tutti i pacchetti
+pnpm test            # Vitest; avvia un PostgreSQL 17 via Testcontainers (serve Docker)
+pnpm dev             # API con --watch, legge .env
+pnpm fixtures:library  # genera tools/fake-library/out (serve ffmpeg + metaflac)
+docker compose up -d --build   # postgres + api; richiede API_TOKEN in .env
+```
+
+## Convenzioni
+
+- Monorepo pnpm: `apps/api`, `packages/*` (`@classic/<nome>`), pacchetti interni esportano direttamente `src/*.ts`.
+- **Niente build:** Node esegue TypeScript con il type stripping. Quindi solo sintassi cancellabile (`erasableSyntaxOnly`: niente `enum`, `namespace`, parameter properties) e import relativi con estensione `.ts`.
+- Configurazione solo da variabili d'ambiente, validata con Zod in `apps/api/src/config.ts`. Mai stampare valori di segreti.
+- Test d'integrazione contro PostgreSQL reale, mai mock del database. Il container è unico per esecuzione (`packages/database/src/vitest-global-setup.ts`); nei test si ottiene l'URL con `inject('databaseUrl')`.
+- Testi rivolti all'utente, commenti e documentazione in italiano; identificatori in inglese.
+- Non introdurre frontend, player, multiutenza, microservizi o infrastruttura non prevista dalla specifica.
