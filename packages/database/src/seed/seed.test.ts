@@ -1,9 +1,8 @@
 import { eq } from 'drizzle-orm';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { creditRoles, metadataSources } from '../schema/index.ts';
+import { creditRoles, genres, instruments, musicalKeys } from '../schema/index.ts';
 import { createTestDatabase, type TestDatabase } from '../testing.ts';
-import { CREDIT_ROLES, METADATA_SOURCES } from './data.ts';
-import { seedDatabase } from './index.ts';
+import { SEED_SIZES, seedDatabase } from './index.ts';
 
 describe('seed', () => {
   let t: TestDatabase;
@@ -14,21 +13,27 @@ describe('seed', () => {
   afterAll(() => t.drop());
 
   it('popola tutte le voci attese', async () => {
-    expect(await t.db.$count(metadataSources)).toBe(METADATA_SOURCES.length);
-    expect(await t.db.$count(creditRoles)).toBe(CREDIT_ROLES.length);
+    // il template ha già ricevuto il seed una volta: rieseguirlo non deve cambiare i conteggi
+    expect(await seedDatabase(t.db)).toEqual(SEED_SIZES);
+    expect(SEED_SIZES.musical_keys).toBe(30);
   });
 
   it('è idempotente: rieseguito due volte non duplica nulla e non cambia gli id', async () => {
     const before = await t.db.select().from(creditRoles).orderBy(creditRoles.code);
-    const first = await seedDatabase(t.db);
-    const second = await seedDatabase(t.db);
-    expect(first).toEqual(second);
-    expect(second).toEqual({
-      metadata_sources: METADATA_SOURCES.length,
-      credit_roles: CREDIT_ROLES.length,
-    });
-    const after = await t.db.select().from(creditRoles).orderBy(creditRoles.code);
-    expect(after).toEqual(before);
+    const keysBefore = await t.db.select().from(musicalKeys).orderBy(musicalKeys.code);
+    expect(await seedDatabase(t.db)).toEqual(SEED_SIZES);
+    expect(await seedDatabase(t.db)).toEqual(SEED_SIZES);
+    expect(await t.db.select().from(creditRoles).orderBy(creditRoles.code)).toEqual(before);
+    expect(await t.db.select().from(musicalKeys).orderBy(musicalKeys.code)).toEqual(keysBefore);
+  });
+
+  it('collega le gerarchie per codice', async () => {
+    const all = await t.db.select().from(instruments);
+    const byId = new Map(all.map((i) => [i.id, i]));
+    const piano = all.find((i) => i.code === 'PIANO');
+    expect(byId.get(piano?.parentId ?? '')?.code).toBe('KEYBOARDS');
+    const opera = (await t.db.select().from(genres)).find((g) => g.code === 'OPERA');
+    expect(opera?.parentId).not.toBeNull();
   });
 
   it('riallinea nome e flag di una voce modificata', async () => {

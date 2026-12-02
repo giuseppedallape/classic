@@ -1,0 +1,565 @@
+{
+  "id": "c1b2d091-3d43-484e-85e1-e51c134350ed",
+  "prevId": "9a813301-4f84-47a9-aede-3c1d9147f368",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "metadata.metadata_sources": {
+      "name": "metadata_sources",
+      "schema": "metadata",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "code": {
+          "name": "code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "description": {
+          "name": "description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "base_url": {
+          "name": "base_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "metadata_sources_code_unique": {
+          "name": "metadata_sources_code_unique",
+          "columns": ["code"],
+          "nullsNotDistinct": false
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "metadata_sources_code_format": {
+          "name": "metadata_sources_code_format",
+          "value": "\"metadata\".\"metadata_sources\".\"code\" ~ '^[A-Z][A-Z0-9_]*$'"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "people.agent_aliases": {
+      "name": "agent_aliases",
+      "schema": "people",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "agent_id": {
+          "name": "agent_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "alias": {
+          "name": "alias",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "sort_name": {
+          "name": "sort_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "locale": {
+          "name": "locale",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "alias_type": {
+          "name": "alias_type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "agent_aliases_agent_id_agents_id_fk": {
+          "name": "agent_aliases_agent_id_agents_id_fk",
+          "tableFrom": "agent_aliases",
+          "columnsFrom": ["agent_id"],
+          "tableTo": "agents",
+          "schemaTo": "people",
+          "columnsTo": ["id"],
+          "onUpdate": "no action",
+          "onDelete": "cascade"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "agent_aliases_agent_alias_locale_key": {
+          "name": "agent_aliases_agent_alias_locale_key",
+          "columns": ["agent_id", "alias", "locale"],
+          "nullsNotDistinct": true
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "agent_aliases_alias_type_valid": {
+          "name": "agent_aliases_alias_type_valid",
+          "value": "\"people\".\"agent_aliases\".\"alias_type\" in ('LEGAL', 'TRANSLITERATION', 'SPELLING', 'SEARCH')"
+        },
+        "agent_aliases_alias_not_blank": {
+          "name": "agent_aliases_alias_not_blank",
+          "value": "btrim(\"people\".\"agent_aliases\".\"alias\") <> ''"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "people.agents": {
+      "name": "agents",
+      "schema": "people",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "agent_kind": {
+          "name": "agent_kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "sort_name": {
+          "name": "sort_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "disambiguation": {
+          "name": "disambiguation",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "origin": {
+          "name": "origin",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'MANUAL'"
+        },
+        "source_id": {
+          "name": "source_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "locked": {
+          "name": "locked",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "agents_source_id_metadata_sources_id_fk": {
+          "name": "agents_source_id_metadata_sources_id_fk",
+          "tableFrom": "agents",
+          "columnsFrom": ["source_id"],
+          "tableTo": "metadata_sources",
+          "schemaTo": "metadata",
+          "columnsTo": ["id"],
+          "onUpdate": "no action",
+          "onDelete": "restrict"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "agents_id_agent_kind_key": {
+          "name": "agents_id_agent_kind_key",
+          "columns": ["id", "agent_kind"],
+          "nullsNotDistinct": false
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "agents_agent_kind_valid": {
+          "name": "agents_agent_kind_valid",
+          "value": "\"people\".\"agents\".\"agent_kind\" in ('PERSON', 'ENSEMBLE', 'ORGANIZATION')"
+        },
+        "agents_name_not_blank": {
+          "name": "agents_name_not_blank",
+          "value": "btrim(\"people\".\"agents\".\"name\") <> ''"
+        },
+        "agents_origin_valid": {
+          "name": "agents_origin_valid",
+          "value": "\"people\".\"agents\".\"origin\" in ('MANUAL', 'IMPORTED')"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "people.credit_roles": {
+      "name": "credit_roles",
+      "schema": "people",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "code": {
+          "name": "code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "description": {
+          "name": "description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "applies_to_work": {
+          "name": "applies_to_work",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "applies_to_performance": {
+          "name": "applies_to_performance",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "applies_to_release": {
+          "name": "applies_to_release",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "credit_roles_code_unique": {
+          "name": "credit_roles_code_unique",
+          "columns": ["code"],
+          "nullsNotDistinct": false
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "credit_roles_code_format": {
+          "name": "credit_roles_code_format",
+          "value": "\"people\".\"credit_roles\".\"code\" ~ '^[A-Z][A-Z0-9_]*$'"
+        },
+        "credit_roles_applies_somewhere": {
+          "name": "credit_roles_applies_somewhere",
+          "value": "\"people\".\"credit_roles\".\"applies_to_work\" or \"people\".\"credit_roles\".\"applies_to_performance\" or \"people\".\"credit_roles\".\"applies_to_release\""
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "people.ensembles": {
+      "name": "ensembles",
+      "schema": "people",
+      "columns": {
+        "agent_id": {
+          "name": "agent_id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "agent_kind": {
+          "name": "agent_kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'ENSEMBLE'"
+        },
+        "ensemble_kind": {
+          "name": "ensemble_kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "founded_year": {
+          "name": "founded_year",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "founded_month": {
+          "name": "founded_month",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "founded_day": {
+          "name": "founded_day",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "founded_circa": {
+          "name": "founded_circa",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "disbanded_year": {
+          "name": "disbanded_year",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "disbanded_month": {
+          "name": "disbanded_month",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "disbanded_day": {
+          "name": "disbanded_day",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "disbanded_circa": {
+          "name": "disbanded_circa",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "biography": {
+          "name": "biography",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "ensembles_agent_fk": {
+          "name": "ensembles_agent_fk",
+          "tableFrom": "ensembles",
+          "columnsFrom": ["agent_id", "agent_kind"],
+          "tableTo": "agents",
+          "schemaTo": "people",
+          "columnsTo": ["id", "agent_kind"],
+          "onUpdate": "no action",
+          "onDelete": "cascade"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "ensembles_agent_kind_ensemble": {
+          "name": "ensembles_agent_kind_ensemble",
+          "value": "\"people\".\"ensembles\".\"agent_kind\" = 'ENSEMBLE'"
+        },
+        "ensembles_ensemble_kind_valid": {
+          "name": "ensembles_ensemble_kind_valid",
+          "value": "\"people\".\"ensembles\".\"ensemble_kind\" in ('ORCHESTRA', 'CHOIR', 'CHAMBER', 'BAND', 'OTHER')"
+        },
+        "ensembles_founded_date_valid": {
+          "name": "ensembles_founded_date_valid",
+          "value": "\n      (\"people\".\"ensembles\".\"founded_month\" is null or \"people\".\"ensembles\".\"founded_year\" is not null)\n      and (\"people\".\"ensembles\".\"founded_day\" is null or \"people\".\"ensembles\".\"founded_month\" is not null)\n      and (\"people\".\"ensembles\".\"founded_year\" is null or \"people\".\"ensembles\".\"founded_year\" between 1 and 9999)\n      and (\"people\".\"ensembles\".\"founded_month\" is null or \"people\".\"ensembles\".\"founded_month\" between 1 and 12)\n      and (\"people\".\"ensembles\".\"founded_day\" is null or \"people\".\"ensembles\".\"founded_day\" between 1 and case\n        when \"people\".\"ensembles\".\"founded_month\" in (4, 6, 9, 11) then 30\n        when \"people\".\"ensembles\".\"founded_month\" = 2 then case\n          when \"people\".\"ensembles\".\"founded_year\" % 4 = 0 and (\"people\".\"ensembles\".\"founded_year\" % 100 <> 0 or \"people\".\"ensembles\".\"founded_year\" % 400 = 0) then 29 else 28 end\n        else 31 end)"
+        },
+        "ensembles_disbanded_date_valid": {
+          "name": "ensembles_disbanded_date_valid",
+          "value": "\n      (\"people\".\"ensembles\".\"disbanded_month\" is null or \"people\".\"ensembles\".\"disbanded_year\" is not null)\n      and (\"people\".\"ensembles\".\"disbanded_day\" is null or \"people\".\"ensembles\".\"disbanded_month\" is not null)\n      and (\"people\".\"ensembles\".\"disbanded_year\" is null or \"people\".\"ensembles\".\"disbanded_year\" between 1 and 9999)\n      and (\"people\".\"ensembles\".\"disbanded_month\" is null or \"people\".\"ensembles\".\"disbanded_month\" between 1 and 12)\n      and (\"people\".\"ensembles\".\"disbanded_day\" is null or \"people\".\"ensembles\".\"disbanded_day\" between 1 and case\n        when \"people\".\"ensembles\".\"disbanded_month\" in (4, 6, 9, 11) then 30\n        when \"people\".\"ensembles\".\"disbanded_month\" = 2 then case\n          when \"people\".\"ensembles\".\"disbanded_year\" % 4 = 0 and (\"people\".\"ensembles\".\"disbanded_year\" % 100 <> 0 or \"people\".\"ensembles\".\"disbanded_year\" % 400 = 0) then 29 else 28 end\n        else 31 end)"
+        },
+        "ensembles_founded_before_disbanded": {
+          "name": "ensembles_founded_before_disbanded",
+          "value": "\n    \"people\".\"ensembles\".\"founded_year\" is null or \"people\".\"ensembles\".\"disbanded_year\" is null\n    or (\"people\".\"ensembles\".\"founded_year\", coalesce(\"people\".\"ensembles\".\"founded_month\", 1), coalesce(\"people\".\"ensembles\".\"founded_day\", 1))\n       <= (\"people\".\"ensembles\".\"disbanded_year\", coalesce(\"people\".\"ensembles\".\"disbanded_month\", 12), coalesce(\"people\".\"ensembles\".\"disbanded_day\", 31))"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "people.persons": {
+      "name": "persons",
+      "schema": "people",
+      "columns": {
+        "agent_id": {
+          "name": "agent_id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "agent_kind": {
+          "name": "agent_kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'PERSON'"
+        },
+        "birth_year": {
+          "name": "birth_year",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "birth_month": {
+          "name": "birth_month",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "birth_day": {
+          "name": "birth_day",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "birth_circa": {
+          "name": "birth_circa",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "death_year": {
+          "name": "death_year",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "death_month": {
+          "name": "death_month",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "death_day": {
+          "name": "death_day",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "death_circa": {
+          "name": "death_circa",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "biography": {
+          "name": "biography",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "persons_agent_fk": {
+          "name": "persons_agent_fk",
+          "tableFrom": "persons",
+          "columnsFrom": ["agent_id", "agent_kind"],
+          "tableTo": "agents",
+          "schemaTo": "people",
+          "columnsTo": ["id", "agent_kind"],
+          "onUpdate": "no action",
+          "onDelete": "cascade"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "persons_agent_kind_person": {
+          "name": "persons_agent_kind_person",
+          "value": "\"people\".\"persons\".\"agent_kind\" = 'PERSON'"
+        },
+        "persons_birth_date_valid": {
+          "name": "persons_birth_date_valid",
+          "value": "\n      (\"people\".\"persons\".\"birth_month\" is null or \"people\".\"persons\".\"birth_year\" is not null)\n      and (\"people\".\"persons\".\"birth_day\" is null or \"people\".\"persons\".\"birth_month\" is not null)\n      and (\"people\".\"persons\".\"birth_year\" is null or \"people\".\"persons\".\"birth_year\" between 1 and 9999)\n      and (\"people\".\"persons\".\"birth_month\" is null or \"people\".\"persons\".\"birth_month\" between 1 and 12)\n      and (\"people\".\"persons\".\"birth_day\" is null or \"people\".\"persons\".\"birth_day\" between 1 and case\n        when \"people\".\"persons\".\"birth_month\" in (4, 6, 9, 11) then 30\n        when \"people\".\"persons\".\"birth_month\" = 2 then case\n          when \"people\".\"persons\".\"birth_year\" % 4 = 0 and (\"people\".\"persons\".\"birth_year\" % 100 <> 0 or \"people\".\"persons\".\"birth_year\" % 400 = 0) then 29 else 28 end\n        else 31 end)"
+        },
+        "persons_death_date_valid": {
+          "name": "persons_death_date_valid",
+          "value": "\n      (\"people\".\"persons\".\"death_month\" is null or \"people\".\"persons\".\"death_year\" is not null)\n      and (\"people\".\"persons\".\"death_day\" is null or \"people\".\"persons\".\"death_month\" is not null)\n      and (\"people\".\"persons\".\"death_year\" is null or \"people\".\"persons\".\"death_year\" between 1 and 9999)\n      and (\"people\".\"persons\".\"death_month\" is null or \"people\".\"persons\".\"death_month\" between 1 and 12)\n      and (\"people\".\"persons\".\"death_day\" is null or \"people\".\"persons\".\"death_day\" between 1 and case\n        when \"people\".\"persons\".\"death_month\" in (4, 6, 9, 11) then 30\n        when \"people\".\"persons\".\"death_month\" = 2 then case\n          when \"people\".\"persons\".\"death_year\" % 4 = 0 and (\"people\".\"persons\".\"death_year\" % 100 <> 0 or \"people\".\"persons\".\"death_year\" % 400 = 0) then 29 else 28 end\n        else 31 end)"
+        },
+        "persons_birth_before_death": {
+          "name": "persons_birth_before_death",
+          "value": "\n    \"people\".\"persons\".\"birth_year\" is null or \"people\".\"persons\".\"death_year\" is null\n    or (\"people\".\"persons\".\"birth_year\", coalesce(\"people\".\"persons\".\"birth_month\", 1), coalesce(\"people\".\"persons\".\"birth_day\", 1))\n       <= (\"people\".\"persons\".\"death_year\", coalesce(\"people\".\"persons\".\"death_month\", 12), coalesce(\"people\".\"persons\".\"death_day\", 31))"
+        }
+      },
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {},
+  "schemas": {
+    "metadata": "metadata",
+    "people": "people"
+  },
+  "views": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

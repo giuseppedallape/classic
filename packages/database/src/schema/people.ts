@@ -9,6 +9,7 @@ import {
   provenance,
   provenanceChecks,
   timestamps,
+  trigramIndex,
   vocabulary,
   vocabularyChecks,
 } from './_helpers.ts';
@@ -38,6 +39,7 @@ export const agents = people.table(
     ...provenanceChecks('agents', t),
     // Bersaglio delle FK composte dei sottotipi (D-17)
     unique('agents_id_agent_kind_key').on(t.id, t.agentKind),
+    trigramIndex('agents_name_trgm_idx', t.name),
   ],
 );
 
@@ -112,6 +114,7 @@ export const agentAliases = people.table(
     unique('agent_aliases_agent_alias_locale_key')
       .on(t.agentId, t.alias, t.locale)
       .nullsNotDistinct(),
+    trigramIndex('agent_aliases_alias_trgm_idx', t.alias),
   ],
 );
 

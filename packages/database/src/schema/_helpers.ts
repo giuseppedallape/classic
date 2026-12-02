@@ -3,6 +3,7 @@ import {
   type AnyPgColumn,
   boolean,
   check,
+  index,
   smallint,
   text,
   timestamp,
@@ -132,3 +133,12 @@ export const vocabulary = () => ({
 export const vocabularyChecks = (table: string, t: { code: AnyPgColumn }) => [
   check(`${table}_code_format`, sql`${t.code} ~ '^[A-Z][A-Z0-9_]*$'`),
 ];
+
+// ---------- ricerca (D-16) ----------
+
+/**
+ * Indice trigram su `public.f_unaccent(lower(col))`. Le query devono usare la stessa espressione,
+ * es. `public.f_unaccent(lower(title)) % public.f_unaccent(lower($1))`.
+ */
+export const trigramIndex = (name: string, col: AnyPgColumn) =>
+  index(name).using('gin', sql`public.f_unaccent(lower(${col})) public.gin_trgm_ops`);
