@@ -108,16 +108,18 @@
 
 **Obiettivo:** registrare a mano una release posseduta e vedere il proprio catalogo personale.
 
-- [ ] **labels**, **release_groups**, **releases** con supporti, tracce, etichette N:M e crediti.
-- [ ] **performances** con crediti e cast (validazione della coerenza personaggio ↔ work).
-- [ ] **recordings** con mapping a works/parts; regola di coerenza con la performance.
-- [ ] Collegamento traccia ↔ recording con spostamento automatico del mapping diretto (D-07).
-- [ ] Endpoint composito per creare una release completa (supporti + tracce) in una sola richiesta: sarà riusato dall'import.
-- [ ] **library:** aggiunta/rimozione del possesso, `GET /library/works` su `owned_works`, filtro `scope` su `/works`.
-- [ ] `GET /maintenance/orphans`.
-- [ ] Ricerca estesa a recordings e releases.
+- [x] **labels**, **release_groups**, **releases** con supporti, tracce, etichette N:M e crediti.
+- [x] **performances** con crediti e cast (validazione della coerenza personaggio ↔ work).
+- [x] **recordings** con mapping a works/parts; regola di coerenza con la performance.
+- [x] Collegamento traccia ↔ recording con spostamento automatico del mapping diretto (D-07).
+- [x] Endpoint composito per creare una release completa (supporti + tracce) in una sola richiesta: sarà riusato dall'import.
+- [x] **library:** aggiunta/rimozione del possesso, `GET /library/works` su `owned_works`, filtro `scope` su `/works`.
+- [x] `GET /maintenance/orphans`.
+- [x] Ricerca estesa a recordings e releases.
 
 **Fatto quando:** i criteri di accettazione 6–12 passano anche via API.
+
+**M3 completata il 2026-12-02:** i criteri 6–12 sono percorsi interamente via API in `apps/api/src/modules/discography/discography.test.ts`, compresi i rifiuti (personaggio di un'altra opera, recording incoerente con la performance, release creata a metà).
 
 ---
 

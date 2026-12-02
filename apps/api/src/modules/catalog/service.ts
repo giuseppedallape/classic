@@ -1,6 +1,7 @@
 import { type Db, schema } from '@classic/database';
 import { catalogueSortKey } from '@classic/shared';
 import { and, asc, eq, exists, gt, inArray, isNull, or, sql } from 'drizzle-orm';
+import { assertAgentRef, resolveCreditRole } from '../../lib/credits.ts';
 import {
   containsUnaccent,
   type DbOrTx,
@@ -47,6 +48,8 @@ export async function listWorks(
   opts: {
     q?: string | undefined;
     composerId?: string | undefined;
+    /** owned (default): solo il catalogo personale (D-06); all: anche le works non possedute. */
+    scope?: 'owned' | 'all' | undefined;
     limit: number;
     cursor?: Cursor | undefined;
   },
@@ -82,6 +85,11 @@ export async function listWorks(
             ),
           ),
       ),
+    );
+  }
+  if ((opts.scope ?? 'owned') === 'owned') {
+    conditions.push(
+      sql`exists (select 1 from library.owned_works o where o.work_id = ${works.id})`,
     );
   }
   if (opts.cursor) {
@@ -425,28 +433,16 @@ export async function addCredit(
 ) {
   return db.transaction(async (tx) => {
     await assertWork(tx, workId);
-    const [role] = await tx.select().from(creditRoles).where(eq(creditRoles.code, input.role));
-    if (!role) throw unprocessable(`Ruolo sconosciuto: ${input.role}`, { code: input.role });
-    // D-19: il ruolo deve valere per le composizioni
-    if (!role.appliesToWork) {
-      throw unprocessable(`Il ruolo ${role.code} non si applica alle composizioni`, {
-        role: role.code,
-      });
-    }
-    const [agent] = await tx
-      .select({ id: agents.id })
-      .from(agents)
-      .where(eq(agents.id, input.agentId));
-    if (!agent)
-      throw unprocessable(`L'agente ${input.agentId} non esiste`, { agentId: input.agentId });
+    const creditRoleId = await resolveCreditRole(tx, input.role, 'work');
+    await assertAgentRef(tx, input.agentId);
     const position =
       input.position ?? (await tx.$count(workCredits, eq(workCredits.workId, workId))) + 1;
     const [row] = await tx
       .insert(workCredits)
       .values({
         workId,
-        agentId: agent.id,
-        creditRoleId: role.id,
+        agentId: input.agentId,
+        creditRoleId,
         creditedAs: input.creditedAs ?? null,
         position,
       })

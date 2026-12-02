@@ -42,10 +42,20 @@ export async function search(db: Db, q: string, limit: number) {
       from names where ${candidates(name, q)}
     )
     select distinct on (id) id, label, matched, score from hits order by id, score desc`);
+  const releases = await db.execute<Hit>(sql`
+    with names as (
+      select r.id, r.title as label, r.title as name from discography.releases r
+      union all
+      select r.id, r.title, r.display_artist from discography.releases r where r.display_artist is not null
+    ), hits as (
+      select id, label, name as matched, ${score(name, q)}::float8 as score
+      from names where ${candidates(name, q)}
+    )
+    select distinct on (id) id, label, matched, score from hits order by id, score desc`);
   const top = (rows: Hit[]) =>
     [...rows]
       .sort((a, b) => b.score - a.score || a.label.localeCompare(b.label))
       .slice(0, limit)
       .map((r) => ({ ...r, score: Math.round(r.score * 1000) / 1000 }));
-  return { works: top(works), agents: top(agents) };
+  return { works: top(works), agents: top(agents), releases: top(releases) };
 }

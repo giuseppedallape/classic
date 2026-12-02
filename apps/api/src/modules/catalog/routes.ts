@@ -45,7 +45,7 @@ export const catalogRoutes: FastifyPluginAsyncZod = async (app) => {
     {
       schema: {
         tags,
-        summary: 'Elenco delle works, in ordine di titolo',
+        summary: 'Elenco delle works possedute (o tutte con scope=all), in ordine di titolo',
         querystring: PageQuery.extend({
           q: z
             .string()
@@ -54,6 +54,10 @@ export const catalogRoutes: FastifyPluginAsyncZod = async (app) => {
             .optional()
             .describe('Contiene (titolo o titoli alternativi, senza accenti)'),
           composerId: Uuid.optional(),
+          scope: z
+            .enum(['owned', 'all'])
+            .default('owned')
+            .describe('owned: catalogo personale (D-06); all: anche le works non possedute'),
         }),
         response: { 200: Page(WorkSummary), ...problems(400) },
       },
@@ -62,6 +66,7 @@ export const catalogRoutes: FastifyPluginAsyncZod = async (app) => {
       service.listWorks(db(), {
         q: req.query.q,
         composerId: req.query.composerId,
+        scope: req.query.scope,
         limit: req.query.limit,
         cursor: decodeCursor(req.query.cursor),
       }),

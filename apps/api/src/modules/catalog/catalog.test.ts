@@ -282,7 +282,7 @@ describe('numeri di catalogo e crediti', () => {
     // stessa work, stesso numero: vincolo unico
     expect((await add(n1, '27 No. 1')).status).toBe(409);
 
-    const list = await api.call('GET', `/api/v1/works?composerId=${chopin}`);
+    const list = await api.call('GET', `/api/v1/works?scope=all&composerId=${chopin}`);
     expect(
       list.body.items
         .map((w: { primaryCatalogueNumber: string }) => w.primaryCatalogueNumber)
@@ -364,11 +364,20 @@ describe('works: aggiornamento, elenco, cancellazione', () => {
       titleType: 'TRANSLATION',
     });
     for (const q of ['zauberflote', 'FLAUTO']) {
-      const res = await api.call('GET', `/api/v1/works?q=${q}`);
+      const res = await api.call('GET', `/api/v1/works?scope=all&q=${q}`);
       expect(res.body.items.map((x: { id: string }) => x.id)).toEqual([w]);
     }
     // i caratteri jolly di LIKE sono letterali
-    expect((await api.call('GET', '/api/v1/works?q=%25')).body.items).toEqual([]);
+    expect((await api.call('GET', '/api/v1/works?scope=all&q=%25')).body.items).toEqual([]);
+  });
+
+  it('di default /works mostra solo il catalogo personale (D-06)', async () => {
+    const w = await work({ title: 'Mai posseduta' });
+    const owned = await api.call('GET', '/api/v1/works?q=posseduta');
+    expect(owned.body.items).toEqual([]);
+    const all = await api.call('GET', '/api/v1/works?q=posseduta&scope=all');
+    expect(all.body.items.map((x: { id: string }) => x.id)).toEqual([w]);
+    expect((await api.call('GET', '/api/v1/works?scope=boh')).status).toBe(400);
   });
 
   it('cancellazione: 204, poi 404', async () => {

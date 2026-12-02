@@ -2,7 +2,7 @@
 
 Backend open source e self-hosted per catalogare una libreria musicale personale, con priorità a musica classica e opera: composizioni con struttura completa (atti, scene, arie, movimenti), esecuzioni, registrazioni, pubblicazioni e file audio su storage locale o S3.
 
-> Stato: in sviluppo. Completate M0 (fondamenta), M1 (modello dati) e M2 (API di catalogo e persone, documentazione su `/api/v1/docs`); prossima M3 (discografia e possesso). Vedi [`docs/PLAN.md`](docs/PLAN.md).
+> Stato: in sviluppo. Completate M0–M3: modello dati, API di catalogo, persone, discografia e libreria personale, documentazione su `/api/v1/docs`. Prossima M4 (storage e file audio). Vedi [`docs/PLAN.md`](docs/PLAN.md).
 
 ## Documentazione
 

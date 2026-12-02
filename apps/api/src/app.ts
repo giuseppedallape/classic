@@ -8,6 +8,9 @@ import {
 } from 'fastify-type-provider-zod';
 import type { Config } from './config.ts';
 import { catalogRoutes } from './modules/catalog/routes.ts';
+import { discographyRoutes } from './modules/discography/routes.ts';
+import { libraryRoutes } from './modules/library/routes.ts';
+import { maintenanceRoutes } from './modules/maintenance/routes.ts';
 import { peopleRoutes } from './modules/people/routes.ts';
 import { searchRoutes } from './modules/search/routes.ts';
 import { vocabularyRoutes } from './modules/vocabularies/routes.ts';
@@ -45,6 +48,9 @@ export async function buildApp(
   await app.register(vocabularyRoutes, { prefix: '/api/v1' });
   await app.register(peopleRoutes, { prefix: '/api/v1' });
   await app.register(catalogRoutes, { prefix: '/api/v1' });
+  await app.register(discographyRoutes, { prefix: '/api/v1' });
+  await app.register(libraryRoutes, { prefix: '/api/v1' });
+  await app.register(maintenanceRoutes, { prefix: '/api/v1' });
   await app.register(searchRoutes, { prefix: '/api/v1' });
 
   return app;

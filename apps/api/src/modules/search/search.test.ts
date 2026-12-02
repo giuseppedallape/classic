@@ -16,7 +16,7 @@ interface Hit {
 }
 const search = async (q: string) =>
   (
-    await api.call<{ works: Hit[]; agents: Hit[] }>(
+    await api.call<{ works: Hit[]; agents: Hit[]; releases: Hit[] }>(
       'GET',
       `/api/v1/search?q=${encodeURIComponent(q)}`,
     )
@@ -42,6 +42,12 @@ describe('GET /search', () => {
     expect((await search('Beethovn')).agents[0]?.label).toBe('Ludwig van Beethoven');
   });
 
+  it('release per titolo o artista', async () => {
+    const { releases } = await search('traviata');
+    expect(releases.map((r) => r.label)).toContain('La traviata (Live)');
+    expect((await search('Valdoria')).releases.length).toBeGreaterThan(0);
+  });
+
   it('una work trovata per più nomi compare una volta sola, col nome migliore', async () => {
     const { works } = await search('flauto magico');
     expect(works.filter((w) => w.label === 'Die Zauberflöte')).toHaveLength(1);
@@ -50,7 +56,7 @@ describe('GET /search', () => {
   });
 
   it('nessun risultato per testo estraneo; q troppo corto è 400', async () => {
-    expect(await search('xyzqwk')).toEqual({ works: [], agents: [] });
+    expect(await search('xyzqwk')).toEqual({ works: [], agents: [], releases: [] });
     expect((await api.call('GET', '/api/v1/search?q=a')).status).toBe(400);
   });
 });

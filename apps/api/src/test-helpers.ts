@@ -19,7 +19,9 @@ export interface TestApi {
 /** App Fastify su un database di test clonato dal template; da usare in beforeAll. */
 export async function createTestApi(): Promise<TestApi> {
   const t = await createTestDatabase();
-  const app = await buildApp({ LOG_LEVEL: 'silent', API_TOKEN: TEST_TOKEN }, t.db);
+  // TEST_LOG_LEVEL=error pnpm test … mostra i log dell'app (es. lo stack di un 500)
+  const level = (process.env.TEST_LOG_LEVEL ?? 'silent') as 'silent';
+  const app = await buildApp({ LOG_LEVEL: level, API_TOKEN: TEST_TOKEN }, t.db);
   await app.ready();
   return {
     app,
