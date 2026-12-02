@@ -1,0 +1,388 @@
+{
+  "version": 1,
+  "notes": "Libreria finta per i test. Compositori e composizioni sono reali; interpreti, etichette, barcode e MBID sono inventati. Gli MBID iniziano con 'fa4e' e non esistono su MusicBrainz.",
+
+  "works": {
+    "beethoven-sym5": {
+      "composer": "Ludwig van Beethoven",
+      "title": "Sinfonia n. 5 in do minore",
+      "type": "SYMPHONY", "key": "C_MINOR",
+      "catalogue": [{ "catalogue": "OP", "number": "67" }],
+      "parts": [
+        { "key": "I", "type": "MOVEMENT", "title": "Allegro con brio" },
+        { "key": "II", "type": "MOVEMENT", "title": "Andante con moto" },
+        { "key": "III", "type": "MOVEMENT", "title": "Allegro" },
+        { "key": "IV", "type": "MOVEMENT", "title": "Allegro" }
+      ]
+    },
+    "beethoven-sym7": {
+      "composer": "Ludwig van Beethoven",
+      "title": "Sinfonia n. 7 in la maggiore",
+      "type": "SYMPHONY", "key": "A_MAJOR",
+      "catalogue": [{ "catalogue": "OP", "number": "92" }],
+      "parts": [
+        { "key": "I", "type": "MOVEMENT", "title": "Poco sostenuto – Vivace" },
+        { "key": "II", "type": "MOVEMENT", "title": "Allegretto" },
+        { "key": "III", "type": "MOVEMENT", "title": "Presto" },
+        { "key": "IV", "type": "MOVEMENT", "title": "Allegro con brio" }
+      ]
+    },
+    "beethoven-sonata14": {
+      "composer": "Ludwig van Beethoven",
+      "title": "Sonata per pianoforte n. 14 in do diesis minore \"Quasi una fantasia\"",
+      "popular_titles": ["Chiaro di luna", "Moonlight Sonata", "Mondscheinsonate"],
+      "type": "SONATA", "key": "C_SHARP_MINOR",
+      "catalogue": [{ "catalogue": "OP", "number": "27 No. 2" }],
+      "parts": [
+        { "key": "I", "type": "MOVEMENT", "title": "Adagio sostenuto" },
+        { "key": "II", "type": "MOVEMENT", "title": "Allegretto" },
+        { "key": "III", "type": "MOVEMENT", "title": "Presto agitato" }
+      ]
+    },
+    "chopin-nocturne-op27-1": {
+      "composer": "Fryderyk Chopin",
+      "title": "Notturno in do diesis minore",
+      "type": "NOCTURNE", "key": "C_SHARP_MINOR",
+      "catalogue": [{ "catalogue": "OP", "number": "27 No. 1" }],
+      "parts": []
+    },
+    "chopin-nocturne-op27-2": {
+      "composer": "Fryderyk Chopin",
+      "title": "Notturno in re bemolle maggiore",
+      "type": "NOCTURNE", "key": "D_FLAT_MAJOR",
+      "catalogue": [{ "catalogue": "OP", "number": "27 No. 2" }],
+      "parts": []
+    },
+    "verdi-traviata": {
+      "composer": "Giuseppe Verdi",
+      "librettist": "Francesco Maria Piave",
+      "title": "La traviata",
+      "type": "OPERA",
+      "roles": [
+        { "name": "Violetta Valéry", "voice": "SOPRANO" },
+        { "name": "Alfredo Germont", "voice": "TENOR" },
+        { "name": "Giorgio Germont", "voice": "BARITONE" },
+        { "name": "Flora Bervoix", "voice": "MEZZO_SOPRANO" },
+        { "name": "Annina", "voice": "SOPRANO" },
+        { "name": "Gastone", "voice": "TENOR" }
+      ],
+      "parts": [
+        { "key": "I", "type": "ACT", "title": "Atto primo", "children": [
+          { "key": "I.preludio", "type": "NUMBER", "title": "Preludio" },
+          { "key": "I.introduzione", "type": "NUMBER", "title": "Dell'invito trascorsa è già l'ora" },
+          { "key": "I.brindisi", "type": "NUMBER", "title": "Libiamo ne' lieti calici" },
+          { "key": "I.duetto", "type": "NUMBER", "title": "Un dì, felice, eterea" },
+          { "key": "I.scena", "type": "RECITATIVE", "title": "È strano!" },
+          { "key": "I.aria", "type": "ARIA", "title": "Ah, fors'è lui" },
+          { "key": "I.cabaletta", "type": "ARIA", "title": "Sempre libera" }
+        ]},
+        { "key": "II", "type": "ACT", "title": "Atto secondo", "children": [
+          { "key": "II.1", "type": "SCENE", "title": "Scena prima", "children": [
+            { "key": "II.1.aria-alfredo", "type": "ARIA", "title": "De' miei bollenti spiriti" },
+            { "key": "II.1.duetto", "type": "NUMBER", "title": "Pura siccome un angelo" },
+            { "key": "II.1.dite", "type": "NUMBER", "title": "Dite alla giovine" },
+            { "key": "II.1.aria-germont", "type": "ARIA", "title": "Di Provenza il mar, il suol" }
+          ]},
+          { "key": "II.2", "type": "SCENE", "title": "Scena seconda", "children": [
+            { "key": "II.2.finale", "type": "NUMBER", "title": "Avrem lieta di maschere la notte" },
+            { "key": "II.2.zingarelle", "type": "CHORUS", "title": "Noi siamo zingarelle" },
+            { "key": "II.2.mattadori", "type": "CHORUS", "title": "Di Madride noi siam mattadori" },
+            { "key": "II.2.alfredo-voi", "type": "NUMBER", "title": "Alfredo! Voi!" },
+            { "key": "II.2.ogni-suo-aver", "type": "NUMBER", "title": "Ogni suo aver tal femmina" }
+          ]}
+        ]},
+        { "key": "III", "type": "ACT", "title": "Atto terzo", "children": [
+          { "key": "III.preludio", "type": "NUMBER", "title": "Preludio" },
+          { "key": "III.scena", "type": "RECITATIVE", "title": "Teneste la promessa" },
+          { "key": "III.aria", "type": "ARIA", "title": "Addio, del passato" },
+          { "key": "III.duetto", "type": "NUMBER", "title": "Parigi, o cara" },
+          { "key": "III.finale", "type": "NUMBER", "title": "Prendi, quest'è l'immagine" }
+        ]}
+      ]
+    },
+    "bach-goldberg": {
+      "composer": "Johann Sebastian Bach",
+      "title": "Aria mit verschiedenen Veränderungen (Variazioni Goldberg)",
+      "popular_titles": ["Goldberg-Variationen", "Goldberg Variations", "Variazioni Goldberg"],
+      "type": "VARIATIONS", "key": "G_MAJOR",
+      "catalogue": [{ "catalogue": "BWV", "number": "988" }],
+      "parts_generated": "Aria, Variatio 1–30, Aria da capo (chiavi: aria, var1…var30, aria-da-capo)"
+    },
+    "mozart-kv525": {
+      "composer": "Wolfgang Amadeus Mozart", "title": "Serenata n. 13 in sol maggiore \"Eine kleine Nachtmusik\"",
+      "type": "SERENADE", "key": "G_MAJOR", "catalogue": [{ "catalogue": "KV", "number": "525" }],
+      "parts": [{ "key": "I", "type": "MOVEMENT", "title": "Allegro" }]
+    },
+    "mozart-kv467": {
+      "composer": "Wolfgang Amadeus Mozart", "title": "Concerto per pianoforte n. 21 in do maggiore",
+      "type": "CONCERTO", "key": "C_MAJOR", "catalogue": [{ "catalogue": "KV", "number": "467" }],
+      "parts": [{ "key": "II", "type": "MOVEMENT", "title": "Andante" }]
+    },
+    "mozart-kv626": {
+      "composer": "Wolfgang Amadeus Mozart", "title": "Requiem in re minore",
+      "type": "MASS", "key": "D_MINOR", "catalogue": [{ "catalogue": "KV", "number": "626" }],
+      "parts": [{ "key": "lacrimosa", "type": "SECTION", "title": "Lacrimosa" }]
+    },
+    "mozart-kv620": {
+      "composer": "Wolfgang Amadeus Mozart", "librettist": "Emanuel Schikaneder", "title": "Die Zauberflöte",
+      "popular_titles": ["Il flauto magico", "The Magic Flute"],
+      "type": "OPERA", "catalogue": [{ "catalogue": "KV", "number": "620" }],
+      "roles": [{ "name": "Die Königin der Nacht", "voice": "SOPRANO" }],
+      "parts": [{ "key": "II.14", "type": "ARIA", "title": "Der Hölle Rache kocht in meinem Herzen" }]
+    },
+    "mozart-kv331": {
+      "composer": "Wolfgang Amadeus Mozart", "title": "Sonata per pianoforte n. 11 in la maggiore",
+      "type": "SONATA", "key": "A_MAJOR", "catalogue": [{ "catalogue": "KV", "number": "331" }],
+      "parts": [{ "key": "III", "type": "MOVEMENT", "title": "Alla turca. Allegretto" }]
+    },
+    "mozart-kv550": {
+      "composer": "Wolfgang Amadeus Mozart", "title": "Sinfonia n. 40 in sol minore",
+      "type": "SYMPHONY", "key": "G_MINOR", "catalogue": [{ "catalogue": "KV", "number": "550" }],
+      "parts": [{ "key": "I", "type": "MOVEMENT", "title": "Molto allegro" }]
+    },
+    "vivaldi-primavera": {
+      "composer": "Antonio Vivaldi", "title": "La primavera", "type": "CONCERTO", "key": "E_MAJOR",
+      "catalogue": [{ "catalogue": "RV", "number": "269" }, { "catalogue": "OP", "number": "8 No. 1" }],
+      "parts": [{ "key": "I", "type": "MOVEMENT", "title": "Allegro" }, { "key": "II", "type": "MOVEMENT", "title": "Largo" }, { "key": "III", "type": "MOVEMENT", "title": "Allegro" }]
+    },
+    "vivaldi-estate": {
+      "composer": "Antonio Vivaldi", "title": "L'estate", "type": "CONCERTO", "key": "G_MINOR",
+      "catalogue": [{ "catalogue": "RV", "number": "315" }, { "catalogue": "OP", "number": "8 No. 2" }],
+      "parts": [{ "key": "I", "type": "MOVEMENT", "title": "Allegro non molto" }, { "key": "II", "type": "MOVEMENT", "title": "Adagio" }, { "key": "III", "type": "MOVEMENT", "title": "Presto" }]
+    },
+    "vivaldi-autunno": {
+      "composer": "Antonio Vivaldi", "title": "L'autunno", "type": "CONCERTO", "key": "F_MAJOR",
+      "catalogue": [{ "catalogue": "RV", "number": "293" }, { "catalogue": "OP", "number": "8 No. 3" }],
+      "parts": [{ "key": "I", "type": "MOVEMENT", "title": "Allegro" }, { "key": "II", "type": "MOVEMENT", "title": "Adagio molto" }, { "key": "III", "type": "MOVEMENT", "title": "Allegro" }]
+    },
+    "vivaldi-inverno": {
+      "composer": "Antonio Vivaldi", "title": "L'inverno", "type": "CONCERTO", "key": "F_MINOR",
+      "catalogue": [{ "catalogue": "RV", "number": "297" }, { "catalogue": "OP", "number": "8 No. 4" }],
+      "parts": [{ "key": "I", "type": "MOVEMENT", "title": "Allegro non molto" }, { "key": "II", "type": "MOVEMENT", "title": "Largo" }, { "key": "III", "type": "MOVEMENT", "title": "Allegro" }]
+    },
+    "schubert-erlkoenig": {
+      "composer": "Franz Schubert", "lyricist": "Johann Wolfgang von Goethe", "title": "Erlkönig",
+      "type": "LIED", "key": "G_MINOR", "catalogue": [{ "catalogue": "D", "number": "328" }], "parts": []
+    },
+    "schubert-gretchen": {
+      "composer": "Franz Schubert", "lyricist": "Johann Wolfgang von Goethe", "title": "Gretchen am Spinnrade",
+      "type": "LIED", "key": "D_MINOR", "catalogue": [{ "catalogue": "D", "number": "118" }], "parts": []
+    }
+  },
+
+  "releases": [
+    {
+      "id": "beethoven-sym-flac",
+      "scenario": "Caso ideale: FLAC 16/44.1, tag completi in stile Picard con MBID finti, copertina incorporata e folder.jpg.",
+      "folder": "Beethoven/Sinfonie 5 & 7 - Vantini (1998)",
+      "codec": "flac", "sample_rate": 44100, "bit_depth": 16, "channels": 2,
+      "cover": { "color": "0x6b2d2d", "embed": true, "file": "folder.jpg" },
+      "fake_mbids": true, "mbid_key": "beethoven-sym",
+      "filename": "{track:02} - {title}",
+      "album_tags": {
+        "ALBUM": "Symphonien Nr. 5 & 7", "ALBUMARTIST": "Ludwig van Beethoven; Orchestra Filarmonica di Valdoria, Aurelio Vantini",
+        "COMPOSER": "Ludwig van Beethoven", "CONDUCTOR": "Aurelio Vantini", "ENSEMBLE": "Orchestra Filarmonica di Valdoria",
+        "ARTIST": "Orchestra Filarmonica di Valdoria, Aurelio Vantini",
+        "DATE": "1998", "ORIGINALDATE": "1998-05", "LABEL": "Fixture Classics", "CATALOGNUMBER": "FXC 40112", "BARCODE": "0000000401120",
+        "GENRE": "Classical", "RELEASECOUNTRY": "DE", "MEDIA": "CD"
+      },
+      "discs": [{ "tracks": [
+        { "title": "Symphonie Nr. 5 c-Moll, op. 67: I. Allegro con brio", "duration": "7:24", "tags": { "WORK": "Symphonie Nr. 5 c-Moll, op. 67", "MOVEMENT": "1", "MOVEMENTNAME": "Allegro con brio", "MOVEMENTTOTAL": "4" }, "expect": { "work": "beethoven-sym5", "parts": ["I"] } },
+        { "title": "Symphonie Nr. 5 c-Moll, op. 67: II. Andante con moto", "duration": "9:52", "tags": { "WORK": "Symphonie Nr. 5 c-Moll, op. 67", "MOVEMENT": "2", "MOVEMENTNAME": "Andante con moto", "MOVEMENTTOTAL": "4" }, "expect": { "work": "beethoven-sym5", "parts": ["II"] } },
+        { "title": "Symphonie Nr. 5 c-Moll, op. 67: III. Allegro", "duration": "5:12", "tags": { "WORK": "Symphonie Nr. 5 c-Moll, op. 67", "MOVEMENT": "3", "MOVEMENTNAME": "Allegro", "MOVEMENTTOTAL": "4" }, "expect": { "work": "beethoven-sym5", "parts": ["III"] } },
+        { "title": "Symphonie Nr. 5 c-Moll, op. 67: IV. Allegro", "duration": "10:58", "tags": { "WORK": "Symphonie Nr. 5 c-Moll, op. 67", "MOVEMENT": "4", "MOVEMENTNAME": "Allegro", "MOVEMENTTOTAL": "4" }, "expect": { "work": "beethoven-sym5", "parts": ["IV"] } },
+        { "title": "Symphonie Nr. 7 A-Dur, op. 92: I. Poco sostenuto – Vivace", "duration": "13:40", "tags": { "WORK": "Symphonie Nr. 7 A-Dur, op. 92", "MOVEMENT": "1", "MOVEMENTNAME": "Poco sostenuto – Vivace", "MOVEMENTTOTAL": "4" }, "expect": { "work": "beethoven-sym7", "parts": ["I"] } },
+        { "title": "Symphonie Nr. 7 A-Dur, op. 92: II. Allegretto", "duration": "8:12", "tags": { "WORK": "Symphonie Nr. 7 A-Dur, op. 92", "MOVEMENT": "2", "MOVEMENTNAME": "Allegretto", "MOVEMENTTOTAL": "4" }, "expect": { "work": "beethoven-sym7", "parts": ["II"] } },
+        { "title": "Symphonie Nr. 7 A-Dur, op. 92: III. Presto", "duration": "8:35", "tags": { "WORK": "Symphonie Nr. 7 A-Dur, op. 92", "MOVEMENT": "3", "MOVEMENTNAME": "Presto", "MOVEMENTTOTAL": "4" }, "expect": { "work": "beethoven-sym7", "parts": ["III"] } },
+        { "title": "Symphonie Nr. 7 A-Dur, op. 92: IV. Allegro con brio", "duration": "8:40", "tags": { "WORK": "Symphonie Nr. 7 A-Dur, op. 92", "MOVEMENT": "4", "MOVEMENTNAME": "Allegro con brio", "MOVEMENTTOTAL": "4" }, "expect": { "work": "beethoven-sym7", "parts": ["IV"] } }
+      ]}]
+    },
+    {
+      "id": "beethoven-sym-mp3-partial",
+      "scenario": "Stessa release del caso ideale (stessi MBID) ma in MP3 e solo le tracce 1–4: più file per la stessa traccia e rip incompleto.",
+      "folder": "Da ordinare/mp3/Beethoven 5 (Vantini)",
+      "codec": "mp3", "sample_rate": 44100, "channels": 2,
+      "fake_mbids": true, "mbid_key": "beethoven-sym",
+      "same_release_as": "beethoven-sym-flac",
+      "copy_tracks_from": { "release": "beethoven-sym-flac", "disc": 1, "tracks": [1, 2, 3, 4], "track_total": 8 },
+      "filename": "{track:02} {title}"
+    },
+    {
+      "id": "verdi-traviata-live",
+      "scenario": "Opera in 2 dischi, FLAC 24/96, live con data, PERFORMER multipli con registro vocale, nessun MBID. Una traccia contiene recitativo + aria (due parti).",
+      "folder": "Verdi/La traviata - Quarenghi, Teatro Comunale di Valdoria (live 2004)",
+      "codec": "flac", "sample_rate": 96000, "bit_depth": 24, "channels": 2,
+      "cover": { "color": "0x7a1f3d", "embed": true, "file": "cover.jpg" },
+      "filename": "{disc}-{track:02} {title}",
+      "album_tags": {
+        "ALBUM": "La traviata (Live)", "ALBUMARTIST": "Giuseppe Verdi; Benedetta Quarenghi",
+        "ARTIST": "Mirella Santangeli, Tomás Ilarregui, Viktor Haldorsen; Coro e Orchestra del Teatro Comunale di Valdoria, Benedetta Quarenghi",
+        "COMPOSER": "Giuseppe Verdi", "LYRICIST": "Francesco Maria Piave", "CONDUCTOR": "Benedetta Quarenghi",
+        "PERFORMER": ["Mirella Santangeli (soprano)", "Tomás Ilarregui (tenor)", "Viktor Haldorsen (baritone)", "Ines Calabrò (mezzo-soprano)"],
+        "ENSEMBLE": ["Orchestra del Teatro Comunale di Valdoria", "Coro del Teatro Comunale di Valdoria"],
+        "DATE": "2005", "RECORDINGDATE": "2004-01-23", "COMMENT": "Registrazione dal vivo, Teatro Comunale di Valdoria, 23 gennaio 2004",
+        "LABEL": "Etichetta di Prova", "CATALOGNUMBER": "EDP 2004-2", "GENRE": "Opera", "WORK": "La traviata"
+      },
+      "discs": [
+        { "tracks": [
+          { "title": "Atto I: Preludio", "duration": "3:45", "expect": { "work": "verdi-traviata", "parts": ["I.preludio"] } },
+          { "title": "Atto I: Dell'invito trascorsa è già l'ora", "duration": "3:10", "expect": { "work": "verdi-traviata", "parts": ["I.introduzione"] } },
+          { "title": "Atto I: Libiamo ne' lieti calici", "duration": "3:20", "expect": { "work": "verdi-traviata", "parts": ["I.brindisi"] } },
+          { "title": "Atto I: Che è ciò? … Un dì, felice, eterea", "duration": "6:05", "expect": { "work": "verdi-traviata", "parts": ["I.duetto"] } },
+          { "title": "Atto I: È strano! … Ah, fors'è lui", "duration": "6:40", "expect": { "work": "verdi-traviata", "parts": ["I.scena", "I.aria"] } },
+          { "title": "Atto I: Follie! … Sempre libera", "duration": "4:35", "expect": { "work": "verdi-traviata", "parts": ["I.cabaletta"] } },
+          { "title": "Atto II: Lunge da lei … De' miei bollenti spiriti", "duration": "4:50", "expect": { "work": "verdi-traviata", "parts": ["II.1.aria-alfredo"] } },
+          { "title": "Atto II: Pura siccome un angelo", "duration": "8:30", "expect": { "work": "verdi-traviata", "parts": ["II.1.duetto"] } },
+          { "title": "Atto II: Dite alla giovine", "duration": "4:10", "expect": { "work": "verdi-traviata", "parts": ["II.1.dite"] } },
+          { "title": "Atto II: Di Provenza il mar, il suol", "duration": "5:05", "expect": { "work": "verdi-traviata", "parts": ["II.1.aria-germont"] } }
+        ]},
+        { "tracks": [
+          { "title": "Atto II: Avrem lieta di maschere la notte", "duration": "2:45", "expect": { "work": "verdi-traviata", "parts": ["II.2.finale"] } },
+          { "title": "Atto II: Noi siamo zingarelle", "duration": "3:20", "expect": { "work": "verdi-traviata", "parts": ["II.2.zingarelle"] } },
+          { "title": "Atto II: Di Madride noi siam mattadori", "duration": "3:40", "expect": { "work": "verdi-traviata", "parts": ["II.2.mattadori"] } },
+          { "title": "Atto II: Alfredo! Voi!", "duration": "5:20", "expect": { "work": "verdi-traviata", "parts": ["II.2.alfredo-voi"] } },
+          { "title": "Atto II: Ogni suo aver tal femmina", "duration": "2:55", "expect": { "work": "verdi-traviata", "parts": ["II.2.ogni-suo-aver"] } },
+          { "title": "Atto III: Preludio", "duration": "4:00", "expect": { "work": "verdi-traviata", "parts": ["III.preludio"] } },
+          { "title": "Atto III: Teneste la promessa … Addio, del passato", "duration": "7:10", "expect": { "work": "verdi-traviata", "parts": ["III.scena", "III.aria"] } },
+          { "title": "Atto III: Parigi, o cara", "duration": "5:45", "expect": { "work": "verdi-traviata", "parts": ["III.duetto"] } },
+          { "title": "Atto III: Prendi, quest'è l'immagine", "duration": "6:30", "expect": { "work": "verdi-traviata", "parts": ["III.finale"] } }
+        ]}
+      ]
+    },
+    {
+      "id": "bach-goldberg-cue",
+      "scenario": "Un unico FLAC continuo con cue sheet esterno da 32 tracce: test di file_track_links con start_ms/end_ms. Ogni traccia inizia con un breve tono, così gli offset sono verificabili.",
+      "folder": "Bach/Goldberg-Variationen BWV 988 - Thorsell",
+      "codec": "flac", "sample_rate": 44100, "bit_depth": 16, "channels": 2,
+      "single_file": { "name": "Bach - Goldberg-Variationen BWV 988 (Thorsell).flac", "cue": "Bach - Goldberg-Variationen BWV 988 (Thorsell).cue" },
+      "album_tags": {
+        "ALBUM": "Goldberg-Variationen BWV 988", "ARTIST": "Hana Thorsell", "ALBUMARTIST": "Hana Thorsell",
+        "COMPOSER": "Johann Sebastian Bach", "DATE": "2011", "LABEL": "Fixture Classics", "CATALOGNUMBER": "FXC 98800", "GENRE": "Classical"
+      },
+      "cue_performer": "Hana Thorsell",
+      "discs": [{ "tracks": [
+        { "title": "Aria", "duration": "3:48", "expect": { "work": "bach-goldberg", "parts": ["aria"] } },
+        { "title": "Variatio 1", "duration": "1:52", "expect": { "work": "bach-goldberg", "parts": ["var1"] } },
+        { "title": "Variatio 2", "duration": "1:20", "expect": { "work": "bach-goldberg", "parts": ["var2"] } },
+        { "title": "Variatio 3. Canone all'Unisono", "duration": "1:45", "expect": { "work": "bach-goldberg", "parts": ["var3"] } },
+        { "title": "Variatio 4", "duration": "0:58", "expect": { "work": "bach-goldberg", "parts": ["var4"] } },
+        { "title": "Variatio 5", "duration": "1:02", "expect": { "work": "bach-goldberg", "parts": ["var5"] } },
+        { "title": "Variatio 6. Canone alla Seconda", "duration": "1:05", "expect": { "work": "bach-goldberg", "parts": ["var6"] } },
+        { "title": "Variatio 7. al tempo di Giga", "duration": "1:35", "expect": { "work": "bach-goldberg", "parts": ["var7"] } },
+        { "title": "Variatio 8", "duration": "1:40", "expect": { "work": "bach-goldberg", "parts": ["var8"] } },
+        { "title": "Variatio 9. Canone alla Terza", "duration": "1:30", "expect": { "work": "bach-goldberg", "parts": ["var9"] } },
+        { "title": "Variatio 10. Fughetta", "duration": "1:28", "expect": { "work": "bach-goldberg", "parts": ["var10"] } },
+        { "title": "Variatio 11", "duration": "1:50", "expect": { "work": "bach-goldberg", "parts": ["var11"] } },
+        { "title": "Variatio 12. Canone alla Quarta", "duration": "2:05", "expect": { "work": "bach-goldberg", "parts": ["var12"] } },
+        { "title": "Variatio 13", "duration": "4:10", "expect": { "work": "bach-goldberg", "parts": ["var13"] } },
+        { "title": "Variatio 14", "duration": "1:58", "expect": { "work": "bach-goldberg", "parts": ["var14"] } },
+        { "title": "Variatio 15. Canone alla Quinta. Andante", "duration": "3:45", "expect": { "work": "bach-goldberg", "parts": ["var15"] } },
+        { "title": "Variatio 16. Ouverture", "duration": "2:40", "expect": { "work": "bach-goldberg", "parts": ["var16"] } },
+        { "title": "Variatio 17", "duration": "1:50", "expect": { "work": "bach-goldberg", "parts": ["var17"] } },
+        { "title": "Variatio 18. Canone alla Sesta", "duration": "1:15", "expect": { "work": "bach-goldberg", "parts": ["var18"] } },
+        { "title": "Variatio 19", "duration": "1:05", "expect": { "work": "bach-goldberg", "parts": ["var19"] } },
+        { "title": "Variatio 20", "duration": "1:55", "expect": { "work": "bach-goldberg", "parts": ["var20"] } },
+        { "title": "Variatio 21. Canone alla Settima", "duration": "2:30", "expect": { "work": "bach-goldberg", "parts": ["var21"] } },
+        { "title": "Variatio 22. alla breve", "duration": "1:20", "expect": { "work": "bach-goldberg", "parts": ["var22"] } },
+        { "title": "Variatio 23", "duration": "1:48", "expect": { "work": "bach-goldberg", "parts": ["var23"] } },
+        { "title": "Variatio 24. Canone all'Ottava", "duration": "1:55", "expect": { "work": "bach-goldberg", "parts": ["var24"] } },
+        { "title": "Variatio 25. Adagio", "duration": "6:20", "expect": { "work": "bach-goldberg", "parts": ["var25"] } },
+        { "title": "Variatio 26", "duration": "1:55", "expect": { "work": "bach-goldberg", "parts": ["var26"] } },
+        { "title": "Variatio 27. Canone alla Nona", "duration": "1:30", "expect": { "work": "bach-goldberg", "parts": ["var27"] } },
+        { "title": "Variatio 28", "duration": "2:20", "expect": { "work": "bach-goldberg", "parts": ["var28"] } },
+        { "title": "Variatio 29", "duration": "1:55", "expect": { "work": "bach-goldberg", "parts": ["var29"] } },
+        { "title": "Variatio 30. Quodlibet", "duration": "1:40", "expect": { "work": "bach-goldberg", "parts": ["var30"] } },
+        { "title": "Aria da capo", "duration": "4:02", "expect": { "work": "bach-goldberg", "parts": ["aria-da-capo"] } }
+      ]}]
+    },
+    {
+      "id": "mozart-compilation-messy",
+      "scenario": "Compilation MP3 con tag disordinati: titoli popolari in inglese, 'K.' al posto di 'KV', numeri di traccia mancanti, artisti incoerenti, nomi file irregolari. Nessuna release corrispondente nota.",
+      "folder": "Da ordinare/Download/2019/Mozart Gold",
+      "codec": "mp3", "sample_rate": 44100, "channels": 2,
+      "auto_tags": false,
+      "discs": [{ "tracks": [
+        { "filename": "01 - Eine Kleine Nachtmusik.mp3", "duration": "5:45", "tags": { "TITLE": "Eine Kleine Nachtmusik - Allegro", "ARTIST": "Mozart", "ALBUM": "Mozart Gold", "TRACKNUMBER": "1", "GENRE": "Classical" }, "expect": { "work": "mozart-kv525", "parts": ["I"] } },
+        { "filename": "02 piano concerto 21.mp3", "duration": "6:50", "tags": { "TITLE": "Piano Concerto No.21 \"Elvira Madigan\" - Andante", "ARTIST": "W.A. Mozart / Valdoria Chamber Orchestra", "ALBUM": "Mozart Gold", "TRACKNUMBER": "2" }, "expect": { "work": "mozart-kv467", "parts": ["II"] } },
+        { "filename": "03 - lacrimosa.mp3", "duration": "3:10", "tags": { "TITLE": "Lacrimosa", "ARTIST": "Mozart", "ALBUM": "Mozart Gold" }, "expect": { "work": "mozart-kv626", "parts": ["lacrimosa"] } },
+        { "filename": "Queen of the Night.mp3", "duration": "3:00", "tags": { "TITLE": "Queen of the Night Aria (The Magic Flute)", "ARTIST": "Various Artists", "ALBUM": "Mozart Gold", "TRACKNUMBER": "4" }, "expect": { "work": "mozart-kv620", "parts": ["II.14"] } },
+        { "filename": "mozart_rondo alla turca.mp3", "duration": "3:35", "tags": { "TITLE": "Rondo alla turca K.331", "ARTIST": "Mozart, Wolfgang Amadeus", "ALBUM": "Mozart Gold" }, "expect": { "work": "mozart-kv331", "parts": ["III"] } },
+        { "filename": "06 - Symphony 40 (1st mvt).mp3", "duration": "7:20", "tags": { "TITLE": "Symphony 40 1st mvt", "ARTIST": "Mozart", "ALBUM": "Mozart Gold", "TRACKNUMBER": "6/6", "DATE": "2019" }, "expect": { "work": "mozart-kv550", "parts": ["I"] } }
+      ]}]
+    },
+    {
+      "id": "vivaldi-untagged",
+      "scenario": "Rip senza alcun tag e con nomi file anonimi: si può riconoscere solo da durata, numero di file e posizione. Quattro works distinte in un'unica release.",
+      "folder": "rip_2009_disco_senza_nome",
+      "codec": "flac", "sample_rate": 44100, "bit_depth": 16, "channels": 2,
+      "auto_tags": false,
+      "filename": "{track:02}",
+      "discs": [{ "tracks": [
+        { "duration": "3:20", "expect": { "work": "vivaldi-primavera", "parts": ["I"] } },
+        { "duration": "2:35", "expect": { "work": "vivaldi-primavera", "parts": ["II"] } },
+        { "duration": "4:05", "expect": { "work": "vivaldi-primavera", "parts": ["III"] } },
+        { "duration": "5:20", "expect": { "work": "vivaldi-estate", "parts": ["I"] } },
+        { "duration": "2:15", "expect": { "work": "vivaldi-estate", "parts": ["II"] } },
+        { "duration": "2:55", "expect": { "work": "vivaldi-estate", "parts": ["III"] } },
+        { "duration": "5:05", "expect": { "work": "vivaldi-autunno", "parts": ["I"] } },
+        { "duration": "2:30", "expect": { "work": "vivaldi-autunno", "parts": ["II"] } },
+        { "duration": "3:20", "expect": { "work": "vivaldi-autunno", "parts": ["III"] } },
+        { "duration": "3:25", "expect": { "work": "vivaldi-inverno", "parts": ["I"] } },
+        { "duration": "2:05", "expect": { "work": "vivaldi-inverno", "parts": ["II"] } },
+        { "duration": "3:10", "expect": { "work": "vivaldi-inverno", "parts": ["III"] } }
+      ]}]
+    },
+    {
+      "id": "piano-op27-alac",
+      "scenario": "ALAC (.m4a) 16/44.1 (a 24 bit l'encoder ALAC di ffmpeg non comprime il silenzio). Collisione di numeri d'opus: Chopin op. 27 e Beethoven op. 27 n. 2 nella stessa release; titolo popolare 'Moonlight'. Stessa pianista delle Goldberg (riconoscimento dell'agente tra release). Solo l'MBID della release, non delle tracce.",
+      "folder": "Piano/Notturni e sonate - Thorsell",
+      "codec": "alac", "sample_rate": 44100, "bit_depth": 16, "channels": 2,
+      "cover": { "color": "0x1f3d7a", "embed": false, "file": "folder.jpg" },
+      "fake_mbids": "release-only", "mbid_key": "piano-op27",
+      "filename": "{track:02} {title}",
+      "album_tags": {
+        "ALBUM": "Notturni e sonate", "ARTIST": "Hana Thorsell", "ALBUMARTIST": "Hana Thorsell",
+        "DATE": "2015", "LABEL": "Fixture Classics", "CATALOGNUMBER": "FXC 27027", "GENRE": "Classical"
+      },
+      "discs": [{ "tracks": [
+        { "title": "Nocturne in C-sharp minor, Op. 27 No. 1", "duration": "5:10", "tags": { "COMPOSER": "Frédéric Chopin" }, "expect": { "work": "chopin-nocturne-op27-1", "parts": [] } },
+        { "title": "Nocturne in D-flat major, Op. 27 No. 2", "duration": "5:55", "tags": { "COMPOSER": "Frédéric Chopin" }, "expect": { "work": "chopin-nocturne-op27-2", "parts": [] } },
+        { "title": "Piano Sonata No. 14 \"Moonlight\", Op. 27 No. 2: I. Adagio sostenuto", "duration": "6:05", "tags": { "COMPOSER": "Ludwig van Beethoven" }, "expect": { "work": "beethoven-sonata14", "parts": ["I"] } },
+        { "title": "Piano Sonata No. 14 \"Moonlight\", Op. 27 No. 2: II. Allegretto", "duration": "2:15", "tags": { "COMPOSER": "Ludwig van Beethoven" }, "expect": { "work": "beethoven-sonata14", "parts": ["II"] } },
+        { "title": "Piano Sonata No. 14 \"Moonlight\", Op. 27 No. 2: III. Presto agitato", "duration": "7:00", "tags": { "COMPOSER": "Ludwig van Beethoven" }, "expect": { "work": "beethoven-sonata14", "parts": ["III"] } }
+      ]}]
+    },
+    {
+      "id": "schubert-lieder-ogg",
+      "scenario": "Ogg Vorbis, mono, 22.05 kHz. Il baritono è lo stesso agente che canta Germont nella Traviata (stesso agente, ruoli diversi). Nomi tedeschi con caratteri speciali.",
+      "folder": "Schubert/Lieder – Haldorsen",
+      "codec": "vorbis", "sample_rate": 22050, "channels": 1,
+      "filename": "{track:02}. {title}",
+      "album_tags": {
+        "ALBUM": "Lieder nach Goethe", "ARTIST": "Viktor Haldorsen, Paola Ferrandi", "ALBUMARTIST": "Viktor Haldorsen",
+        "COMPOSER": "Franz Schubert", "LYRICIST": "Johann Wolfgang von Goethe",
+        "PERFORMER": ["Viktor Haldorsen (baritone)", "Paola Ferrandi (piano)"],
+        "DATE": "2009", "LABEL": "Etichetta di Prova", "GENRE": "Classical"
+      },
+      "discs": [{ "tracks": [
+        { "title": "Erlkönig, D 328", "duration": "4:05", "expect": { "work": "schubert-erlkoenig", "parts": [] } },
+        { "title": "Gretchen am Spinnrade, D 118", "duration": "3:35", "expect": { "work": "schubert-gretchen", "parts": [] } }
+      ]}]
+    }
+  ],
+
+  "extras": [
+    { "type": "copy", "scenario": "Copia identica byte per byte: stesso sha256, deve diventare una seconda file_location dello stesso media_file.",
+      "from": { "release": "beethoven-sym-flac", "disc": 1, "track": 1 }, "to": "Da ordinare/Backup vecchio/Beethoven 5 - I.flac" },
+    { "type": "retag", "scenario": "Stesso audio con tag diversi: sha256 diverso, audio_hash uguale → probabile duplicato.",
+      "from": { "release": "beethoven-sym-flac", "disc": 1, "track": 2 }, "to": "Da ordinare/Beethoven - Andante (ritaggato).flac",
+      "set_tags": { "TITLE": "Andante con moto (Sinfonia 5)", "ARTIST": "Vantini", "ALBUM": "Beethoven Best Of" } },
+    { "type": "truncate", "scenario": "FLAC troncato a metà: l'analisi deve finire in ERROR senza bloccare lo scan.",
+      "from": { "release": "verdi-traviata-live", "disc": 1, "track": 3 }, "to": "Rotti/troncato.flac" },
+    { "type": "random", "scenario": "Byte casuali con estensione audio.", "to": "Rotti/non-audio.flac", "size": 65536 },
+    { "type": "empty", "scenario": "File vuoto.", "to": "Rotti/vuoto.mp3" },
+    { "type": "text", "scenario": "File non audio da ignorare.", "to": "Verdi/La traviata - Quarenghi, Teatro Comunale di Valdoria (live 2004)/note.txt", "content": "Registrazione dal vivo. Libretto non incluso.\n" },
+    { "type": "text", "scenario": "File nascosto da ignorare.", "to": "Beethoven/.DS_Store", "content": "" },
+    { "type": "text", "scenario": "Log di rip da ignorare (o da usare come indizio).", "to": "rip_2009_disco_senza_nome/rip.log", "content": "Rip eseguito il 2009-03-14. Disco senza nome. 12 tracce.\n" }
+  ]
+}
