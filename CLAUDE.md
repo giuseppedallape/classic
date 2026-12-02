@@ -29,6 +29,7 @@ docker compose up -d --build   # postgres + api; richiede API_TOKEN in .env
 - Configurazione solo da variabili d'ambiente, validata con Zod in `apps/api/src/config.ts`. Mai stampare valori di segreti.
 - Test d'integrazione contro PostgreSQL reale, mai mock del database. Un container per esecuzione (`packages/database/src/vitest-global-setup.ts`) prepara un database template migrato e con il seed; ogni file di test ne clona uno suo con `createTestDatabase()` (in `beforeAll`, con `drop()` in `afterAll`).
 - Ogni vincolo del database ha un test che verifica il rifiuto con `expectPgError(fn, PG.CHECK_VIOLATION, 'nome_vincolo')`: dai sempre un nome esplicito ai vincoli.
+- Nei CHECK un'espressione che vale NULL fa **passare** il vincolo: ogni confronto su una colonna nullable va protetto con `is not null` esplicito (bug già trovato in `file_track_links_offsets_valid`). Scrivi sempre il test del caso con il NULL.
 - Schema Drizzle in `packages/database/src/schema/<schema-postgres>.ts`; colonne con nome snake_case esplicito, chiavi TS in camelCase. Helper comuni (provenienza, date parziali, vocabolari, `inList`) in `_helpers.ts`.
 - Le migrazioni generate non si modificano dopo il merge; trigger, viste ed estensioni vanno in migrazioni custom (`pnpm --filter @classic/database exec drizzle-kit generate --custom --name <nome>`).
 - Testi rivolti all'utente, commenti e documentazione in italiano; identificatori in inglese.

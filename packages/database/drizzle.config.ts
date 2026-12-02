@@ -4,6 +4,6 @@ export default defineConfig({
   dialect: 'postgresql',
   schema: './src/schema/index.ts',
   out: './migrations',
-  schemaFilter: ['metadata', 'people', 'catalog', 'discography'],
+  schemaFilter: ['metadata', 'people', 'catalog', 'discography', 'library', 'storage'],
   dbCredentials: { url: process.env.DATABASE_URL ?? '' },
 });

@@ -76,7 +76,7 @@
 - [x] M1.1 — helper di schema; `metadata.metadata_sources`; schema `people`; seed di fonti e ruoli; database di test clonati da template; controllo in CI che schema e migrazioni siano allineati (`pnpm db:check-sync`).
 - [x] M1.2 — schema `catalog` (works, parti con trigger anti-ciclo, titoli, cataloghi, personaggi, vocabolari) + estensioni `pg_trgm`/`unaccent`.
 - [x] M1.3 — schema `discography` + vista `recording_effective_credits`.
-- [ ] M1.4 — schemi `library` e `storage` + vista `owned_works`.
+- [x] M1.4 — schemi `library` e `storage` + viste `owned_works` e `owned_work_releases`.
 - [ ] M1.5 — schema `system` e tabelle `metadata.*_identifiers`.
 - [ ] M1.6 — fixture di dominio dal manifest della libreria finta; criteri di accettazione §9.
 

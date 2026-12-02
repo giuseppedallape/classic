@@ -43,6 +43,20 @@
       "when": 1796223801803,
       "tag": "0005_discography_views",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796224028264,
+      "tag": "0006_library_storage",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1796224029316,
+      "tag": "0007_library_views",
+      "breakpoints": true
     }
   ]
 }

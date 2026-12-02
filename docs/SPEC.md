@@ -249,7 +249,7 @@ Così la _Sinfonia n. 5 di Beethoven diretta da Kleiber nel 1974_ è **una** per
 
 - `UNIQUE (storage_location_id, object_key)`; indice unique parziale `(media_file_id) WHERE is_primary`.
 - `object_key` è relativo alla radice del provider; nessun path assoluto in `media_files`.
-- `configuration` non contiene segreti: per S3 contiene endpoint, bucket, region, prefix e il **nome** delle variabili d'ambiente con le credenziali (`credentials_env_prefix`). Validato con Zod; un test verifica che chiavi come `secret`, `password`, `access_key` vengano rifiutate.
+- `configuration` non contiene segreti: per S3 contiene endpoint, bucket, region, prefix ed `env_prefix`, il prefisso delle variabili d'ambiente con le credenziali (es. `env_prefix: "S3_NAS"` → `S3_NAS_ACCESS_KEY_ID`, `S3_NAS_SECRET_ACCESS_KEY`). Validato con Zod nel service; come seconda difesa il CHECK `storage_locations_no_secrets` rifiuta le chiavi JSON che contengono `secret`, `password`, `passwd`, `access_key`, `token` o `credential`.
 - L'API non espone mai path assoluti né credenziali.
 
 ### 4.7 `metadata` — fonti e identificativi
