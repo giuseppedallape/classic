@@ -1,3 +1,12 @@
 packages:
   - apps/*
   - packages/*
+
+# Script di installazione delle dipendenze: nessuno serve al progetto.
+# esbuild ha già il binario come dipendenza per piattaforma; ssh2 e cpu-features sono
+# acceleratori nativi opzionali (via Testcontainers); protobufjs fa solo un controllo di versione.
+allowBuilds:
+  cpu-features: false
+  esbuild: false
+  protobufjs: false
+  ssh2: false
