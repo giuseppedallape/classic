@@ -202,7 +202,7 @@ Così la _Sinfonia n. 5 di Beethoven diretta da Kleiber nel 1974_ è **una** per
 - Il mapping è N:M in entrambe le direzioni: una traccia "Recitativo e aria" mappa due `work_parts`; un'aria divisa su due tracce compare in due recordings.
 - **Una sola fonte di verità per traccia:** se `release_tracks.recording_id` è valorizzato, il contenuto musicale si legge da `recording_works` e `release_track_works` deve essere vuoto per quella traccia. Quando si collega una recording a una traccia che aveva un mapping diretto, il service sposta il mapping in `recording_works` nella stessa transazione.
 - **Coerenza performance:** se `recordings.performance_id` è valorizzato, ogni `recording_works.work_id` deve coincidere con `performances.work_id` (check del service + test). Le tracce che contengono la fine di una work e l'inizio di un'altra (caso raro) restano recordings senza performance, con crediti propri.
-- **Crediti effettivi di una recording** = `performance_credits` della sua performance ∪ `recording_credits`. Esposti tramite la vista `discography.recording_effective_credits`.
+- **Crediti effettivi di una recording** = `performance_credits` della sua performance ∪ `recording_credits`. Esposti tramite la vista `discography.recording_effective_credits` (colonna `source`: `PERFORMANCE` o `RECORDING`); se lo stesso agente ha lo stesso ruolo (e strumento) in entrambe, prevale la riga della recording, più specifica.
 
 ### 4.4 Distinzione semantica obbligatoria
 
