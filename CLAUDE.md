@@ -33,4 +33,6 @@ docker compose up -d --build   # postgres + api; richiede API_TOKEN in .env
 - Schema Drizzle in `packages/database/src/schema/<schema-postgres>.ts`; colonne con nome snake_case esplicito, chiavi TS in camelCase. Helper comuni (provenienza, date parziali, vocabolari, `inList`) in `_helpers.ts`.
 - Le migrazioni generate non si modificano dopo il merge; trigger, viste ed estensioni vanno in migrazioni custom (`pnpm --filter @classic/database exec drizzle-kit generate --custom --name <nome>`).
 - Testi rivolti all'utente, commenti e documentazione in italiano; identificatori in inglese.
+- API in `apps/api/src/modules/<modulo>/`: `routes.ts` (HTTP), `schemas.ts` (DTO Zod), `service.ts` (regole e query). Errori come `AppError` (`lib/errors.ts`) o lasciati salire dal database: il plugin `plugins/errors.ts` li traduce in problem+json. Ogni update via API imposta `locked = true`.
+- Test dell'API con `createTestApi()` (`apps/api/src/test-helpers.ts`): app Fastify vera su un database clonato, richieste con `inject`; `loadFakeLibrary(db)` per partire dai dati della libreria finta.
 - Non introdurre frontend, player, multiutenza, microservizi o infrastruttura non prevista dalla specifica.

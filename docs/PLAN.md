@@ -88,17 +88,19 @@
 
 **Obiettivo:** gestire a mano composizioni e persone, con tutte le regole del service.
 
-- [ ] Plugin trasversali: auth Bearer, errori RFC 9457, OpenAPI da Zod su `/api/v1/docs`, paginazione a cursore, accesso al DB con transazioni.
-- [ ] Convenzione di modulo: `routes.ts` (HTTP + DTO), `service.ts` (regole), `repository.ts` (query Drizzle).
-- [ ] **people:** CRUD agents con sottotipi persona/ensemble, alias, elenco dei crediti di un agente.
-- [ ] **catalog:** CRUD works, titoli, numeri di catalogo (con avviso sui duplicati per compositore), crediti con validazione del contesto del ruolo, generi e strumenti.
-- [ ] **work_parts:** creazione, spostamento (cambio padre e riordino dei fratelli in transazione), cancellazione di un sottoalbero, `GET /works/:id/tree`.
-- [ ] **dramatic_roles** di una work.
-- [ ] Regola `locked`: ogni update via API imposta `locked = true`.
-- [ ] `GET /vocabularies/:name`.
-- [ ] `GET /search?q=` su works (titoli + alias), agents (nomi + alias), con `unaccent` e trigram.
+- [x] Plugin trasversali: auth Bearer, errori RFC 9457, OpenAPI da Zod su `/api/v1/docs`, paginazione a cursore, accesso al DB con transazioni.
+- [x] Convenzione di modulo: `routes.ts` (HTTP), `schemas.ts` (DTO Zod), `service.ts` (regole e query Drizzle). Il `repository.ts` separato si è rivelato un passacarte: le query restano nel service finché un modulo non le condivide.
+- [x] **people:** CRUD agents con sottotipi persona/ensemble, alias, elenco dei crediti di un agente.
+- [x] **catalog:** CRUD works, titoli, numeri di catalogo (con avviso sui duplicati per compositore), crediti con validazione del contesto del ruolo, generi e strumenti.
+- [x] **work_parts:** creazione, spostamento (cambio padre e riordino dei fratelli in transazione), cancellazione di un sottoalbero, `GET /works/:id/tree`.
+- [x] **dramatic_roles** di una work.
+- [x] Regola `locked`: ogni update via API imposta `locked = true` (agents, works, work_parts: le tabelle con provenienza).
+- [x] `GET /vocabularies/:name`.
+- [x] `GET /search?q=` su works (titoli + alias), agents (nomi + alias), con `unaccent` e trigram.
 
 **Fatto quando:** si può costruire _La traviata_ interamente via API (test e2e su Fastify `inject`); l'OpenAPI è valido.
+
+**M2 completata il 2026-12-02:** _La traviata_ è costruita via API dal manifest della libreria finta (`catalog.test.ts`); l'OpenAPI 3.1 è validato in `app.test.ts`.
 
 ---
 

@@ -2,8 +2,15 @@ import { randomUUID } from 'node:crypto';
 import { PostgreSqlContainer } from '@testcontainers/postgresql';
 import { inject } from 'vitest';
 import { createDb, createSql, type Db } from './client.ts';
+import { pgErrorCode, pgErrorInfo } from './errors.ts';
 import { migrateDatabase } from './migrate.ts';
 import { seedDatabase } from './seed/index.ts';
+
+declare module 'vitest' {
+  export interface ProvidedContext {
+    adminUrl: string;
+  }
+}
 
 /** Immagine usata nei test: la stessa di docker-compose.yml. */
 export const TEST_POSTGRES_IMAGE = 'postgres:17-alpine';
@@ -79,24 +86,7 @@ export async function createTestDatabase(): Promise<TestDatabase> {
   };
 }
 
-/** Codice SQLSTATE di un errore Postgres, anche se avvolto da Drizzle. */
-export function pgErrorCode(err: unknown): string | undefined {
-  let e: unknown = err;
-  for (let i = 0; i < 5 && e; i++) {
-    if (typeof e === 'object' && e !== null && 'code' in e && typeof e.code === 'string') {
-      return e.code;
-    }
-    e = (e as { cause?: unknown }).cause;
-  }
-  return undefined;
-}
-
-export const PG = {
-  UNIQUE_VIOLATION: '23505',
-  FOREIGN_KEY_VIOLATION: '23503',
-  CHECK_VIOLATION: '23514',
-  NOT_NULL_VIOLATION: '23502',
-} as const;
+export { PG, pgErrorCode } from './errors.ts';
 
 /** Verifica che `run` fallisca con il codice SQLSTATE e, se dato, il vincolo indicato. */
 export async function expectPgError(
@@ -112,13 +102,7 @@ export async function expectPgError(
       throw new Error(`atteso SQLSTATE ${code}, ricevuto ${actual ?? 'nessuno'}: ${String(err)}`);
     }
     if (constraint) {
-      let e: unknown = err;
-      let found: string | undefined;
-      for (let i = 0; i < 5 && e; i++) {
-        const c = (e as { constraint_name?: string }).constraint_name;
-        if (c) found = c;
-        e = (e as { cause?: unknown }).cause;
-      }
+      const found = pgErrorInfo(err)?.constraint;
       if (found !== constraint) {
         throw new Error(`atteso il vincolo ${constraint}, violato ${found ?? 'sconosciuto'}`);
       }
