@@ -1,0 +1,5356 @@
+{
+  "id": "6358ae6e-2029-4fe7-b336-2f1916859130",
+  "prevId": "86261b05-c825-471a-a0df-3fa918941851",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "catalog.catalogues": {
+      "name": "catalogues",
+      "schema": "catalog",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "code": {
+          "name": "code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "description": {
+          "name": "description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "is_composer_specific": {
+          "name": "is_composer_specific",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "composer_name": {
+          "name": "composer_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "agent_id": {
+          "name": "agent_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "catalogues_agent_id_agents_id_fk": {
+          "name": "catalogues_agent_id_agents_id_fk",
+          "tableFrom": "catalogues",
+          "tableTo": "agents",
+          "schemaTo": "people",
+          "columnsFrom": ["agent_id"],
+          "columnsTo": ["id"],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "catalogues_code_unique": {
+          "name": "catalogues_code_unique",
+          "nullsNotDistinct": false,
+          "columns": ["code"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "catalogues_code_format": {
+          "name": "catalogues_code_format",
+          "value": "\"catalog\".\"catalogues\".\"code\" ~ '^[A-Z][A-Z0-9_]*$'"
+        },
+        "catalogues_composer_consistent": {
+          "name": "catalogues_composer_consistent",
+          "value": "\"catalog\".\"catalogues\".\"is_composer_specific\" or (\"catalog\".\"catalogues\".\"composer_name\" is null and \"catalog\".\"catalogues\".\"agent_id\" is null)"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "catalog.dramatic_roles": {
+      "name": "dramatic_roles",
+      "schema": "catalog",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "work_id": {
+          "name": "work_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "voice_type_id": {
+          "name": "voice_type_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "description": {
+          "name": "description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "position": {
+          "name": "position",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "dramatic_roles_work_id_works_id_fk": {
+          "name": "dramatic_roles_work_id_works_id_fk",
+          "tableFrom": "dramatic_roles",
+          "tableTo": "works",
+          "schemaTo": "catalog",
+          "columnsFrom": ["work_id"],
+          "columnsTo": ["id"],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "dramatic_roles_voice_type_id_voice_types_id_fk": {
+          "name": "dramatic_roles_voice_type_id_voice_types_id_fk",
+          "tableFrom": "dramatic_roles",
+          "tableTo": "voice_types",
+          "schemaTo": "catalog",
+          "columnsFrom": ["voice_type_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "dramatic_roles_id_work_id_key": {
+          "name": "dramatic_roles_id_work_id_key",
+          "nullsNotDistinct": false,
+          "columns": ["id", "work_id"]
+        },
+        "dramatic_roles_work_name_key": {
+          "name": "dramatic_roles_work_name_key",
+          "nullsNotDistinct": false,
+          "columns": ["work_id", "name"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "dramatic_roles_name_not_blank": {
+          "name": "dramatic_roles_name_not_blank",
+          "value": "btrim(\"catalog\".\"dramatic_roles\".\"name\") <> ''"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "catalog.genres": {
+      "name": "genres",
+      "schema": "catalog",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "code": {
+          "name": "code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "description": {
+          "name": "description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "parent_id": {
+          "name": "parent_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "genres_parent_id_genres_id_fk": {
+          "name": "genres_parent_id_genres_id_fk",
+          "tableFrom": "genres",
+          "tableTo": "genres",
+          "schemaTo": "catalog",
+          "columnsFrom": ["parent_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "genres_code_unique": {
+          "name": "genres_code_unique",
+          "nullsNotDistinct": false,
+          "columns": ["code"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "genres_code_format": {
+          "name": "genres_code_format",
+          "value": "\"catalog\".\"genres\".\"code\" ~ '^[A-Z][A-Z0-9_]*$'"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "catalog.instruments": {
+      "name": "instruments",
+      "schema": "catalog",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "code": {
+          "name": "code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "description": {
+          "name": "description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "parent_id": {
+          "name": "parent_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "instruments_parent_id_instruments_id_fk": {
+          "name": "instruments_parent_id_instruments_id_fk",
+          "tableFrom": "instruments",
+          "tableTo": "instruments",
+          "schemaTo": "catalog",
+          "columnsFrom": ["parent_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "instruments_code_unique": {
+          "name": "instruments_code_unique",
+          "nullsNotDistinct": false,
+          "columns": ["code"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "instruments_code_format": {
+          "name": "instruments_code_format",
+          "value": "\"catalog\".\"instruments\".\"code\" ~ '^[A-Z][A-Z0-9_]*$'"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "catalog.musical_keys": {
+      "name": "musical_keys",
+      "schema": "catalog",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "code": {
+          "name": "code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "description": {
+          "name": "description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "musical_keys_code_unique": {
+          "name": "musical_keys_code_unique",
+          "nullsNotDistinct": false,
+          "columns": ["code"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "musical_keys_code_format": {
+          "name": "musical_keys_code_format",
+          "value": "\"catalog\".\"musical_keys\".\"code\" ~ '^[A-Z][A-Z0-9_]*$'"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "catalog.musical_periods": {
+      "name": "musical_periods",
+      "schema": "catalog",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "code": {
+          "name": "code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "description": {
+          "name": "description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "begin_year": {
+          "name": "begin_year",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "end_year": {
+          "name": "end_year",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "musical_periods_code_unique": {
+          "name": "musical_periods_code_unique",
+          "nullsNotDistinct": false,
+          "columns": ["code"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "musical_periods_code_format": {
+          "name": "musical_periods_code_format",
+          "value": "\"catalog\".\"musical_periods\".\"code\" ~ '^[A-Z][A-Z0-9_]*$'"
+        },
+        "musical_periods_years_valid": {
+          "name": "musical_periods_years_valid",
+          "value": "\"catalog\".\"musical_periods\".\"begin_year\" is null or \"catalog\".\"musical_periods\".\"end_year\" is null or \"catalog\".\"musical_periods\".\"begin_year\" <= \"catalog\".\"musical_periods\".\"end_year\""
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "catalog.voice_types": {
+      "name": "voice_types",
+      "schema": "catalog",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "code": {
+          "name": "code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "description": {
+          "name": "description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "voice_types_code_unique": {
+          "name": "voice_types_code_unique",
+          "nullsNotDistinct": false,
+          "columns": ["code"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "voice_types_code_format": {
+          "name": "voice_types_code_format",
+          "value": "\"catalog\".\"voice_types\".\"code\" ~ '^[A-Z][A-Z0-9_]*$'"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "catalog.work_catalogue_numbers": {
+      "name": "work_catalogue_numbers",
+      "schema": "catalog",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "work_id": {
+          "name": "work_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "catalogue_id": {
+          "name": "catalogue_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "number": {
+          "name": "number",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "number_sort": {
+          "name": "number_sort",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "qualifier": {
+          "name": "qualifier",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "is_primary": {
+          "name": "is_primary",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        }
+      },
+      "indexes": {
+        "work_catalogue_numbers_one_primary_per_work": {
+          "name": "work_catalogue_numbers_one_primary_per_work",
+          "columns": [
+            {
+              "expression": "work_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "where": "\"catalog\".\"work_catalogue_numbers\".\"is_primary\"",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "work_catalogue_numbers_lookup_idx": {
+          "name": "work_catalogue_numbers_lookup_idx",
+          "columns": [
+            {
+              "expression": "catalogue_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "number_sort",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "work_catalogue_numbers_work_id_works_id_fk": {
+          "name": "work_catalogue_numbers_work_id_works_id_fk",
+          "tableFrom": "work_catalogue_numbers",
+          "tableTo": "works",
+          "schemaTo": "catalog",
+          "columnsFrom": ["work_id"],
+          "columnsTo": ["id"],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "work_catalogue_numbers_catalogue_id_catalogues_id_fk": {
+          "name": "work_catalogue_numbers_catalogue_id_catalogues_id_fk",
+          "tableFrom": "work_catalogue_numbers",
+          "tableTo": "catalogues",
+          "schemaTo": "catalog",
+          "columnsFrom": ["catalogue_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "work_catalogue_numbers_work_number_key": {
+          "name": "work_catalogue_numbers_work_number_key",
+          "nullsNotDistinct": true,
+          "columns": ["work_id", "catalogue_id", "number", "qualifier"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "work_catalogue_numbers_number_not_blank": {
+          "name": "work_catalogue_numbers_number_not_blank",
+          "value": "btrim(\"catalog\".\"work_catalogue_numbers\".\"number\") <> ''"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "catalog.work_credits": {
+      "name": "work_credits",
+      "schema": "catalog",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "work_id": {
+          "name": "work_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "agent_id": {
+          "name": "agent_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "credit_role_id": {
+          "name": "credit_role_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "credited_as": {
+          "name": "credited_as",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "position": {
+          "name": "position",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        }
+      },
+      "indexes": {
+        "work_credits_agent_id_idx": {
+          "name": "work_credits_agent_id_idx",
+          "columns": [
+            {
+              "expression": "agent_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "work_credits_work_id_works_id_fk": {
+          "name": "work_credits_work_id_works_id_fk",
+          "tableFrom": "work_credits",
+          "tableTo": "works",
+          "schemaTo": "catalog",
+          "columnsFrom": ["work_id"],
+          "columnsTo": ["id"],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "work_credits_agent_id_agents_id_fk": {
+          "name": "work_credits_agent_id_agents_id_fk",
+          "tableFrom": "work_credits",
+          "tableTo": "agents",
+          "schemaTo": "people",
+          "columnsFrom": ["agent_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "work_credits_credit_role_id_credit_roles_id_fk": {
+          "name": "work_credits_credit_role_id_credit_roles_id_fk",
+          "tableFrom": "work_credits",
+          "tableTo": "credit_roles",
+          "schemaTo": "people",
+          "columnsFrom": ["credit_role_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "work_credits_work_agent_role_key": {
+          "name": "work_credits_work_agent_role_key",
+          "nullsNotDistinct": false,
+          "columns": ["work_id", "agent_id", "credit_role_id"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "catalog.work_genres": {
+      "name": "work_genres",
+      "schema": "catalog",
+      "columns": {
+        "work_id": {
+          "name": "work_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "genre_id": {
+          "name": "genre_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "work_genres_work_id_works_id_fk": {
+          "name": "work_genres_work_id_works_id_fk",
+          "tableFrom": "work_genres",
+          "tableTo": "works",
+          "schemaTo": "catalog",
+          "columnsFrom": ["work_id"],
+          "columnsTo": ["id"],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "work_genres_genre_id_genres_id_fk": {
+          "name": "work_genres_genre_id_genres_id_fk",
+          "tableFrom": "work_genres",
+          "tableTo": "genres",
+          "schemaTo": "catalog",
+          "columnsFrom": ["genre_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "work_genres_pkey": {
+          "name": "work_genres_pkey",
+          "columns": ["work_id", "genre_id"]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "catalog.work_instruments": {
+      "name": "work_instruments",
+      "schema": "catalog",
+      "columns": {
+        "work_id": {
+          "name": "work_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "instrument_id": {
+          "name": "instrument_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "count": {
+          "name": "count",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "is_solo": {
+          "name": "is_solo",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "work_instruments_work_id_works_id_fk": {
+          "name": "work_instruments_work_id_works_id_fk",
+          "tableFrom": "work_instruments",
+          "tableTo": "works",
+          "schemaTo": "catalog",
+          "columnsFrom": ["work_id"],
+          "columnsTo": ["id"],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "work_instruments_instrument_id_instruments_id_fk": {
+          "name": "work_instruments_instrument_id_instruments_id_fk",
+          "tableFrom": "work_instruments",
+          "tableTo": "instruments",
+          "schemaTo": "catalog",
+          "columnsFrom": ["instrument_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "work_instruments_pkey": {
+          "name": "work_instruments_pkey",
+          "columns": ["work_id", "instrument_id", "is_solo"]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "work_instruments_count_positive": {
+          "name": "work_instruments_count_positive",
+          "value": "\"catalog\".\"work_instruments\".\"count\" is null or \"catalog\".\"work_instruments\".\"count\" >= 1"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "catalog.work_part_types": {
+      "name": "work_part_types",
+      "schema": "catalog",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "code": {
+          "name": "code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "description": {
+          "name": "description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "work_part_types_code_unique": {
+          "name": "work_part_types_code_unique",
+          "nullsNotDistinct": false,
+          "columns": ["code"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "work_part_types_code_format": {
+          "name": "work_part_types_code_format",
+          "value": "\"catalog\".\"work_part_types\".\"code\" ~ '^[A-Z][A-Z0-9_]*$'"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "catalog.work_parts": {
+      "name": "work_parts",
+      "schema": "catalog",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "work_id": {
+          "name": "work_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "parent_id": {
+          "name": "parent_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "part_type_id": {
+          "name": "part_type_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "title": {
+          "name": "title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "number": {
+          "name": "number",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "position": {
+          "name": "position",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "key_id": {
+          "name": "key_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "typical_duration_ms": {
+          "name": "typical_duration_ms",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "metadata": {
+          "name": "metadata",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'{}'::jsonb"
+        },
+        "origin": {
+          "name": "origin",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'MANUAL'"
+        },
+        "source_id": {
+          "name": "source_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "locked": {
+          "name": "locked",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "work_parts_parent_id_idx": {
+          "name": "work_parts_parent_id_idx",
+          "columns": [
+            {
+              "expression": "parent_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "work_parts_title_trgm_idx": {
+          "name": "work_parts_title_trgm_idx",
+          "columns": [
+            {
+              "expression": "public.f_unaccent(lower(\"title\")) public.gin_trgm_ops",
+              "asc": true,
+              "isExpression": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "gin",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "work_parts_work_id_works_id_fk": {
+          "name": "work_parts_work_id_works_id_fk",
+          "tableFrom": "work_parts",
+          "tableTo": "works",
+          "schemaTo": "catalog",
+          "columnsFrom": ["work_id"],
+          "columnsTo": ["id"],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "work_parts_part_type_id_work_part_types_id_fk": {
+          "name": "work_parts_part_type_id_work_part_types_id_fk",
+          "tableFrom": "work_parts",
+          "tableTo": "work_part_types",
+          "schemaTo": "catalog",
+          "columnsFrom": ["part_type_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "work_parts_key_id_musical_keys_id_fk": {
+          "name": "work_parts_key_id_musical_keys_id_fk",
+          "tableFrom": "work_parts",
+          "tableTo": "musical_keys",
+          "schemaTo": "catalog",
+          "columnsFrom": ["key_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "work_parts_source_id_metadata_sources_id_fk": {
+          "name": "work_parts_source_id_metadata_sources_id_fk",
+          "tableFrom": "work_parts",
+          "tableTo": "metadata_sources",
+          "schemaTo": "metadata",
+          "columnsFrom": ["source_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "work_parts_parent_same_work_fk": {
+          "name": "work_parts_parent_same_work_fk",
+          "tableFrom": "work_parts",
+          "tableTo": "work_parts",
+          "schemaTo": "catalog",
+          "columnsFrom": ["parent_id", "work_id"],
+          "columnsTo": ["id", "work_id"],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "work_parts_id_work_id_key": {
+          "name": "work_parts_id_work_id_key",
+          "nullsNotDistinct": false,
+          "columns": ["id", "work_id"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "work_parts_title_or_number": {
+          "name": "work_parts_title_or_number",
+          "value": "\"catalog\".\"work_parts\".\"title\" is not null or \"catalog\".\"work_parts\".\"number\" is not null"
+        },
+        "work_parts_position_positive": {
+          "name": "work_parts_position_positive",
+          "value": "\"catalog\".\"work_parts\".\"position\" >= 1"
+        },
+        "work_parts_duration_non_negative": {
+          "name": "work_parts_duration_non_negative",
+          "value": "\"catalog\".\"work_parts\".\"typical_duration_ms\" is null or \"catalog\".\"work_parts\".\"typical_duration_ms\" >= 0"
+        },
+        "work_parts_origin_valid": {
+          "name": "work_parts_origin_valid",
+          "value": "\"catalog\".\"work_parts\".\"origin\" in ('MANUAL', 'IMPORTED')"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "catalog.work_titles": {
+      "name": "work_titles",
+      "schema": "catalog",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "work_id": {
+          "name": "work_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "title": {
+          "name": "title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "locale": {
+          "name": "locale",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "title_type": {
+          "name": "title_type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "is_primary": {
+          "name": "is_primary",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        }
+      },
+      "indexes": {
+        "work_titles_one_primary_per_locale": {
+          "name": "work_titles_one_primary_per_locale",
+          "columns": [
+            {
+              "expression": "work_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "coalesce(\"locale\", '')",
+              "asc": true,
+              "isExpression": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "where": "\"catalog\".\"work_titles\".\"is_primary\"",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "work_titles_title_trgm_idx": {
+          "name": "work_titles_title_trgm_idx",
+          "columns": [
+            {
+              "expression": "public.f_unaccent(lower(\"title\")) public.gin_trgm_ops",
+              "asc": true,
+              "isExpression": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "gin",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "work_titles_work_id_works_id_fk": {
+          "name": "work_titles_work_id_works_id_fk",
+          "tableFrom": "work_titles",
+          "tableTo": "works",
+          "schemaTo": "catalog",
+          "columnsFrom": ["work_id"],
+          "columnsTo": ["id"],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "work_titles_work_title_locale_key": {
+          "name": "work_titles_work_title_locale_key",
+          "nullsNotDistinct": true,
+          "columns": ["work_id", "title", "locale"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "work_titles_title_type_valid": {
+          "name": "work_titles_title_type_valid",
+          "value": "\"catalog\".\"work_titles\".\"title_type\" in ('ORIGINAL', 'TRANSLATION', 'POPULAR', 'SEARCH')"
+        },
+        "work_titles_title_not_blank": {
+          "name": "work_titles_title_not_blank",
+          "value": "btrim(\"catalog\".\"work_titles\".\"title\") <> ''"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "catalog.work_types": {
+      "name": "work_types",
+      "schema": "catalog",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "code": {
+          "name": "code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "description": {
+          "name": "description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "work_types_code_unique": {
+          "name": "work_types_code_unique",
+          "nullsNotDistinct": false,
+          "columns": ["code"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "work_types_code_format": {
+          "name": "work_types_code_format",
+          "value": "\"catalog\".\"work_types\".\"code\" ~ '^[A-Z][A-Z0-9_]*$'"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "catalog.works": {
+      "name": "works",
+      "schema": "catalog",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "title": {
+          "name": "title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "work_type_id": {
+          "name": "work_type_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "musical_period_id": {
+          "name": "musical_period_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "key_id": {
+          "name": "key_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "composed_begin_year": {
+          "name": "composed_begin_year",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "composed_begin_month": {
+          "name": "composed_begin_month",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "composed_begin_day": {
+          "name": "composed_begin_day",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "composed_begin_circa": {
+          "name": "composed_begin_circa",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "composed_end_year": {
+          "name": "composed_end_year",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "composed_end_month": {
+          "name": "composed_end_month",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "composed_end_day": {
+          "name": "composed_end_day",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "composed_end_circa": {
+          "name": "composed_end_circa",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "description": {
+          "name": "description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "metadata": {
+          "name": "metadata",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'{}'::jsonb"
+        },
+        "origin": {
+          "name": "origin",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'MANUAL'"
+        },
+        "source_id": {
+          "name": "source_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "locked": {
+          "name": "locked",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "works_title_trgm_idx": {
+          "name": "works_title_trgm_idx",
+          "columns": [
+            {
+              "expression": "public.f_unaccent(lower(\"title\")) public.gin_trgm_ops",
+              "asc": true,
+              "isExpression": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "gin",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "works_work_type_id_work_types_id_fk": {
+          "name": "works_work_type_id_work_types_id_fk",
+          "tableFrom": "works",
+          "tableTo": "work_types",
+          "schemaTo": "catalog",
+          "columnsFrom": ["work_type_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "works_musical_period_id_musical_periods_id_fk": {
+          "name": "works_musical_period_id_musical_periods_id_fk",
+          "tableFrom": "works",
+          "tableTo": "musical_periods",
+          "schemaTo": "catalog",
+          "columnsFrom": ["musical_period_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "works_key_id_musical_keys_id_fk": {
+          "name": "works_key_id_musical_keys_id_fk",
+          "tableFrom": "works",
+          "tableTo": "musical_keys",
+          "schemaTo": "catalog",
+          "columnsFrom": ["key_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "works_source_id_metadata_sources_id_fk": {
+          "name": "works_source_id_metadata_sources_id_fk",
+          "tableFrom": "works",
+          "tableTo": "metadata_sources",
+          "schemaTo": "metadata",
+          "columnsFrom": ["source_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "works_title_not_blank": {
+          "name": "works_title_not_blank",
+          "value": "btrim(\"catalog\".\"works\".\"title\") <> ''"
+        },
+        "works_composed_begin_date_valid": {
+          "name": "works_composed_begin_date_valid",
+          "value": "\n      (\"catalog\".\"works\".\"composed_begin_month\" is null or \"catalog\".\"works\".\"composed_begin_year\" is not null)\n      and (\"catalog\".\"works\".\"composed_begin_day\" is null or \"catalog\".\"works\".\"composed_begin_month\" is not null)\n      and (\"catalog\".\"works\".\"composed_begin_year\" is null or \"catalog\".\"works\".\"composed_begin_year\" between 1 and 9999)\n      and (\"catalog\".\"works\".\"composed_begin_month\" is null or \"catalog\".\"works\".\"composed_begin_month\" between 1 and 12)\n      and (\"catalog\".\"works\".\"composed_begin_day\" is null or \"catalog\".\"works\".\"composed_begin_day\" between 1 and case\n        when \"catalog\".\"works\".\"composed_begin_month\" in (4, 6, 9, 11) then 30\n        when \"catalog\".\"works\".\"composed_begin_month\" = 2 then case\n          when \"catalog\".\"works\".\"composed_begin_year\" % 4 = 0 and (\"catalog\".\"works\".\"composed_begin_year\" % 100 <> 0 or \"catalog\".\"works\".\"composed_begin_year\" % 400 = 0) then 29 else 28 end\n        else 31 end)"
+        },
+        "works_composed_end_date_valid": {
+          "name": "works_composed_end_date_valid",
+          "value": "\n      (\"catalog\".\"works\".\"composed_end_month\" is null or \"catalog\".\"works\".\"composed_end_year\" is not null)\n      and (\"catalog\".\"works\".\"composed_end_day\" is null or \"catalog\".\"works\".\"composed_end_month\" is not null)\n      and (\"catalog\".\"works\".\"composed_end_year\" is null or \"catalog\".\"works\".\"composed_end_year\" between 1 and 9999)\n      and (\"catalog\".\"works\".\"composed_end_month\" is null or \"catalog\".\"works\".\"composed_end_month\" between 1 and 12)\n      and (\"catalog\".\"works\".\"composed_end_day\" is null or \"catalog\".\"works\".\"composed_end_day\" between 1 and case\n        when \"catalog\".\"works\".\"composed_end_month\" in (4, 6, 9, 11) then 30\n        when \"catalog\".\"works\".\"composed_end_month\" = 2 then case\n          when \"catalog\".\"works\".\"composed_end_year\" % 4 = 0 and (\"catalog\".\"works\".\"composed_end_year\" % 100 <> 0 or \"catalog\".\"works\".\"composed_end_year\" % 400 = 0) then 29 else 28 end\n        else 31 end)"
+        },
+        "works_composed_begin_before_composed_end": {
+          "name": "works_composed_begin_before_composed_end",
+          "value": "\n    \"catalog\".\"works\".\"composed_begin_year\" is null or \"catalog\".\"works\".\"composed_end_year\" is null\n    or (\"catalog\".\"works\".\"composed_begin_year\", coalesce(\"catalog\".\"works\".\"composed_begin_month\", 1), coalesce(\"catalog\".\"works\".\"composed_begin_day\", 1))\n       <= (\"catalog\".\"works\".\"composed_end_year\", coalesce(\"catalog\".\"works\".\"composed_end_month\", 12), coalesce(\"catalog\".\"works\".\"composed_end_day\", 31))"
+        },
+        "works_origin_valid": {
+          "name": "works_origin_valid",
+          "value": "\"catalog\".\"works\".\"origin\" in ('MANUAL', 'IMPORTED')"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "discography.labels": {
+      "name": "labels",
+      "schema": "discography",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "sort_name": {
+          "name": "sort_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "origin": {
+          "name": "origin",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'MANUAL'"
+        },
+        "source_id": {
+          "name": "source_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "locked": {
+          "name": "locked",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "labels_name_trgm_idx": {
+          "name": "labels_name_trgm_idx",
+          "columns": [
+            {
+              "expression": "public.f_unaccent(lower(\"name\")) public.gin_trgm_ops",
+              "asc": true,
+              "isExpression": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "gin",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "labels_source_id_metadata_sources_id_fk": {
+          "name": "labels_source_id_metadata_sources_id_fk",
+          "tableFrom": "labels",
+          "tableTo": "metadata_sources",
+          "schemaTo": "metadata",
+          "columnsFrom": ["source_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "labels_name_not_blank": {
+          "name": "labels_name_not_blank",
+          "value": "btrim(\"discography\".\"labels\".\"name\") <> ''"
+        },
+        "labels_origin_valid": {
+          "name": "labels_origin_valid",
+          "value": "\"discography\".\"labels\".\"origin\" in ('MANUAL', 'IMPORTED')"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "discography.performance_cast": {
+      "name": "performance_cast",
+      "schema": "discography",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "performance_id": {
+          "name": "performance_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "work_id": {
+          "name": "work_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "dramatic_role_id": {
+          "name": "dramatic_role_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "agent_id": {
+          "name": "agent_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "credited_as": {
+          "name": "credited_as",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "position": {
+          "name": "position",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        }
+      },
+      "indexes": {
+        "performance_cast_agent_id_idx": {
+          "name": "performance_cast_agent_id_idx",
+          "columns": [
+            {
+              "expression": "agent_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "performance_cast_agent_id_agents_id_fk": {
+          "name": "performance_cast_agent_id_agents_id_fk",
+          "tableFrom": "performance_cast",
+          "tableTo": "agents",
+          "schemaTo": "people",
+          "columnsFrom": ["agent_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "performance_cast_performance_fk": {
+          "name": "performance_cast_performance_fk",
+          "tableFrom": "performance_cast",
+          "tableTo": "performances",
+          "schemaTo": "discography",
+          "columnsFrom": ["performance_id", "work_id"],
+          "columnsTo": ["id", "work_id"],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "performance_cast_role_same_work_fk": {
+          "name": "performance_cast_role_same_work_fk",
+          "tableFrom": "performance_cast",
+          "tableTo": "dramatic_roles",
+          "schemaTo": "catalog",
+          "columnsFrom": ["dramatic_role_id", "work_id"],
+          "columnsTo": ["id", "work_id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "performance_cast_unique_key": {
+          "name": "performance_cast_unique_key",
+          "nullsNotDistinct": false,
+          "columns": ["performance_id", "dramatic_role_id", "agent_id"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "discography.performance_credits": {
+      "name": "performance_credits",
+      "schema": "discography",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "performance_id": {
+          "name": "performance_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "agent_id": {
+          "name": "agent_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "credit_role_id": {
+          "name": "credit_role_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "instrument_id": {
+          "name": "instrument_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "credited_as": {
+          "name": "credited_as",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "position": {
+          "name": "position",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        }
+      },
+      "indexes": {
+        "performance_credits_agent_id_idx": {
+          "name": "performance_credits_agent_id_idx",
+          "columns": [
+            {
+              "expression": "agent_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "performance_credits_performance_id_performances_id_fk": {
+          "name": "performance_credits_performance_id_performances_id_fk",
+          "tableFrom": "performance_credits",
+          "tableTo": "performances",
+          "schemaTo": "discography",
+          "columnsFrom": ["performance_id"],
+          "columnsTo": ["id"],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "performance_credits_agent_id_agents_id_fk": {
+          "name": "performance_credits_agent_id_agents_id_fk",
+          "tableFrom": "performance_credits",
+          "tableTo": "agents",
+          "schemaTo": "people",
+          "columnsFrom": ["agent_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "performance_credits_credit_role_id_credit_roles_id_fk": {
+          "name": "performance_credits_credit_role_id_credit_roles_id_fk",
+          "tableFrom": "performance_credits",
+          "tableTo": "credit_roles",
+          "schemaTo": "people",
+          "columnsFrom": ["credit_role_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "performance_credits_instrument_id_instruments_id_fk": {
+          "name": "performance_credits_instrument_id_instruments_id_fk",
+          "tableFrom": "performance_credits",
+          "tableTo": "instruments",
+          "schemaTo": "catalog",
+          "columnsFrom": ["instrument_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "performance_credits_unique_key": {
+          "name": "performance_credits_unique_key",
+          "nullsNotDistinct": true,
+          "columns": ["performance_id", "agent_id", "credit_role_id", "instrument_id"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "discography.performances": {
+      "name": "performances",
+      "schema": "discography",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "work_id": {
+          "name": "work_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "performance_type": {
+          "name": "performance_type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'UNKNOWN'"
+        },
+        "date_begin_year": {
+          "name": "date_begin_year",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "date_begin_month": {
+          "name": "date_begin_month",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "date_begin_day": {
+          "name": "date_begin_day",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "date_begin_circa": {
+          "name": "date_begin_circa",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "date_end_year": {
+          "name": "date_end_year",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "date_end_month": {
+          "name": "date_end_month",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "date_end_day": {
+          "name": "date_end_day",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "date_end_circa": {
+          "name": "date_end_circa",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "venue": {
+          "name": "venue",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "notes": {
+          "name": "notes",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "origin": {
+          "name": "origin",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'MANUAL'"
+        },
+        "source_id": {
+          "name": "source_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "locked": {
+          "name": "locked",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "performances_work_id_idx": {
+          "name": "performances_work_id_idx",
+          "columns": [
+            {
+              "expression": "work_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "performances_work_id_works_id_fk": {
+          "name": "performances_work_id_works_id_fk",
+          "tableFrom": "performances",
+          "tableTo": "works",
+          "schemaTo": "catalog",
+          "columnsFrom": ["work_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "performances_source_id_metadata_sources_id_fk": {
+          "name": "performances_source_id_metadata_sources_id_fk",
+          "tableFrom": "performances",
+          "tableTo": "metadata_sources",
+          "schemaTo": "metadata",
+          "columnsFrom": ["source_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "performances_id_work_id_key": {
+          "name": "performances_id_work_id_key",
+          "nullsNotDistinct": false,
+          "columns": ["id", "work_id"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "performances_performance_type_valid": {
+          "name": "performances_performance_type_valid",
+          "value": "\"discography\".\"performances\".\"performance_type\" in ('STUDIO', 'LIVE', 'BROADCAST', 'REHEARSAL', 'UNKNOWN')"
+        },
+        "performances_date_begin_date_valid": {
+          "name": "performances_date_begin_date_valid",
+          "value": "\n      (\"discography\".\"performances\".\"date_begin_month\" is null or \"discography\".\"performances\".\"date_begin_year\" is not null)\n      and (\"discography\".\"performances\".\"date_begin_day\" is null or \"discography\".\"performances\".\"date_begin_month\" is not null)\n      and (\"discography\".\"performances\".\"date_begin_year\" is null or \"discography\".\"performances\".\"date_begin_year\" between 1 and 9999)\n      and (\"discography\".\"performances\".\"date_begin_month\" is null or \"discography\".\"performances\".\"date_begin_month\" between 1 and 12)\n      and (\"discography\".\"performances\".\"date_begin_day\" is null or \"discography\".\"performances\".\"date_begin_day\" between 1 and case\n        when \"discography\".\"performances\".\"date_begin_month\" in (4, 6, 9, 11) then 30\n        when \"discography\".\"performances\".\"date_begin_month\" = 2 then case\n          when \"discography\".\"performances\".\"date_begin_year\" % 4 = 0 and (\"discography\".\"performances\".\"date_begin_year\" % 100 <> 0 or \"discography\".\"performances\".\"date_begin_year\" % 400 = 0) then 29 else 28 end\n        else 31 end)"
+        },
+        "performances_date_end_date_valid": {
+          "name": "performances_date_end_date_valid",
+          "value": "\n      (\"discography\".\"performances\".\"date_end_month\" is null or \"discography\".\"performances\".\"date_end_year\" is not null)\n      and (\"discography\".\"performances\".\"date_end_day\" is null or \"discography\".\"performances\".\"date_end_month\" is not null)\n      and (\"discography\".\"performances\".\"date_end_year\" is null or \"discography\".\"performances\".\"date_end_year\" between 1 and 9999)\n      and (\"discography\".\"performances\".\"date_end_month\" is null or \"discography\".\"performances\".\"date_end_month\" between 1 and 12)\n      and (\"discography\".\"performances\".\"date_end_day\" is null or \"discography\".\"performances\".\"date_end_day\" between 1 and case\n        when \"discography\".\"performances\".\"date_end_month\" in (4, 6, 9, 11) then 30\n        when \"discography\".\"performances\".\"date_end_month\" = 2 then case\n          when \"discography\".\"performances\".\"date_end_year\" % 4 = 0 and (\"discography\".\"performances\".\"date_end_year\" % 100 <> 0 or \"discography\".\"performances\".\"date_end_year\" % 400 = 0) then 29 else 28 end\n        else 31 end)"
+        },
+        "performances_date_begin_before_date_end": {
+          "name": "performances_date_begin_before_date_end",
+          "value": "\n    \"discography\".\"performances\".\"date_begin_year\" is null or \"discography\".\"performances\".\"date_end_year\" is null\n    or (\"discography\".\"performances\".\"date_begin_year\", coalesce(\"discography\".\"performances\".\"date_begin_month\", 1), coalesce(\"discography\".\"performances\".\"date_begin_day\", 1))\n       <= (\"discography\".\"performances\".\"date_end_year\", coalesce(\"discography\".\"performances\".\"date_end_month\", 12), coalesce(\"discography\".\"performances\".\"date_end_day\", 31))"
+        },
+        "performances_origin_valid": {
+          "name": "performances_origin_valid",
+          "value": "\"discography\".\"performances\".\"origin\" in ('MANUAL', 'IMPORTED')"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "discography.recording_credits": {
+      "name": "recording_credits",
+      "schema": "discography",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "recording_id": {
+          "name": "recording_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "agent_id": {
+          "name": "agent_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "credit_role_id": {
+          "name": "credit_role_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "instrument_id": {
+          "name": "instrument_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "credited_as": {
+          "name": "credited_as",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "position": {
+          "name": "position",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        }
+      },
+      "indexes": {
+        "recording_credits_agent_id_idx": {
+          "name": "recording_credits_agent_id_idx",
+          "columns": [
+            {
+              "expression": "agent_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "recording_credits_recording_id_recordings_id_fk": {
+          "name": "recording_credits_recording_id_recordings_id_fk",
+          "tableFrom": "recording_credits",
+          "tableTo": "recordings",
+          "schemaTo": "discography",
+          "columnsFrom": ["recording_id"],
+          "columnsTo": ["id"],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "recording_credits_agent_id_agents_id_fk": {
+          "name": "recording_credits_agent_id_agents_id_fk",
+          "tableFrom": "recording_credits",
+          "tableTo": "agents",
+          "schemaTo": "people",
+          "columnsFrom": ["agent_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "recording_credits_credit_role_id_credit_roles_id_fk": {
+          "name": "recording_credits_credit_role_id_credit_roles_id_fk",
+          "tableFrom": "recording_credits",
+          "tableTo": "credit_roles",
+          "schemaTo": "people",
+          "columnsFrom": ["credit_role_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "recording_credits_instrument_id_instruments_id_fk": {
+          "name": "recording_credits_instrument_id_instruments_id_fk",
+          "tableFrom": "recording_credits",
+          "tableTo": "instruments",
+          "schemaTo": "catalog",
+          "columnsFrom": ["instrument_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "recording_credits_unique_key": {
+          "name": "recording_credits_unique_key",
+          "nullsNotDistinct": true,
+          "columns": ["recording_id", "agent_id", "credit_role_id", "instrument_id"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "discography.recording_works": {
+      "name": "recording_works",
+      "schema": "discography",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "recording_id": {
+          "name": "recording_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "work_id": {
+          "name": "work_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "work_part_id": {
+          "name": "work_part_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "position": {
+          "name": "position",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        },
+        "is_partial": {
+          "name": "is_partial",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        }
+      },
+      "indexes": {
+        "recording_works_work_id_idx": {
+          "name": "recording_works_work_id_idx",
+          "columns": [
+            {
+              "expression": "work_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "recording_works_work_part_id_idx": {
+          "name": "recording_works_work_part_id_idx",
+          "columns": [
+            {
+              "expression": "work_part_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "recording_works_recording_id_recordings_id_fk": {
+          "name": "recording_works_recording_id_recordings_id_fk",
+          "tableFrom": "recording_works",
+          "tableTo": "recordings",
+          "schemaTo": "discography",
+          "columnsFrom": ["recording_id"],
+          "columnsTo": ["id"],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "recording_works_work_id_works_id_fk": {
+          "name": "recording_works_work_id_works_id_fk",
+          "tableFrom": "recording_works",
+          "tableTo": "works",
+          "schemaTo": "catalog",
+          "columnsFrom": ["work_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "recording_works_part_same_work_fk": {
+          "name": "recording_works_part_same_work_fk",
+          "tableFrom": "recording_works",
+          "tableTo": "work_parts",
+          "schemaTo": "catalog",
+          "columnsFrom": ["work_part_id", "work_id"],
+          "columnsTo": ["id", "work_id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "recording_works_unique_key": {
+          "name": "recording_works_unique_key",
+          "nullsNotDistinct": true,
+          "columns": ["recording_id", "work_id", "work_part_id"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "discography.recordings": {
+      "name": "recordings",
+      "schema": "discography",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "performance_id": {
+          "name": "performance_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "title": {
+          "name": "title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "duration_ms": {
+          "name": "duration_ms",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "notes": {
+          "name": "notes",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "origin": {
+          "name": "origin",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'MANUAL'"
+        },
+        "source_id": {
+          "name": "source_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "locked": {
+          "name": "locked",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "recordings_performance_id_idx": {
+          "name": "recordings_performance_id_idx",
+          "columns": [
+            {
+              "expression": "performance_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "recordings_title_trgm_idx": {
+          "name": "recordings_title_trgm_idx",
+          "columns": [
+            {
+              "expression": "public.f_unaccent(lower(\"title\")) public.gin_trgm_ops",
+              "asc": true,
+              "isExpression": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "gin",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "recordings_performance_id_performances_id_fk": {
+          "name": "recordings_performance_id_performances_id_fk",
+          "tableFrom": "recordings",
+          "tableTo": "performances",
+          "schemaTo": "discography",
+          "columnsFrom": ["performance_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "recordings_source_id_metadata_sources_id_fk": {
+          "name": "recordings_source_id_metadata_sources_id_fk",
+          "tableFrom": "recordings",
+          "tableTo": "metadata_sources",
+          "schemaTo": "metadata",
+          "columnsFrom": ["source_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "recordings_title_not_blank": {
+          "name": "recordings_title_not_blank",
+          "value": "btrim(\"discography\".\"recordings\".\"title\") <> ''"
+        },
+        "recordings_duration_non_negative": {
+          "name": "recordings_duration_non_negative",
+          "value": "\"discography\".\"recordings\".\"duration_ms\" is null or \"discography\".\"recordings\".\"duration_ms\" >= 0"
+        },
+        "recordings_origin_valid": {
+          "name": "recordings_origin_valid",
+          "value": "\"discography\".\"recordings\".\"origin\" in ('MANUAL', 'IMPORTED')"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "discography.release_credits": {
+      "name": "release_credits",
+      "schema": "discography",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "release_id": {
+          "name": "release_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "agent_id": {
+          "name": "agent_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "credit_role_id": {
+          "name": "credit_role_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "credited_as": {
+          "name": "credited_as",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "position": {
+          "name": "position",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        }
+      },
+      "indexes": {
+        "release_credits_agent_id_idx": {
+          "name": "release_credits_agent_id_idx",
+          "columns": [
+            {
+              "expression": "agent_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "release_credits_release_id_releases_id_fk": {
+          "name": "release_credits_release_id_releases_id_fk",
+          "tableFrom": "release_credits",
+          "tableTo": "releases",
+          "schemaTo": "discography",
+          "columnsFrom": ["release_id"],
+          "columnsTo": ["id"],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "release_credits_agent_id_agents_id_fk": {
+          "name": "release_credits_agent_id_agents_id_fk",
+          "tableFrom": "release_credits",
+          "tableTo": "agents",
+          "schemaTo": "people",
+          "columnsFrom": ["agent_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "release_credits_credit_role_id_credit_roles_id_fk": {
+          "name": "release_credits_credit_role_id_credit_roles_id_fk",
+          "tableFrom": "release_credits",
+          "tableTo": "credit_roles",
+          "schemaTo": "people",
+          "columnsFrom": ["credit_role_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "release_credits_unique_key": {
+          "name": "release_credits_unique_key",
+          "nullsNotDistinct": false,
+          "columns": ["release_id", "agent_id", "credit_role_id"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "discography.release_groups": {
+      "name": "release_groups",
+      "schema": "discography",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "title": {
+          "name": "title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "display_artist": {
+          "name": "display_artist",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "origin": {
+          "name": "origin",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'MANUAL'"
+        },
+        "source_id": {
+          "name": "source_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "locked": {
+          "name": "locked",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "release_groups_source_id_metadata_sources_id_fk": {
+          "name": "release_groups_source_id_metadata_sources_id_fk",
+          "tableFrom": "release_groups",
+          "tableTo": "metadata_sources",
+          "schemaTo": "metadata",
+          "columnsFrom": ["source_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "release_groups_title_not_blank": {
+          "name": "release_groups_title_not_blank",
+          "value": "btrim(\"discography\".\"release_groups\".\"title\") <> ''"
+        },
+        "release_groups_origin_valid": {
+          "name": "release_groups_origin_valid",
+          "value": "\"discography\".\"release_groups\".\"origin\" in ('MANUAL', 'IMPORTED')"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "discography.release_labels": {
+      "name": "release_labels",
+      "schema": "discography",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "release_id": {
+          "name": "release_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "label_id": {
+          "name": "label_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "catalog_number": {
+          "name": "catalog_number",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "position": {
+          "name": "position",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        }
+      },
+      "indexes": {
+        "release_labels_label_id_idx": {
+          "name": "release_labels_label_id_idx",
+          "columns": [
+            {
+              "expression": "label_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "release_labels_catalog_number_idx": {
+          "name": "release_labels_catalog_number_idx",
+          "columns": [
+            {
+              "expression": "catalog_number",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "release_labels_release_id_releases_id_fk": {
+          "name": "release_labels_release_id_releases_id_fk",
+          "tableFrom": "release_labels",
+          "tableTo": "releases",
+          "schemaTo": "discography",
+          "columnsFrom": ["release_id"],
+          "columnsTo": ["id"],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "release_labels_label_id_labels_id_fk": {
+          "name": "release_labels_label_id_labels_id_fk",
+          "tableFrom": "release_labels",
+          "tableTo": "labels",
+          "schemaTo": "discography",
+          "columnsFrom": ["label_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "release_labels_unique_key": {
+          "name": "release_labels_unique_key",
+          "nullsNotDistinct": true,
+          "columns": ["release_id", "label_id", "catalog_number"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "release_labels_label_or_catalog_number": {
+          "name": "release_labels_label_or_catalog_number",
+          "value": "\"discography\".\"release_labels\".\"label_id\" is not null or \"discography\".\"release_labels\".\"catalog_number\" is not null"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "discography.release_media": {
+      "name": "release_media",
+      "schema": "discography",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "release_id": {
+          "name": "release_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "position": {
+          "name": "position",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "format": {
+          "name": "format",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "title": {
+          "name": "title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "release_media_release_id_releases_id_fk": {
+          "name": "release_media_release_id_releases_id_fk",
+          "tableFrom": "release_media",
+          "tableTo": "releases",
+          "schemaTo": "discography",
+          "columnsFrom": ["release_id"],
+          "columnsTo": ["id"],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "release_media_release_position_key": {
+          "name": "release_media_release_position_key",
+          "nullsNotDistinct": false,
+          "columns": ["release_id", "position"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "release_media_format_valid": {
+          "name": "release_media_format_valid",
+          "value": "\"discography\".\"release_media\".\"format\" in ('CD', 'SACD', 'LP', 'CASSETTE', 'DIGITAL', 'BLU_RAY_AUDIO', 'OTHER')"
+        },
+        "release_media_position_positive": {
+          "name": "release_media_position_positive",
+          "value": "\"discography\".\"release_media\".\"position\" >= 1"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "discography.release_track_works": {
+      "name": "release_track_works",
+      "schema": "discography",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "release_track_id": {
+          "name": "release_track_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "work_id": {
+          "name": "work_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "work_part_id": {
+          "name": "work_part_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "position": {
+          "name": "position",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        }
+      },
+      "indexes": {
+        "release_track_works_work_id_idx": {
+          "name": "release_track_works_work_id_idx",
+          "columns": [
+            {
+              "expression": "work_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "release_track_works_release_track_id_release_tracks_id_fk": {
+          "name": "release_track_works_release_track_id_release_tracks_id_fk",
+          "tableFrom": "release_track_works",
+          "tableTo": "release_tracks",
+          "schemaTo": "discography",
+          "columnsFrom": ["release_track_id"],
+          "columnsTo": ["id"],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "release_track_works_work_id_works_id_fk": {
+          "name": "release_track_works_work_id_works_id_fk",
+          "tableFrom": "release_track_works",
+          "tableTo": "works",
+          "schemaTo": "catalog",
+          "columnsFrom": ["work_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "release_track_works_part_same_work_fk": {
+          "name": "release_track_works_part_same_work_fk",
+          "tableFrom": "release_track_works",
+          "tableTo": "work_parts",
+          "schemaTo": "catalog",
+          "columnsFrom": ["work_part_id", "work_id"],
+          "columnsTo": ["id", "work_id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "release_track_works_unique_key": {
+          "name": "release_track_works_unique_key",
+          "nullsNotDistinct": true,
+          "columns": ["release_track_id", "work_id", "work_part_id"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "discography.release_tracks": {
+      "name": "release_tracks",
+      "schema": "discography",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "release_medium_id": {
+          "name": "release_medium_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "position": {
+          "name": "position",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "number": {
+          "name": "number",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "title": {
+          "name": "title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "duration_ms": {
+          "name": "duration_ms",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "recording_id": {
+          "name": "recording_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "release_tracks_recording_id_idx": {
+          "name": "release_tracks_recording_id_idx",
+          "columns": [
+            {
+              "expression": "recording_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "release_tracks_release_medium_id_release_media_id_fk": {
+          "name": "release_tracks_release_medium_id_release_media_id_fk",
+          "tableFrom": "release_tracks",
+          "tableTo": "release_media",
+          "schemaTo": "discography",
+          "columnsFrom": ["release_medium_id"],
+          "columnsTo": ["id"],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "release_tracks_recording_id_recordings_id_fk": {
+          "name": "release_tracks_recording_id_recordings_id_fk",
+          "tableFrom": "release_tracks",
+          "tableTo": "recordings",
+          "schemaTo": "discography",
+          "columnsFrom": ["recording_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "release_tracks_medium_position_key": {
+          "name": "release_tracks_medium_position_key",
+          "nullsNotDistinct": false,
+          "columns": ["release_medium_id", "position"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "release_tracks_position_positive": {
+          "name": "release_tracks_position_positive",
+          "value": "\"discography\".\"release_tracks\".\"position\" >= 1"
+        },
+        "release_tracks_duration_non_negative": {
+          "name": "release_tracks_duration_non_negative",
+          "value": "\"discography\".\"release_tracks\".\"duration_ms\" is null or \"discography\".\"release_tracks\".\"duration_ms\" >= 0"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "discography.releases": {
+      "name": "releases",
+      "schema": "discography",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "release_group_id": {
+          "name": "release_group_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "title": {
+          "name": "title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "display_artist": {
+          "name": "display_artist",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "release_year": {
+          "name": "release_year",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "release_month": {
+          "name": "release_month",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "release_day": {
+          "name": "release_day",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "release_circa": {
+          "name": "release_circa",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "country": {
+          "name": "country",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "barcode": {
+          "name": "barcode",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "packaging": {
+          "name": "packaging",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'OFFICIAL'"
+        },
+        "notes": {
+          "name": "notes",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "origin": {
+          "name": "origin",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'MANUAL'"
+        },
+        "source_id": {
+          "name": "source_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "locked": {
+          "name": "locked",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "releases_release_group_id_idx": {
+          "name": "releases_release_group_id_idx",
+          "columns": [
+            {
+              "expression": "release_group_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "releases_barcode_idx": {
+          "name": "releases_barcode_idx",
+          "columns": [
+            {
+              "expression": "barcode",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "releases_title_trgm_idx": {
+          "name": "releases_title_trgm_idx",
+          "columns": [
+            {
+              "expression": "public.f_unaccent(lower(\"title\")) public.gin_trgm_ops",
+              "asc": true,
+              "isExpression": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "gin",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "releases_release_group_id_release_groups_id_fk": {
+          "name": "releases_release_group_id_release_groups_id_fk",
+          "tableFrom": "releases",
+          "tableTo": "release_groups",
+          "schemaTo": "discography",
+          "columnsFrom": ["release_group_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "releases_source_id_metadata_sources_id_fk": {
+          "name": "releases_source_id_metadata_sources_id_fk",
+          "tableFrom": "releases",
+          "tableTo": "metadata_sources",
+          "schemaTo": "metadata",
+          "columnsFrom": ["source_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "releases_title_not_blank": {
+          "name": "releases_title_not_blank",
+          "value": "btrim(\"discography\".\"releases\".\"title\") <> ''"
+        },
+        "releases_country_format": {
+          "name": "releases_country_format",
+          "value": "\"discography\".\"releases\".\"country\" is null or \"discography\".\"releases\".\"country\" ~ '^[A-Z]{2}$'"
+        },
+        "releases_status_valid": {
+          "name": "releases_status_valid",
+          "value": "\"discography\".\"releases\".\"status\" in ('OFFICIAL', 'PROMOTION', 'BOOTLEG', 'PSEUDO')"
+        },
+        "releases_release_date_valid": {
+          "name": "releases_release_date_valid",
+          "value": "\n      (\"discography\".\"releases\".\"release_month\" is null or \"discography\".\"releases\".\"release_year\" is not null)\n      and (\"discography\".\"releases\".\"release_day\" is null or \"discography\".\"releases\".\"release_month\" is not null)\n      and (\"discography\".\"releases\".\"release_year\" is null or \"discography\".\"releases\".\"release_year\" between 1 and 9999)\n      and (\"discography\".\"releases\".\"release_month\" is null or \"discography\".\"releases\".\"release_month\" between 1 and 12)\n      and (\"discography\".\"releases\".\"release_day\" is null or \"discography\".\"releases\".\"release_day\" between 1 and case\n        when \"discography\".\"releases\".\"release_month\" in (4, 6, 9, 11) then 30\n        when \"discography\".\"releases\".\"release_month\" = 2 then case\n          when \"discography\".\"releases\".\"release_year\" % 4 = 0 and (\"discography\".\"releases\".\"release_year\" % 100 <> 0 or \"discography\".\"releases\".\"release_year\" % 400 = 0) then 29 else 28 end\n        else 31 end)"
+        },
+        "releases_origin_valid": {
+          "name": "releases_origin_valid",
+          "value": "\"discography\".\"releases\".\"origin\" in ('MANUAL', 'IMPORTED')"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "library.file_analysis": {
+      "name": "file_analysis",
+      "schema": "library",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "media_file_id": {
+          "name": "media_file_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "analyzer": {
+          "name": "analyzer",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "analyzer_version": {
+          "name": "analyzer_version",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "result": {
+          "name": "result",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "analyzed_at": {
+          "name": "analyzed_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "file_analysis_media_file_id_media_files_id_fk": {
+          "name": "file_analysis_media_file_id_media_files_id_fk",
+          "tableFrom": "file_analysis",
+          "tableTo": "media_files",
+          "schemaTo": "library",
+          "columnsFrom": ["media_file_id"],
+          "columnsTo": ["id"],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "file_analysis_file_analyzer_version_key": {
+          "name": "file_analysis_file_analyzer_version_key",
+          "nullsNotDistinct": false,
+          "columns": ["media_file_id", "analyzer", "analyzer_version"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "library.file_track_links": {
+      "name": "file_track_links",
+      "schema": "library",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "media_file_id": {
+          "name": "media_file_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "release_track_id": {
+          "name": "release_track_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "start_ms": {
+          "name": "start_ms",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "end_ms": {
+          "name": "end_ms",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "confirmed_at": {
+          "name": "confirmed_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "file_track_links_release_track_id_idx": {
+          "name": "file_track_links_release_track_id_idx",
+          "columns": [
+            {
+              "expression": "release_track_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "file_track_links_media_file_id_media_files_id_fk": {
+          "name": "file_track_links_media_file_id_media_files_id_fk",
+          "tableFrom": "file_track_links",
+          "tableTo": "media_files",
+          "schemaTo": "library",
+          "columnsFrom": ["media_file_id"],
+          "columnsTo": ["id"],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "file_track_links_release_track_id_release_tracks_id_fk": {
+          "name": "file_track_links_release_track_id_release_tracks_id_fk",
+          "tableFrom": "file_track_links",
+          "tableTo": "release_tracks",
+          "schemaTo": "discography",
+          "columnsFrom": ["release_track_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "file_track_links_file_track_key": {
+          "name": "file_track_links_file_track_key",
+          "nullsNotDistinct": false,
+          "columns": ["media_file_id", "release_track_id"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "file_track_links_offsets_valid": {
+          "name": "file_track_links_offsets_valid",
+          "value": "(\"library\".\"file_track_links\".\"start_ms\" is null and \"library\".\"file_track_links\".\"end_ms\" is null)\n        or (\"library\".\"file_track_links\".\"start_ms\" is not null and \"library\".\"file_track_links\".\"start_ms\" >= 0\n            and (\"library\".\"file_track_links\".\"end_ms\" is null or \"library\".\"file_track_links\".\"end_ms\" > \"library\".\"file_track_links\".\"start_ms\"))"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "library.library_releases": {
+      "name": "library_releases",
+      "schema": "library",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "release_id": {
+          "name": "release_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ownership_type": {
+          "name": "ownership_type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "acquired_on": {
+          "name": "acquired_on",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "notes": {
+          "name": "notes",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "library_releases_release_id_releases_id_fk": {
+          "name": "library_releases_release_id_releases_id_fk",
+          "tableFrom": "library_releases",
+          "tableTo": "releases",
+          "schemaTo": "discography",
+          "columnsFrom": ["release_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "library_releases_release_id_key": {
+          "name": "library_releases_release_id_key",
+          "nullsNotDistinct": false,
+          "columns": ["release_id"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "library_releases_ownership_type_valid": {
+          "name": "library_releases_ownership_type_valid",
+          "value": "\"library\".\"library_releases\".\"ownership_type\" in ('PHYSICAL', 'DIGITAL_PURCHASE', 'RIP', 'OTHER')"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "library.media_files": {
+      "name": "media_files",
+      "schema": "library",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "sha256": {
+          "name": "sha256",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "audio_hash": {
+          "name": "audio_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "size_bytes": {
+          "name": "size_bytes",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "original_filename": {
+          "name": "original_filename",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "container": {
+          "name": "container",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "codec": {
+          "name": "codec",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "duration_ms": {
+          "name": "duration_ms",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "bitrate": {
+          "name": "bitrate",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sample_rate": {
+          "name": "sample_rate",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "bit_depth": {
+          "name": "bit_depth",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "channels": {
+          "name": "channels",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "embedded_tags": {
+          "name": "embedded_tags",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'{}'::jsonb"
+        },
+        "import_status": {
+          "name": "import_status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'DISCOVERED'"
+        },
+        "status_reason": {
+          "name": "status_reason",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "media_files_audio_hash_idx": {
+          "name": "media_files_audio_hash_idx",
+          "columns": [
+            {
+              "expression": "audio_hash",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "media_files_import_status_idx": {
+          "name": "media_files_import_status_idx",
+          "columns": [
+            {
+              "expression": "import_status",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "media_files_sha256_key": {
+          "name": "media_files_sha256_key",
+          "nullsNotDistinct": false,
+          "columns": ["sha256"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "media_files_sha256_format": {
+          "name": "media_files_sha256_format",
+          "value": "\"library\".\"media_files\".\"sha256\" ~ '^[0-9a-f]{64}$'"
+        },
+        "media_files_audio_hash_format": {
+          "name": "media_files_audio_hash_format",
+          "value": "\"library\".\"media_files\".\"audio_hash\" is null or \"library\".\"media_files\".\"audio_hash\" ~ '^[0-9a-f]{64}$'"
+        },
+        "media_files_import_status_valid": {
+          "name": "media_files_import_status_valid",
+          "value": "\"library\".\"media_files\".\"import_status\" in ('DISCOVERED', 'ANALYZED', 'UNMATCHED', 'PROPOSED', 'LINKED', 'ERROR')"
+        },
+        "media_files_size_non_negative": {
+          "name": "media_files_size_non_negative",
+          "value": "\"library\".\"media_files\".\"size_bytes\" >= 0"
+        },
+        "media_files_technical_values_valid": {
+          "name": "media_files_technical_values_valid",
+          "value": "(\"library\".\"media_files\".\"duration_ms\" is null or \"library\".\"media_files\".\"duration_ms\" >= 0)\n        and (\"library\".\"media_files\".\"bitrate\" is null or \"library\".\"media_files\".\"bitrate\" >= 0)\n        and (\"library\".\"media_files\".\"sample_rate\" is null or \"library\".\"media_files\".\"sample_rate\" > 0)\n        and (\"library\".\"media_files\".\"bit_depth\" is null or \"library\".\"media_files\".\"bit_depth\" > 0)\n        and (\"library\".\"media_files\".\"channels\" is null or \"library\".\"media_files\".\"channels\" > 0)"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "metadata.metadata_sources": {
+      "name": "metadata_sources",
+      "schema": "metadata",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "code": {
+          "name": "code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "description": {
+          "name": "description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "base_url": {
+          "name": "base_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "metadata_sources_code_unique": {
+          "name": "metadata_sources_code_unique",
+          "nullsNotDistinct": false,
+          "columns": ["code"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "metadata_sources_code_format": {
+          "name": "metadata_sources_code_format",
+          "value": "\"metadata\".\"metadata_sources\".\"code\" ~ '^[A-Z][A-Z0-9_]*$'"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "people.agent_aliases": {
+      "name": "agent_aliases",
+      "schema": "people",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "agent_id": {
+          "name": "agent_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "alias": {
+          "name": "alias",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "sort_name": {
+          "name": "sort_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "locale": {
+          "name": "locale",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "alias_type": {
+          "name": "alias_type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "agent_aliases_alias_trgm_idx": {
+          "name": "agent_aliases_alias_trgm_idx",
+          "columns": [
+            {
+              "expression": "public.f_unaccent(lower(\"alias\")) public.gin_trgm_ops",
+              "asc": true,
+              "isExpression": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "gin",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "agent_aliases_agent_id_agents_id_fk": {
+          "name": "agent_aliases_agent_id_agents_id_fk",
+          "tableFrom": "agent_aliases",
+          "tableTo": "agents",
+          "schemaTo": "people",
+          "columnsFrom": ["agent_id"],
+          "columnsTo": ["id"],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "agent_aliases_agent_alias_locale_key": {
+          "name": "agent_aliases_agent_alias_locale_key",
+          "nullsNotDistinct": true,
+          "columns": ["agent_id", "alias", "locale"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "agent_aliases_alias_type_valid": {
+          "name": "agent_aliases_alias_type_valid",
+          "value": "\"people\".\"agent_aliases\".\"alias_type\" in ('LEGAL', 'TRANSLITERATION', 'SPELLING', 'SEARCH')"
+        },
+        "agent_aliases_alias_not_blank": {
+          "name": "agent_aliases_alias_not_blank",
+          "value": "btrim(\"people\".\"agent_aliases\".\"alias\") <> ''"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "people.agents": {
+      "name": "agents",
+      "schema": "people",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "agent_kind": {
+          "name": "agent_kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "sort_name": {
+          "name": "sort_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "disambiguation": {
+          "name": "disambiguation",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "origin": {
+          "name": "origin",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'MANUAL'"
+        },
+        "source_id": {
+          "name": "source_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "locked": {
+          "name": "locked",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "agents_name_trgm_idx": {
+          "name": "agents_name_trgm_idx",
+          "columns": [
+            {
+              "expression": "public.f_unaccent(lower(\"name\")) public.gin_trgm_ops",
+              "asc": true,
+              "isExpression": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "gin",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "agents_source_id_metadata_sources_id_fk": {
+          "name": "agents_source_id_metadata_sources_id_fk",
+          "tableFrom": "agents",
+          "tableTo": "metadata_sources",
+          "schemaTo": "metadata",
+          "columnsFrom": ["source_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "agents_id_agent_kind_key": {
+          "name": "agents_id_agent_kind_key",
+          "nullsNotDistinct": false,
+          "columns": ["id", "agent_kind"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "agents_agent_kind_valid": {
+          "name": "agents_agent_kind_valid",
+          "value": "\"people\".\"agents\".\"agent_kind\" in ('PERSON', 'ENSEMBLE', 'ORGANIZATION')"
+        },
+        "agents_name_not_blank": {
+          "name": "agents_name_not_blank",
+          "value": "btrim(\"people\".\"agents\".\"name\") <> ''"
+        },
+        "agents_origin_valid": {
+          "name": "agents_origin_valid",
+          "value": "\"people\".\"agents\".\"origin\" in ('MANUAL', 'IMPORTED')"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "people.credit_roles": {
+      "name": "credit_roles",
+      "schema": "people",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "code": {
+          "name": "code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "description": {
+          "name": "description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "applies_to_work": {
+          "name": "applies_to_work",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "applies_to_performance": {
+          "name": "applies_to_performance",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "applies_to_release": {
+          "name": "applies_to_release",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "credit_roles_code_unique": {
+          "name": "credit_roles_code_unique",
+          "nullsNotDistinct": false,
+          "columns": ["code"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "credit_roles_code_format": {
+          "name": "credit_roles_code_format",
+          "value": "\"people\".\"credit_roles\".\"code\" ~ '^[A-Z][A-Z0-9_]*$'"
+        },
+        "credit_roles_applies_somewhere": {
+          "name": "credit_roles_applies_somewhere",
+          "value": "\"people\".\"credit_roles\".\"applies_to_work\" or \"people\".\"credit_roles\".\"applies_to_performance\" or \"people\".\"credit_roles\".\"applies_to_release\""
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "people.ensembles": {
+      "name": "ensembles",
+      "schema": "people",
+      "columns": {
+        "agent_id": {
+          "name": "agent_id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "agent_kind": {
+          "name": "agent_kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'ENSEMBLE'"
+        },
+        "ensemble_kind": {
+          "name": "ensemble_kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "founded_year": {
+          "name": "founded_year",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "founded_month": {
+          "name": "founded_month",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "founded_day": {
+          "name": "founded_day",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "founded_circa": {
+          "name": "founded_circa",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "disbanded_year": {
+          "name": "disbanded_year",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "disbanded_month": {
+          "name": "disbanded_month",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "disbanded_day": {
+          "name": "disbanded_day",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "disbanded_circa": {
+          "name": "disbanded_circa",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "biography": {
+          "name": "biography",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "ensembles_agent_fk": {
+          "name": "ensembles_agent_fk",
+          "tableFrom": "ensembles",
+          "tableTo": "agents",
+          "schemaTo": "people",
+          "columnsFrom": ["agent_id", "agent_kind"],
+          "columnsTo": ["id", "agent_kind"],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "ensembles_agent_kind_ensemble": {
+          "name": "ensembles_agent_kind_ensemble",
+          "value": "\"people\".\"ensembles\".\"agent_kind\" = 'ENSEMBLE'"
+        },
+        "ensembles_ensemble_kind_valid": {
+          "name": "ensembles_ensemble_kind_valid",
+          "value": "\"people\".\"ensembles\".\"ensemble_kind\" in ('ORCHESTRA', 'CHOIR', 'CHAMBER', 'BAND', 'OTHER')"
+        },
+        "ensembles_founded_date_valid": {
+          "name": "ensembles_founded_date_valid",
+          "value": "\n      (\"people\".\"ensembles\".\"founded_month\" is null or \"people\".\"ensembles\".\"founded_year\" is not null)\n      and (\"people\".\"ensembles\".\"founded_day\" is null or \"people\".\"ensembles\".\"founded_month\" is not null)\n      and (\"people\".\"ensembles\".\"founded_year\" is null or \"people\".\"ensembles\".\"founded_year\" between 1 and 9999)\n      and (\"people\".\"ensembles\".\"founded_month\" is null or \"people\".\"ensembles\".\"founded_month\" between 1 and 12)\n      and (\"people\".\"ensembles\".\"founded_day\" is null or \"people\".\"ensembles\".\"founded_day\" between 1 and case\n        when \"people\".\"ensembles\".\"founded_month\" in (4, 6, 9, 11) then 30\n        when \"people\".\"ensembles\".\"founded_month\" = 2 then case\n          when \"people\".\"ensembles\".\"founded_year\" % 4 = 0 and (\"people\".\"ensembles\".\"founded_year\" % 100 <> 0 or \"people\".\"ensembles\".\"founded_year\" % 400 = 0) then 29 else 28 end\n        else 31 end)"
+        },
+        "ensembles_disbanded_date_valid": {
+          "name": "ensembles_disbanded_date_valid",
+          "value": "\n      (\"people\".\"ensembles\".\"disbanded_month\" is null or \"people\".\"ensembles\".\"disbanded_year\" is not null)\n      and (\"people\".\"ensembles\".\"disbanded_day\" is null or \"people\".\"ensembles\".\"disbanded_month\" is not null)\n      and (\"people\".\"ensembles\".\"disbanded_year\" is null or \"people\".\"ensembles\".\"disbanded_year\" between 1 and 9999)\n      and (\"people\".\"ensembles\".\"disbanded_month\" is null or \"people\".\"ensembles\".\"disbanded_month\" between 1 and 12)\n      and (\"people\".\"ensembles\".\"disbanded_day\" is null or \"people\".\"ensembles\".\"disbanded_day\" between 1 and case\n        when \"people\".\"ensembles\".\"disbanded_month\" in (4, 6, 9, 11) then 30\n        when \"people\".\"ensembles\".\"disbanded_month\" = 2 then case\n          when \"people\".\"ensembles\".\"disbanded_year\" % 4 = 0 and (\"people\".\"ensembles\".\"disbanded_year\" % 100 <> 0 or \"people\".\"ensembles\".\"disbanded_year\" % 400 = 0) then 29 else 28 end\n        else 31 end)"
+        },
+        "ensembles_founded_before_disbanded": {
+          "name": "ensembles_founded_before_disbanded",
+          "value": "\n    \"people\".\"ensembles\".\"founded_year\" is null or \"people\".\"ensembles\".\"disbanded_year\" is null\n    or (\"people\".\"ensembles\".\"founded_year\", coalesce(\"people\".\"ensembles\".\"founded_month\", 1), coalesce(\"people\".\"ensembles\".\"founded_day\", 1))\n       <= (\"people\".\"ensembles\".\"disbanded_year\", coalesce(\"people\".\"ensembles\".\"disbanded_month\", 12), coalesce(\"people\".\"ensembles\".\"disbanded_day\", 31))"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "people.persons": {
+      "name": "persons",
+      "schema": "people",
+      "columns": {
+        "agent_id": {
+          "name": "agent_id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "agent_kind": {
+          "name": "agent_kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'PERSON'"
+        },
+        "birth_year": {
+          "name": "birth_year",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "birth_month": {
+          "name": "birth_month",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "birth_day": {
+          "name": "birth_day",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "birth_circa": {
+          "name": "birth_circa",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "death_year": {
+          "name": "death_year",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "death_month": {
+          "name": "death_month",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "death_day": {
+          "name": "death_day",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "death_circa": {
+          "name": "death_circa",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "biography": {
+          "name": "biography",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "persons_agent_fk": {
+          "name": "persons_agent_fk",
+          "tableFrom": "persons",
+          "tableTo": "agents",
+          "schemaTo": "people",
+          "columnsFrom": ["agent_id", "agent_kind"],
+          "columnsTo": ["id", "agent_kind"],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "persons_agent_kind_person": {
+          "name": "persons_agent_kind_person",
+          "value": "\"people\".\"persons\".\"agent_kind\" = 'PERSON'"
+        },
+        "persons_birth_date_valid": {
+          "name": "persons_birth_date_valid",
+          "value": "\n      (\"people\".\"persons\".\"birth_month\" is null or \"people\".\"persons\".\"birth_year\" is not null)\n      and (\"people\".\"persons\".\"birth_day\" is null or \"people\".\"persons\".\"birth_month\" is not null)\n      and (\"people\".\"persons\".\"birth_year\" is null or \"people\".\"persons\".\"birth_year\" between 1 and 9999)\n      and (\"people\".\"persons\".\"birth_month\" is null or \"people\".\"persons\".\"birth_month\" between 1 and 12)\n      and (\"people\".\"persons\".\"birth_day\" is null or \"people\".\"persons\".\"birth_day\" between 1 and case\n        when \"people\".\"persons\".\"birth_month\" in (4, 6, 9, 11) then 30\n        when \"people\".\"persons\".\"birth_month\" = 2 then case\n          when \"people\".\"persons\".\"birth_year\" % 4 = 0 and (\"people\".\"persons\".\"birth_year\" % 100 <> 0 or \"people\".\"persons\".\"birth_year\" % 400 = 0) then 29 else 28 end\n        else 31 end)"
+        },
+        "persons_death_date_valid": {
+          "name": "persons_death_date_valid",
+          "value": "\n      (\"people\".\"persons\".\"death_month\" is null or \"people\".\"persons\".\"death_year\" is not null)\n      and (\"people\".\"persons\".\"death_day\" is null or \"people\".\"persons\".\"death_month\" is not null)\n      and (\"people\".\"persons\".\"death_year\" is null or \"people\".\"persons\".\"death_year\" between 1 and 9999)\n      and (\"people\".\"persons\".\"death_month\" is null or \"people\".\"persons\".\"death_month\" between 1 and 12)\n      and (\"people\".\"persons\".\"death_day\" is null or \"people\".\"persons\".\"death_day\" between 1 and case\n        when \"people\".\"persons\".\"death_month\" in (4, 6, 9, 11) then 30\n        when \"people\".\"persons\".\"death_month\" = 2 then case\n          when \"people\".\"persons\".\"death_year\" % 4 = 0 and (\"people\".\"persons\".\"death_year\" % 100 <> 0 or \"people\".\"persons\".\"death_year\" % 400 = 0) then 29 else 28 end\n        else 31 end)"
+        },
+        "persons_birth_before_death": {
+          "name": "persons_birth_before_death",
+          "value": "\n    \"people\".\"persons\".\"birth_year\" is null or \"people\".\"persons\".\"death_year\" is null\n    or (\"people\".\"persons\".\"birth_year\", coalesce(\"people\".\"persons\".\"birth_month\", 1), coalesce(\"people\".\"persons\".\"birth_day\", 1))\n       <= (\"people\".\"persons\".\"death_year\", coalesce(\"people\".\"persons\".\"death_month\", 12), coalesce(\"people\".\"persons\".\"death_day\", 31))"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "storage.file_locations": {
+      "name": "file_locations",
+      "schema": "storage",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "media_file_id": {
+          "name": "media_file_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "storage_location_id": {
+          "name": "storage_location_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "object_key": {
+          "name": "object_key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "is_primary": {
+          "name": "is_primary",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'UNVERIFIED'"
+        },
+        "last_verified_at": {
+          "name": "last_verified_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "file_locations_one_primary_per_file": {
+          "name": "file_locations_one_primary_per_file",
+          "columns": [
+            {
+              "expression": "media_file_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "where": "\"storage\".\"file_locations\".\"is_primary\"",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "file_locations_media_file_id_idx": {
+          "name": "file_locations_media_file_id_idx",
+          "columns": [
+            {
+              "expression": "media_file_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "file_locations_media_file_id_media_files_id_fk": {
+          "name": "file_locations_media_file_id_media_files_id_fk",
+          "tableFrom": "file_locations",
+          "tableTo": "media_files",
+          "schemaTo": "library",
+          "columnsFrom": ["media_file_id"],
+          "columnsTo": ["id"],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "file_locations_storage_location_id_storage_locations_id_fk": {
+          "name": "file_locations_storage_location_id_storage_locations_id_fk",
+          "tableFrom": "file_locations",
+          "tableTo": "storage_locations",
+          "schemaTo": "storage",
+          "columnsFrom": ["storage_location_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "file_locations_location_key_key": {
+          "name": "file_locations_location_key_key",
+          "nullsNotDistinct": false,
+          "columns": ["storage_location_id", "object_key"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "file_locations_status_valid": {
+          "name": "file_locations_status_valid",
+          "value": "\"storage\".\"file_locations\".\"status\" in ('UNVERIFIED', 'OK', 'MISSING', 'CORRUPT')"
+        },
+        "file_locations_object_key_relative": {
+          "name": "file_locations_object_key_relative",
+          "value": "btrim(\"storage\".\"file_locations\".\"object_key\") <> '' and left(\"storage\".\"file_locations\".\"object_key\", 1) <> '/'\n        and \"storage\".\"file_locations\".\"object_key\" !~ '(^|/)\\.\\.(/|$)'"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "storage.storage_locations": {
+      "name": "storage_locations",
+      "schema": "storage",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "storage_type": {
+          "name": "storage_type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "configuration": {
+          "name": "configuration",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'{}'::jsonb"
+        },
+        "is_active": {
+          "name": "is_active",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "storage_locations_name_key": {
+          "name": "storage_locations_name_key",
+          "nullsNotDistinct": false,
+          "columns": ["name"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "storage_locations_storage_type_valid": {
+          "name": "storage_locations_storage_type_valid",
+          "value": "\"storage\".\"storage_locations\".\"storage_type\" in ('LOCAL_FILESYSTEM', 'S3_COMPATIBLE')"
+        },
+        "storage_locations_no_secrets": {
+          "name": "storage_locations_no_secrets",
+          "value": "\"storage\".\"storage_locations\".\"configuration\"::text !~* '\"[^\"]*(secret|passw|access_?key|api_?key|private_?key|token|credential)[^\"]*\"\\s*:'"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "metadata.agent_identifiers": {
+      "name": "agent_identifiers",
+      "schema": "metadata",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "agent_id": {
+          "name": "agent_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "source_id": {
+          "name": "source_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "external_id": {
+          "name": "external_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "url": {
+          "name": "url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "retrieved_at": {
+          "name": "retrieved_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "agent_identifiers_agent_id_agents_id_fk": {
+          "name": "agent_identifiers_agent_id_agents_id_fk",
+          "tableFrom": "agent_identifiers",
+          "tableTo": "agents",
+          "schemaTo": "people",
+          "columnsFrom": ["agent_id"],
+          "columnsTo": ["id"],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "agent_identifiers_source_id_metadata_sources_id_fk": {
+          "name": "agent_identifiers_source_id_metadata_sources_id_fk",
+          "tableFrom": "agent_identifiers",
+          "tableTo": "metadata_sources",
+          "schemaTo": "metadata",
+          "columnsFrom": ["source_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "agent_identifiers_source_external_key": {
+          "name": "agent_identifiers_source_external_key",
+          "nullsNotDistinct": false,
+          "columns": ["source_id", "external_id"]
+        },
+        "agent_identifiers_entity_source_key": {
+          "name": "agent_identifiers_entity_source_key",
+          "nullsNotDistinct": false,
+          "columns": ["agent_id", "source_id"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "agent_identifiers_external_id_not_blank": {
+          "name": "agent_identifiers_external_id_not_blank",
+          "value": "btrim(\"metadata\".\"agent_identifiers\".\"external_id\") <> ''"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "metadata.label_identifiers": {
+      "name": "label_identifiers",
+      "schema": "metadata",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "label_id": {
+          "name": "label_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "source_id": {
+          "name": "source_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "external_id": {
+          "name": "external_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "url": {
+          "name": "url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "retrieved_at": {
+          "name": "retrieved_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "label_identifiers_label_id_labels_id_fk": {
+          "name": "label_identifiers_label_id_labels_id_fk",
+          "tableFrom": "label_identifiers",
+          "tableTo": "labels",
+          "schemaTo": "discography",
+          "columnsFrom": ["label_id"],
+          "columnsTo": ["id"],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "label_identifiers_source_id_metadata_sources_id_fk": {
+          "name": "label_identifiers_source_id_metadata_sources_id_fk",
+          "tableFrom": "label_identifiers",
+          "tableTo": "metadata_sources",
+          "schemaTo": "metadata",
+          "columnsFrom": ["source_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "label_identifiers_source_external_key": {
+          "name": "label_identifiers_source_external_key",
+          "nullsNotDistinct": false,
+          "columns": ["source_id", "external_id"]
+        },
+        "label_identifiers_entity_source_key": {
+          "name": "label_identifiers_entity_source_key",
+          "nullsNotDistinct": false,
+          "columns": ["label_id", "source_id"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "label_identifiers_external_id_not_blank": {
+          "name": "label_identifiers_external_id_not_blank",
+          "value": "btrim(\"metadata\".\"label_identifiers\".\"external_id\") <> ''"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "metadata.recording_identifiers": {
+      "name": "recording_identifiers",
+      "schema": "metadata",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "recording_id": {
+          "name": "recording_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "source_id": {
+          "name": "source_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "external_id": {
+          "name": "external_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "url": {
+          "name": "url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "retrieved_at": {
+          "name": "retrieved_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "recording_identifiers_recording_id_recordings_id_fk": {
+          "name": "recording_identifiers_recording_id_recordings_id_fk",
+          "tableFrom": "recording_identifiers",
+          "tableTo": "recordings",
+          "schemaTo": "discography",
+          "columnsFrom": ["recording_id"],
+          "columnsTo": ["id"],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "recording_identifiers_source_id_metadata_sources_id_fk": {
+          "name": "recording_identifiers_source_id_metadata_sources_id_fk",
+          "tableFrom": "recording_identifiers",
+          "tableTo": "metadata_sources",
+          "schemaTo": "metadata",
+          "columnsFrom": ["source_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "recording_identifiers_source_external_key": {
+          "name": "recording_identifiers_source_external_key",
+          "nullsNotDistinct": false,
+          "columns": ["source_id", "external_id"]
+        },
+        "recording_identifiers_entity_source_key": {
+          "name": "recording_identifiers_entity_source_key",
+          "nullsNotDistinct": false,
+          "columns": ["recording_id", "source_id"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "recording_identifiers_external_id_not_blank": {
+          "name": "recording_identifiers_external_id_not_blank",
+          "value": "btrim(\"metadata\".\"recording_identifiers\".\"external_id\") <> ''"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "metadata.release_group_identifiers": {
+      "name": "release_group_identifiers",
+      "schema": "metadata",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "release_group_id": {
+          "name": "release_group_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "source_id": {
+          "name": "source_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "external_id": {
+          "name": "external_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "url": {
+          "name": "url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "retrieved_at": {
+          "name": "retrieved_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "release_group_identifiers_release_group_id_release_groups_id_fk": {
+          "name": "release_group_identifiers_release_group_id_release_groups_id_fk",
+          "tableFrom": "release_group_identifiers",
+          "tableTo": "release_groups",
+          "schemaTo": "discography",
+          "columnsFrom": ["release_group_id"],
+          "columnsTo": ["id"],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "release_group_identifiers_source_id_metadata_sources_id_fk": {
+          "name": "release_group_identifiers_source_id_metadata_sources_id_fk",
+          "tableFrom": "release_group_identifiers",
+          "tableTo": "metadata_sources",
+          "schemaTo": "metadata",
+          "columnsFrom": ["source_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "release_group_identifiers_source_external_key": {
+          "name": "release_group_identifiers_source_external_key",
+          "nullsNotDistinct": false,
+          "columns": ["source_id", "external_id"]
+        },
+        "release_group_identifiers_entity_source_key": {
+          "name": "release_group_identifiers_entity_source_key",
+          "nullsNotDistinct": false,
+          "columns": ["release_group_id", "source_id"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "release_group_identifiers_external_id_not_blank": {
+          "name": "release_group_identifiers_external_id_not_blank",
+          "value": "btrim(\"metadata\".\"release_group_identifiers\".\"external_id\") <> ''"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "metadata.release_identifiers": {
+      "name": "release_identifiers",
+      "schema": "metadata",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "release_id": {
+          "name": "release_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "source_id": {
+          "name": "source_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "external_id": {
+          "name": "external_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "url": {
+          "name": "url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "retrieved_at": {
+          "name": "retrieved_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "release_identifiers_release_id_releases_id_fk": {
+          "name": "release_identifiers_release_id_releases_id_fk",
+          "tableFrom": "release_identifiers",
+          "tableTo": "releases",
+          "schemaTo": "discography",
+          "columnsFrom": ["release_id"],
+          "columnsTo": ["id"],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "release_identifiers_source_id_metadata_sources_id_fk": {
+          "name": "release_identifiers_source_id_metadata_sources_id_fk",
+          "tableFrom": "release_identifiers",
+          "tableTo": "metadata_sources",
+          "schemaTo": "metadata",
+          "columnsFrom": ["source_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "release_identifiers_source_external_key": {
+          "name": "release_identifiers_source_external_key",
+          "nullsNotDistinct": false,
+          "columns": ["source_id", "external_id"]
+        },
+        "release_identifiers_entity_source_key": {
+          "name": "release_identifiers_entity_source_key",
+          "nullsNotDistinct": false,
+          "columns": ["release_id", "source_id"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "release_identifiers_external_id_not_blank": {
+          "name": "release_identifiers_external_id_not_blank",
+          "value": "btrim(\"metadata\".\"release_identifiers\".\"external_id\") <> ''"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "metadata.work_identifiers": {
+      "name": "work_identifiers",
+      "schema": "metadata",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "work_id": {
+          "name": "work_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "source_id": {
+          "name": "source_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "external_id": {
+          "name": "external_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "url": {
+          "name": "url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "retrieved_at": {
+          "name": "retrieved_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "work_identifiers_work_id_works_id_fk": {
+          "name": "work_identifiers_work_id_works_id_fk",
+          "tableFrom": "work_identifiers",
+          "tableTo": "works",
+          "schemaTo": "catalog",
+          "columnsFrom": ["work_id"],
+          "columnsTo": ["id"],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "work_identifiers_source_id_metadata_sources_id_fk": {
+          "name": "work_identifiers_source_id_metadata_sources_id_fk",
+          "tableFrom": "work_identifiers",
+          "tableTo": "metadata_sources",
+          "schemaTo": "metadata",
+          "columnsFrom": ["source_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "work_identifiers_source_external_key": {
+          "name": "work_identifiers_source_external_key",
+          "nullsNotDistinct": false,
+          "columns": ["source_id", "external_id"]
+        },
+        "work_identifiers_entity_source_key": {
+          "name": "work_identifiers_entity_source_key",
+          "nullsNotDistinct": false,
+          "columns": ["work_id", "source_id"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "work_identifiers_external_id_not_blank": {
+          "name": "work_identifiers_external_id_not_blank",
+          "value": "btrim(\"metadata\".\"work_identifiers\".\"external_id\") <> ''"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "system.import_items": {
+      "name": "import_items",
+      "schema": "system",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "job_id": {
+          "name": "job_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "parent_item_id": {
+          "name": "parent_item_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "entity_type": {
+          "name": "entity_type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "raw_payload": {
+          "name": "raw_payload",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "proposed_payload": {
+          "name": "proposed_payload",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "matched_entity_id": {
+          "name": "matched_entity_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "match_score": {
+          "name": "match_score",
+          "type": "numeric(4, 3)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "match_details": {
+          "name": "match_details",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'PENDING'"
+        },
+        "decided_at": {
+          "name": "decided_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "applied_entity_id": {
+          "name": "applied_entity_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "import_items_job_status_idx": {
+          "name": "import_items_job_status_idx",
+          "columns": [
+            {
+              "expression": "job_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "status",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "import_items_parent_item_id_idx": {
+          "name": "import_items_parent_item_id_idx",
+          "columns": [
+            {
+              "expression": "parent_item_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "import_items_job_id_jobs_id_fk": {
+          "name": "import_items_job_id_jobs_id_fk",
+          "tableFrom": "import_items",
+          "tableTo": "jobs",
+          "schemaTo": "system",
+          "columnsFrom": ["job_id"],
+          "columnsTo": ["id"],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "import_items_parent_same_job_fk": {
+          "name": "import_items_parent_same_job_fk",
+          "tableFrom": "import_items",
+          "tableTo": "import_items",
+          "schemaTo": "system",
+          "columnsFrom": ["parent_item_id", "job_id"],
+          "columnsTo": ["id", "job_id"],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "import_items_id_job_id_key": {
+          "name": "import_items_id_job_id_key",
+          "nullsNotDistinct": false,
+          "columns": ["id", "job_id"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "import_items_entity_type_valid": {
+          "name": "import_items_entity_type_valid",
+          "value": "\"system\".\"import_items\".\"entity_type\" in ('RELEASE_GROUP', 'RELEASE', 'RELEASE_MEDIUM', 'RELEASE_TRACK', 'LABEL', 'PERFORMANCE', 'RECORDING', 'WORK', 'WORK_PART', 'AGENT', 'FILE_TRACK_LINK')"
+        },
+        "import_items_status_valid": {
+          "name": "import_items_status_valid",
+          "value": "\"system\".\"import_items\".\"status\" in ('PENDING', 'ACCEPTED', 'REJECTED', 'SKIPPED', 'APPLIED')"
+        },
+        "import_items_match_score_range": {
+          "name": "import_items_match_score_range",
+          "value": "\"system\".\"import_items\".\"match_score\" is null or \"system\".\"import_items\".\"match_score\" between 0 and 1"
+        },
+        "import_items_decided_has_timestamp": {
+          "name": "import_items_decided_has_timestamp",
+          "value": "\"system\".\"import_items\".\"status\" = 'PENDING' or \"system\".\"import_items\".\"decided_at\" is not null"
+        },
+        "import_items_applied_has_entity": {
+          "name": "import_items_applied_has_entity",
+          "value": "\"system\".\"import_items\".\"status\" <> 'APPLIED' or \"system\".\"import_items\".\"applied_entity_id\" is not null"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "system.jobs": {
+      "name": "jobs",
+      "schema": "system",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "job_type": {
+          "name": "job_type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "source_id": {
+          "name": "source_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'PENDING'"
+        },
+        "params": {
+          "name": "params",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'{}'::jsonb"
+        },
+        "attempts": {
+          "name": "attempts",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "max_attempts": {
+          "name": "max_attempts",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 3
+        },
+        "run_after": {
+          "name": "run_after",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "locked_at": {
+          "name": "locked_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "started_at": {
+          "name": "started_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "finished_at": {
+          "name": "finished_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "error": {
+          "name": "error",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "jobs_queue_idx": {
+          "name": "jobs_queue_idx",
+          "columns": [
+            {
+              "expression": "status",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "run_after",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "jobs_source_id_metadata_sources_id_fk": {
+          "name": "jobs_source_id_metadata_sources_id_fk",
+          "tableFrom": "jobs",
+          "tableTo": "metadata_sources",
+          "schemaTo": "metadata",
+          "columnsFrom": ["source_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "jobs_job_type_valid": {
+          "name": "jobs_job_type_valid",
+          "value": "\"system\".\"jobs\".\"job_type\" in ('RELEASE_IMPORT', 'FILE_SCAN', 'FILE_MATCH', 'LOCATION_VERIFY')"
+        },
+        "jobs_status_valid": {
+          "name": "jobs_status_valid",
+          "value": "\"system\".\"jobs\".\"status\" in ('PENDING', 'RUNNING', 'AWAITING_REVIEW', 'COMPLETED', 'FAILED', 'CANCELLED')"
+        },
+        "jobs_attempts_valid": {
+          "name": "jobs_attempts_valid",
+          "value": "\"system\".\"jobs\".\"attempts\" >= 0 and \"system\".\"jobs\".\"max_attempts\" >= 1 and \"system\".\"jobs\".\"attempts\" <= \"system\".\"jobs\".\"max_attempts\""
+        },
+        "jobs_running_is_locked": {
+          "name": "jobs_running_is_locked",
+          "value": "\"system\".\"jobs\".\"status\" <> 'RUNNING' or \"system\".\"jobs\".\"locked_at\" is not null"
+        }
+      },
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {},
+  "schemas": {
+    "catalog": "catalog",
+    "discography": "discography",
+    "library": "library",
+    "metadata": "metadata",
+    "people": "people",
+    "storage": "storage",
+    "system": "system"
+  },
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {
+    "discography.recording_effective_credits": {
+      "columns": {
+        "recording_id": {
+          "name": "recording_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "agent_id": {
+          "name": "agent_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "credit_role_id": {
+          "name": "credit_role_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "instrument_id": {
+          "name": "instrument_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "credited_as": {
+          "name": "credited_as",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "position": {
+          "name": "position",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "source": {
+          "name": "source",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "name": "recording_effective_credits",
+      "schema": "discography",
+      "isExisting": true,
+      "materialized": false
+    },
+    "library.owned_work_releases": {
+      "columns": {
+        "work_id": {
+          "name": "work_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "release_id": {
+          "name": "release_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "name": "owned_work_releases",
+      "schema": "library",
+      "isExisting": true,
+      "materialized": false
+    },
+    "library.owned_works": {
+      "columns": {
+        "work_id": {
+          "name": "work_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "name": "owned_works",
+      "schema": "library",
+      "isExisting": true,
+      "materialized": false
+    }
+  },
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

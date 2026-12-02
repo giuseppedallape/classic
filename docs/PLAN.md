@@ -77,7 +77,7 @@
 - [x] M1.2 — schema `catalog` (works, parti con trigger anti-ciclo, titoli, cataloghi, personaggi, vocabolari) + estensioni `pg_trgm`/`unaccent`.
 - [x] M1.3 — schema `discography` + vista `recording_effective_credits`.
 - [x] M1.4 — schemi `library` e `storage` + viste `owned_works` e `owned_work_releases`.
-- [ ] M1.5 — schema `system` e tabelle `metadata.*_identifiers`.
+- [x] M1.5 — schema `system` (coda dei job, voci di import ad albero) e tabelle `metadata.*_identifiers`.
 - [ ] M1.6 — fixture di dominio dal manifest della libreria finta; criteri di accettazione §9.
 
 ---
